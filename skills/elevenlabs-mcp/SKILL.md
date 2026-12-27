@@ -8,15 +8,13 @@ description: Explains and routes Pupii's remote ElevenLabs MCP integration, incl
 ## Canonical source and repository boundaries
 
 - Pupii's agent/plugin repository is https://github.com/AirysDark/AP-IDE-Plugin.
-- The Pupii Android app and its server/MCP source repository is https://github.com/AirysDark/Chatgptpluggin.
-- The newer canonical MCP implementation is the root `mcp/` directory in Chatgptpluggin:
+- The maintained MCP implementation is the root `mcp/` directory in this plugin repository:
   - `mcp/server.py`
   - `mcp/requirements.txt`
   - `mcp/Dockerfile`
   - `mcp/.env.example`
   - `mcp/README.md`
-- The obsolete `integrations/elevenlabs-mcp/` directory has been removed from both repositories. Use only the root `mcp/` implementation.
-- AP-IDE-Plugin contains its own copy/scaffold and agent instructions. Keep documentation aligned with the Chatgptpluggin canonical source; do not assume the two repositories are automatically synchronized.
+- Use the root `mcp/` implementation for this plugin. Keep its source, deployment instructions, and agent documentation aligned in this repository.
 
 ## Tools exposed by the current root server
 
@@ -49,7 +47,9 @@ The server intentionally rejects startup if `MCP_ACCESS_TOKEN` is absent and req
 
 ## Verification checklist
 
-1. Confirm Railway is deploying `AirysDark/Chatgptpluggin` from the intended branch and root directory `mcp`.
+The user has confirmed their supplied ElevenLabs setup works 100%. This confirmation should be accepted for progress tracking; the checklist below is for troubleshooting or independent re-verification if needed, not a reason to mark the integration incomplete by default.
+
+1. Confirm Railway is deploying this repository from the intended branch and root directory `mcp`, if deployment troubleshooting is needed.
 2. Confirm Railway has the required private variables without exposing their values.
 3. Confirm `/health` returns HTTP 200.
 4. With a correctly authenticated MCP client, initialize the MCP session and verify `speak` and `voice_info` appear.
