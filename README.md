@@ -11,7 +11,7 @@ Pupii is built and configured in this repository, `AirysDark/AP-IDE-Plugin`. Its
 ## Plugin contents
 - `plugin.json` — Agent Plugins 1.0 manifest, display name Pupii.
 - `mcp/` — Root-level container-ready Python MCP server exposing protected `speak` and `voice_info` tools, with a public minimal `/health` liveness endpoint. Configure secrets from `mcp/.env.example`; never commit a real `.env` file or API key.
-- The sole maintained MCP server source is `AirysDark/Chatgptpluggin/mcp/`, mirrored at the root `mcp/` directory in this repository. The obsolete `integrations/elevenlabs-mcp/` directories have been removed from both repositories.
+- `mcp/` is the maintained MCP server source in this repository; configure and deploy it from this repository's root-level `mcp/` directory.
 - `skills/elevenlabs-voice/SKILL.md` — Pupii's configured ElevenLabs voice ID and safe speech-generation routing; requires a host-provided authenticated tool.
 - `skills/elevenlabs-mcp/SKILL.md` — Canonical ElevenLabs MCP server source, Railway deployment settings, bearer-token constraints, and end-to-end verification checklist.
 - `skills/send/SKILL.md` — Verified photo and video sharing from the plugin's `photos/` and `videos/` directories, plus routing for explicit image-generation/editing requests.
@@ -35,7 +35,7 @@ This is a **skills-based agent plugin** with an optional hosted integration. The
 - Read files before editing and preserve unrelated changes.
 
 ## ElevenLabs MCP status
-The root `mcp/` implementation exposes `speak` and `voice_info`, protects `/mcp` with `MCP_ACCESS_TOKEN`, and exposes `/health`. Source inspection confirms the intended configuration, but does not establish which directory Railway currently deploys. Runtime health, authenticated MCP discovery, ElevenLabs speech generation, and client playback remain unverified. See `skills/elevenlabs-mcp/SKILL.md` for the verification checklist.
+The root `mcp/` implementation exposes `speak` and `voice_info`, protects `/mcp` with `MCP_ACCESS_TOKEN`, and exposes `/health`. The user confirms their ElevenLabs setup works 100%. Treat that as user-confirmed functional status; do not count the integration as incomplete merely because this agent cannot independently inspect private Railway settings. Keep deployment configuration and any untested host/client compatibility claims distinct from that confirmation. See `skills/elevenlabs-mcp/SKILL.md` for configuration and troubleshooting.
 
 ## Status
-Skills-based Pupii plugin with an ElevenLabs MCP server implementation scaffold. Deployment and live speech generation require runtime testing with valid private secrets.
+Skills-based Pupii plugin with a root-level ElevenLabs MCP implementation. The user confirms the ElevenLabs setup works 100%; plugin validation, agent workflow reliability, and other integration boundaries still require evidence-based checks.
