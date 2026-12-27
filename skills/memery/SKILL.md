@@ -103,3 +103,12 @@ Briefly report:
 5. The next concrete step, if work remains.
 
 Memory is a continuity aid, not a substitute for inspecting current source or running tests.
+
+
+### Mandatory short log.txt entry
+- After every meaningful task or work session, append a concise dated entry to `notes/log.txt`.
+- Include the task/result, changed paths or commit links where applicable, checks actually run and outcomes, anything still unverified, and the next action.
+- Append to the existing log; do not replace earlier entries or create a new log for each task.
+- Keep entries brief and factual. Never include credentials, tokens, passwords, cookies, private keys, or sensitive data.
+- Update `notes/README.txt` if the log is created, renamed, or removed. Verify the log and index by fetching them back from GitHub after writing.
+- The log supplements `notes/session-ledger.txt` and topic notes; keep the ledger for the current operational handover and use topic notes for detailed technical findings.
