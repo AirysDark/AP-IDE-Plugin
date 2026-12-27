@@ -19,8 +19,11 @@ Current state
 - CONFIRMED: skills/repo/SKILL.md defines repository routing.
 - CONFIRMED: skills/memery/SKILL.md requires remote notes checks and verification.
 - CONFIRMED: notes/ currently had no topic notes before this ledger was created.
-- UNVERIFIED: No plugin package validation or automated test suite has been run
-  during this session.
+- CONFIRMED: plugin.json parses as JSON and its top-level keys match the published
+  Agent Plugins 1.0 schema's allowed property list; only a structural review was
+  performed, not a full JSON Schema validation.
+- UNVERIFIED: GitHub Actions has not shown a run for the new workflow yet; the API
+  returned zero workflow runs when checked. No APK build or device test was run.
 
 Most recent completed work
 --------------------------
@@ -41,13 +44,18 @@ Current task / next concrete action
   https://github.com/AirysDark/AP-IDE-Plugin/commit/27620015ef3e41717c68991b37a8cffcec3fc896
   https://github.com/AirysDark/AP-IDE-Plugin/commit/6595b2a80beddb5d2b0eee65c55f447356784949
   https://github.com/AirysDark/AP-IDE-Plugin/commit/1038d306c634e5bebed846e85dfec0cff3209cb4
-- Next: inspect plugin manifest/schema compatibility and available validation options
-  before making further configuration changes.
+- Added .github/workflows/validate-plugin.yml to check manifest JSON/basic structure,
+  skill frontmatter metadata, and required memory files on pushes and pull requests.
+- Workflow file was fetched back from GitHub and confirmed present.
+- Next: confirm the new workflow triggers and passes on GitHub Actions; then consider
+  full schema validation if a suitable validator is available.
 
 Validation record
 -----------------
 - Remote GitHub tree and relevant source files fetched successfully on 2026-12-27.
-- Ledger, notes index, and memery skill were written to GitHub. Final read-back is
-  pending at time of this ledger edit.
-- Plugin manifest was inspected, but no schema validator, APK build, or device test
-  was run.
+- Ledger, notes index, and memery skill were fetched back from GitHub after writes.
+- New validation workflow commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/a435022f1385875e957248dfd2e88fd864de314f
+- Workflow content fetched back; Actions API currently reports zero runs, so its
+  execution and pass/fail status remain unverified.
+- No full JSON Schema validator, APK build, or device test was run.
