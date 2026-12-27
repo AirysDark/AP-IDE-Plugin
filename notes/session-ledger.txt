@@ -7,27 +7,37 @@ Current scope — 2026-12-28
   https://github.com/AirysDark/AP-IDE
 - “Continue development”, APK/build fixes, features, bugs, tests, and code
   reviews all route to AP-IDE.
-- The location of the agent instruction package is packaging detail, not a
-  development target.
-- Do not inspect or modify excluded repositories, directories, or integrations.
-  In particular, preserve protected subsystems byte-for-byte unless the user
-  explicitly authorizes work on them.
-- Do not create pull requests unless the user explicitly requests one. If
-  direct branch writes are blocked, stop and ask.
+- The instruction-package location is packaging detail only, not a development
+  target. The package manifest retains its repository field for provenance and
+  installation metadata.
+- Do not inspect or modify unrelated repositories. Respect explicit exclusions
+  and preserve excluded directories and integrations byte-for-byte.
+- Do not create pull requests unless explicitly requested. If direct branch
+  writes are blocked, stop and ask.
 - Read relevant notes before substantive work, inspect current source, add
-  appropriate tests, fetch written files back, and verify exact-commit CI.
+  appropriate tests, fetch changed files back, and verify exact-commit CI.
 - Never report a build, test, artifact, upload, or device check as successful
   without direct evidence.
 
-Current task
-------------
-Simplify active instructions and handover notes to eliminate competing
-development-target guidance. This is instruction-package work only; it does not
-change application code. Verify the resulting files and the newest validation
-workflow before claiming CI success.
+Latest task — instruction routing cleanup
+-----------------------------------------
+- Rewrote skills/repo/SKILL.md to state one development target and remove
+  competing repository-target instructions.
+- Simplified skills/github-agent/SKILL.md and
+  skills/ap-ide-development/SKILL.md so ordinary development is AP-IDE-only.
+- Replaced stale handover text and updated memory rules, README, work log, and
+  boundary regression test.
+- No application source was changed. The existing mcp/ directory was not
+  modified.
+- Commits include:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/888f7f9e90ba3cc5a1f4f915620fcbe9e606f54f
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/be0e08ee9c1b2dde8aea86d1d0748d6b34021093
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/e1030ad7f8ae32036839bddb53d84ad87c366567
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/f1d03e65babfda6e407f23249b9e5e8f694def18
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/16465bc92032a7da89e3d0b660a9e3545ffa05ba
 
-Unverified
+Validation
 ----------
-- Exact-commit validation for the current instruction cleanup.
-- Any live AP-IDE build or device behavior unless separately verified in the
-  application repository during an explicitly requested AP-IDE task.
+- Exact-commit CI for the final combined instruction state must be checked.
+- Host import and connected-agent end-to-end behavior are not proven by
+  repository validation.
