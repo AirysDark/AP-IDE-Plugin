@@ -26,3 +26,4 @@ Note index
 - old-agent-notes.txt — Previous AI agent handover: dependency resolution,
   driver/MAX investigation constraints, Bluetooth serial plan, repository
   boundaries, and continuity rules. Read on first use in each new session.
+- elevenlabs-mcp.txt — Canonical ElevenLabs MCP source, Railway deployment distinction, authentication caveats, and verification status.
