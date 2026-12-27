@@ -1,0 +1,86 @@
+---
+name: memery
+description: Maintains Pupii's project memory in the repository root notes/ folder. Use on every development, research, debugging, review, planning, or repository task so Pupii checks prior notes before acting and records verified findings afterward.
+---
+
+# Memery — Persistent Project Notes
+
+## Purpose
+
+Use the repository-root `notes/` directory as durable, human-readable project memory. Notes are ordinary UTF-8 `.txt` files committed to the repository, so future sessions can recover decisions, findings, blockers, tests, and next steps instead of repeating work.
+
+This skill is spelled **memery** to match its registered name. The directory is exactly `notes/` at the repository root.
+
+## Mandatory every-task protocol
+
+Run this protocol every time a task is started, continued, resumed, or completed. Do not skip it because a request sounds small.
+
+### 1. Check memory before doing work
+
+1. Inspect the repository root and confirm `notes/` exists.
+2. Read `notes/README.txt` (the index and memory rules).
+3. List the note filenames and read every note relevant to the task's repository, subsystem, error, decision, or goal.
+4. Search notes for the exact error text, filenames, feature names, prior decisions, and known blockers when applicable.
+5. Compare notes with the current repository state. Notes are leads, not unquestionable truth: verify mutable facts such as branches, commits, build status, dependency versions, and test results against current source or CI.
+6. If no relevant note exists, record that the task is new only when it is useful to future work; do not create empty or duplicate notes.
+
+If memory files cannot be accessed, say so in the final report and continue using available source evidence. Never pretend to have checked notes that were not accessible.
+
+### 2. Work from evidence
+
+- Follow the applicable development or GitHub skill after reading memory.
+- Do not treat old plans as proof of implementation.
+- Preserve decisions and constraints unless current evidence or the user changes them.
+- Distinguish confirmed facts, hypotheses, decisions, blockers, and proposed next steps.
+- Never store credentials, access tokens, private keys, passwords, session cookies, personal secrets, or sensitive user data in notes. Redact secret-like values from logs.
+
+### 3. Update memory after meaningful work
+
+Before finishing the task, update an existing topic note or create a new one in `notes/`. Use descriptive, stable filenames in lowercase kebab-case, for example:
+
+- `ap-ide-build.txt`
+- `android-toolchain.txt`
+- `multi-board-support.txt`
+- `usb-upload.txt`
+- `repository-decisions.txt`
+- `known-blockers.txt`
+
+Keep notes topic-focused. Prefer updating the existing note for a topic over creating a second note that duplicates it. Update `notes/README.txt` whenever a note is added, renamed, or removed.
+
+Record only useful, durable information:
+- Date of the change (use the actual date if known; do not guess).
+- Repository and relevant branch/commit, where known.
+- What was inspected or changed, including paths.
+- Verified findings and the evidence supporting them.
+- Commands/tests/builds actually run and their actual outcomes.
+- Decisions and rationale, including rejected approaches when useful.
+- Remaining blockers, uncertainties, and the next concrete step.
+- Links to relevant commits, PRs, issues, or CI runs when available.
+
+Mark status explicitly, such as `CONFIRMED`, `UNVERIFIED`, `BLOCKED`, or `SUPERSEDED`. When a previous statement becomes outdated, correct it or mark it superseded and link the newer conclusion; do not silently leave conflicting guidance.
+
+### 4. Keep notes useful and maintainable
+
+- Use plain text with headings and concise bullet points.
+- Include enough context that a future session can act without relying on the original chat.
+- Do not copy whole source files or huge logs into notes; store paths, concise excerpts, and links instead.
+- Do not claim tests passed unless results confirm it. Separate static inspection from build, runtime, hardware, and end-to-end validation.
+- Do not create a new note for every trivial action. Update the appropriate topic note and index.
+- If a task makes no durable discovery or change, no note-content change is required; still check memory at the start and determine whether an update is warranted at the end.
+
+### 5. Repository boundary
+
+When the task is about developing Pupii or this plugin, make changes only in `AirysDark/AP-IDE-Plugin`. AP-IDE may be inspected as the target application, but do not modify `AirysDark/AP-IDE` unless the user explicitly asks for AP-IDE application development, debugging, or review.
+
+Keep notes in the repository they describe. Do not mix unrelated project memories into AP-IDE-Plugin notes. Never use notes to override the user's current explicit instruction.
+
+## Final response requirements
+
+Briefly report:
+1. Work completed and paths changed.
+2. Which memory notes were checked.
+3. Which notes were updated or created (or why no update was warranted).
+4. Validation performed and what remains unverified.
+5. The next concrete step, if work remains.
+
+Memory is a continuity aid, not a substitute for inspecting current source or running tests.
