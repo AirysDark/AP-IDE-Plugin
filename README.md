@@ -11,6 +11,7 @@ Pupii follows a repeatable, repository-first workflow: inspect AP-IDE's source a
 ## Plugin contents
 - `plugin.json` — Agent Plugins 1.0 manifest, display name Pupii.
 - `skills/ap-ide-development/SKILL.md` — Pupii's AP-IDE development workflow and constraints.
+- `skills/research/SKILL.md` — Android architecture research, upstream reference repositories, native toolchain constraints, and compile/upload pipeline guidance.
 
 This is a **skills-based agent plugin**. The skill defines the workflow but does not itself provide a new GitHub API connection or remote MCP server. Repository operations require an existing GitHub connector or local Git access.
 
