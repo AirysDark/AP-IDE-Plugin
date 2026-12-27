@@ -1,0 +1,49 @@
+PUPII DEVELOPMENT SESSION LEDGER
+================================
+
+Last updated: 2026-12-27
+Repository: AirysDark/AP-IDE-Plugin
+Branch: main
+
+Purpose
+-------
+Resume agent/plugin development without relying on chat history. This ledger is a
+short operational snapshot; topic-specific notes remain the source for detailed
+technical findings.
+
+Current state
+-------------
+- CONFIRMED: The plugin repository is Pupii's own repository.
+- CONFIRMED: AirysDark/AP-IDE is the separate Android application development
+  target. Do not modify it for plugin-only work.
+- CONFIRMED: skills/repo/SKILL.md defines repository routing.
+- CONFIRMED: skills/memery/SKILL.md requires remote notes checks and verification.
+- CONFIRMED: notes/ currently had no topic notes before this ledger was created.
+- UNVERIFIED: No plugin package validation or automated test suite has been run
+  during this session.
+
+Most recent completed work
+--------------------------
+- Added skills/repo/SKILL.md to make the two repository roles explicit.
+- Updated README.md to document the skill and repository boundary.
+- Verified the remote tree and fetched current skill, memory index, memory rules,
+  and README from GitHub.
+- Relevant commit links:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/31568100723d9475350c54571327636da463621a
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/efd5784100474e0e573a9eb807dc99706aad7190
+
+Current task / next concrete action
+-----------------------------------
+- Add this session ledger to the persistent notes index.
+- Update memery instructions so the ledger is checked at task start and refreshed
+  after meaningful development work, while topic notes retain detailed findings.
+- Fetch changed files back from GitHub to verify persistence.
+- After that, inspect plugin manifest/schema compatibility and available validation
+  options before making any further configuration changes.
+
+Validation record
+-----------------
+- Remote GitHub tree fetched successfully on 2026-12-27.
+- Current notes index, memery skill, repo skill, README, plugin manifest,
+  github-agent skill, and AP-IDE development skill were fetched successfully.
+- No local build, plugin schema validator, APK build, or device test was run.
