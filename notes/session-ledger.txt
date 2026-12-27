@@ -790,3 +790,20 @@ Continuation update — 2026-12-27 (immediate-use documentation)
 - NEXT: verify run 137. Then continue toward actual end-to-end agent use by
   checking the host/import boundary and the live AP-IDE build workflow. Do not
   claim the app built or that Pupii is connected until evidence confirms it.
+
+
+Continuation update — 2026-12-27 (AP-IDE build baseline verified)
+------------------------------------------------------------------
+- CONFIRMED: AP-IDE main currently points to
+  15550b8c31ec4ff67c0e3a139c7a24ecb5f8ba46.
+- CONFIRMED: Build workflow run 524 succeeded for that exact current-main
+  commit: https://github.com/AirysDark/AP-IDE/actions/runs/52106003453
+- CONFIRMED: Run 524 has non-expired artifacts named AP-IDE-debug-apk,
+  AP-IDE-reference-avr, and AP-IDE-reference-esp32. The APK artifact is
+  approximately 955 KB and expires 2027-01-10 (GitHub artifact retention).
+- LIMIT: This confirms a CI-built debug APK and reference compile artifacts
+  for current AP-IDE main; it does not confirm installation or USB upload on
+  the user's phone, nor that all runtime features are complete.
+- NEXT: keep plugin instructions aligned with this real baseline and verify
+  plugin validation run 138 after the ledger commit. Provide the artifact run
+  link for immediate APK access rather than claiming a release APK exists.
