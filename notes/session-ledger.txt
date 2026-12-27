@@ -705,3 +705,18 @@ Continuation update — 2026-12-27 (validator scope correction)
   it can be validated locally or updated with a safer full-file replacement.
 - COMMITS: parser 8e99f94fea78efd8671d3c56cc5166218ccddee3; tests 8e24cf038d2a7c00cd167a7841c267248096d252.
 - STATUS: CI for the recovery commits still needs checking.
+
+Continuation update — 2026-12-27 (symlink traversal regression)
+-------------------------------------------------------------
+- CONFIRMED: Validation run 127 passed all 13 workflow steps for commit
+  2f0fc1f22f6ba7a9985607718927ab93c2a76367:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52114188361
+- CHANGED: Added a regression test proving that a Markdown link through a
+  symlink resolving outside the repository is rejected. The validator already
+  resolves paths before checking repository boundaries; this test protects
+  that behavior from future regressions.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/96b55dc510b2cbc1c95d2546b388fd882d1787c4
+- UNVERIFIED: CI for the new test commit must complete before the test is
+  considered validated. Code-example stripping remains unimplemented.
+- NEXT: inspect CI for the new commit and verify the test file and ledger
+  after updating the ledger.
