@@ -34,16 +34,20 @@ Most recent completed work
 
 Current task / next concrete action
 -----------------------------------
-- Add this session ledger to the persistent notes index.
-- Update memery instructions so the ledger is checked at task start and refreshed
-  after meaningful development work, while topic notes retain detailed findings.
-- Fetch changed files back from GitHub to verify persistence.
-- After that, inspect plugin manifest/schema compatibility and available validation
-  options before making any further configuration changes.
+- CONFIRMED: Added notes/session-ledger.txt and indexed it in notes/README.txt.
+- CONFIRMED: Updated skills/memery/SKILL.md to require reading the ledger at task
+  start and refreshing it after meaningful development work.
+- Commits from this continuation:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/27620015ef3e41717c68991b37a8cffcec3fc896
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/6595b2a80beddb5d2b0eee65c55f447356784949
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/1038d306c634e5bebed846e85dfec0cff3209cb4
+- Next: inspect plugin manifest/schema compatibility and available validation options
+  before making further configuration changes.
 
 Validation record
 -----------------
-- Remote GitHub tree fetched successfully on 2026-12-27.
-- Current notes index, memery skill, repo skill, README, plugin manifest,
-  github-agent skill, and AP-IDE development skill were fetched successfully.
-- No local build, plugin schema validator, APK build, or device test was run.
+- Remote GitHub tree and relevant source files fetched successfully on 2026-12-27.
+- Ledger, notes index, and memery skill were written to GitHub. Final read-back is
+  pending at time of this ledger edit.
+- Plugin manifest was inspected, but no schema validator, APK build, or device test
+  was run.
