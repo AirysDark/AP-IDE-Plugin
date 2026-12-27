@@ -460,3 +460,18 @@ Continuation update — 2026-12-27 (send video index)
 - VERIFIED: The video directory listing on main contains both MP4 files; the
   skill update is committed. Fetch-back and CI status to be checked.
 - Next action: fetch the skill and ledger back from GitHub and inspect CI.
+
+
+Continuation update — 2026-12-27 (ElevenLabs voice skill)
+---------------------------------------------------------
+- CHANGED: Added `skills/elevenlabs-voice/SKILL.md` with the requested
+  ElevenLabs voice ID `siAKe4zCXHlXZLImxDof`, explicit speech-request routing,
+  credential-handling safeguards, and host integration limitations.
+- CHANGED: Added the new skill to the README skill inventory.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/201c000c9f185fbbad1e000f9323d0010349b3da
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/219460de4db34a0e86c7bcd456c08cfc76e14b15
+- UNVERIFIED: Fetch-back and CI for the new skill and README inventory are pending.
+- Limitation: This skill is instruction only; actual audio requires a host-provided
+  authenticated ElevenLabs speech-generation tool. No audio generation integration
+  was added by this change.
