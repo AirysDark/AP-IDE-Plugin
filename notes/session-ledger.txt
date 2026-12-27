@@ -197,3 +197,26 @@ Continuation update — 2026-12-27 (local plugin logo path)
   validator both accept this relative logo path. The GitHub Actions run for
   this manifest commit must complete before calling it validated.
 - Next action: fetch plugin.json back from GitHub and inspect the latest CI run.
+
+
+Continuation update — 2026-12-27 (bundled logo CI guard)
+--------------------------------------------------------
+- CONFIRMED: CI runs 22 and 23 passed after changing plugin.json logo to the
+  bundled repository-relative path assets/profile.jpg:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52106823323
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52106833472
+- GAP IDENTIFIED: Those checks validated the Agent Plugins schema but did not
+  assert that the manifest's logo target actually exists as a local file.
+- CHANGED: .github/workflows/validate-plugin.yml now requires the logo value to
+  be a normalized repository-relative path, rejects absolute/traversal paths,
+  and checks that the resolved target is a file inside the repository.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/e59309c8e85d34d7dab6c12e453423f47601a8ea
+- VERIFIED SOURCE: Fetched workflow and plugin.json back from GitHub; the logo
+  check is present and the manifest points to assets/profile.jpg.
+- UNVERIFIED: Run 24 for the new logo-path guard was queued at the latest check:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52107083632
+- LIMITATION: The user's external packaging validator has not been run here; a
+  passing repository CI check cannot prove that separate packaging tool works.
+- Next action: inspect run 24, fix any regression, and then confirm whether the
+  original packaging error is cleared in the user's packaging environment.
