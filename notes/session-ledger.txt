@@ -313,3 +313,19 @@ Continuation update — 2026-12-27 (old-agent handover note)
   changed or tested in this note-management task.
 - Next action: fetch the note, index, and skill back; inspect CI and confirm the
   first-use handover instruction passes repository validation.
+
+
+Validation correction — 2026-12-27 (handover note CI ordering)
+--------------------------------------------------------------
+- CI run 36 failed because the note-creation commit reached CI before the
+  separate notes/README.txt index commit; the failure was specifically that
+  notes/README.txt did not yet index notes/old-agent-notes.txt:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52107937453
+- After the index and first-use skill updates were pushed, run 38 passed,
+  including all safeguards:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52107963776
+- Run 39, triggered by the latest ledger commit, was still in progress at the
+  latest check: https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52107976088
+- Status: note, index, and skill were fetched back and verified. Do not describe
+  the first CI run as passing; the later run is the successful validation.
+- Next action: confirm run 39 completes successfully.
