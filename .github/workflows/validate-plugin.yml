@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install JSON Schema validator
-        run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
+        run: python -m pip install --disable-pip-version-check jsonschema==4.23.0 PyYAML==6.0.2
 
       - name: Validate plugin manifest against Agent Plugins 1.0 schema
         run: |
@@ -52,21 +52,41 @@ jobs:
       - name: Validate skill metadata and required project notes
         run: |
           python3 - <<'PY'
+          import re
           from pathlib import Path
+          import yaml
 
           skills = sorted(Path("skills").glob("*/SKILL.md"))
-          assert skills, "No skills/*/SKILL.md files found"
+          if not skills:
+              raise SystemExit("No skills/*/SKILL.md files found")
 
           for path in skills:
               text = path.read_text(encoding="utf-8")
-              assert text.startswith("---\n"), f"{path}: missing YAML frontmatter opening"
-              parts = text.split("---\n", 2)
-              assert len(parts) == 3, f"{path}: malformed frontmatter delimiters"
-              frontmatter = parts[1]
-              assert any(line.startswith("name:") and line.split(":", 1)[1].strip() for line in frontmatter.splitlines()), f"{path}: missing name"
-              assert any(line.startswith("description:") and line.split(":", 1)[1].strip() for line in frontmatter.splitlines()), f"{path}: missing description"
+              if not text.startswith("---\\n"):
+                  raise SystemExit(f"{path}: missing YAML frontmatter opening")
+              parts = text.split("---\\n", 2)
+              if len(parts) != 3:
+                  raise SystemExit(f"{path}: malformed frontmatter delimiters")
+              try:
+                  metadata = yaml.safe_load(parts[1])
+              except yaml.YAMLError as error:
+                  raise SystemExit(f"{path}: invalid YAML frontmatter: {error}")
+              if not isinstance(metadata, dict):
+                  raise SystemExit(f"{path}: frontmatter must be a YAML mapping")
 
-          assert Path("notes/README.txt").is_file(), "Missing notes/README.txt"
-          assert Path("notes/session-ledger.txt").is_file(), "Missing notes/session-ledger.txt"
-          print(f"Skill metadata and project notes checks passed for {len(skills)} skills")
+              name = metadata.get("name")
+              description = metadata.get("description")
+              if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
+                  raise SystemExit(f"{path}: name must be lowercase kebab-case")
+              if name != path.parent.name:
+                  raise SystemExit(f"{path}: name '{name}' does not match directory '{path.parent.name}'")
+              if not isinstance(description, str) or not description.strip():
+                  raise SystemExit(f"{path}: description must be a non-empty string")
+
+          required_notes = (Path("notes/README.txt"), Path("notes/session-ledger.txt"))
+          for note in required_notes:
+              if not note.is_file() or not note.read_text(encoding="utf-8").strip():
+                  raise SystemExit(f"Missing or empty required project note: {note}")
+
+          print(f"Validated YAML metadata for {len(skills)} skills and required project notes")
           PY
