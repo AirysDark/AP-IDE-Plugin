@@ -36,6 +36,16 @@ class AgentBoundaryTests(unittest.TestCase):
         self.assertIn("unless the user explicitly asks for a pull request", skill)
         self.assertIn("stop before creating a PR", skill)
 
+    def test_memery_requires_append_only_log_entries_after_meaningful_work(self):
+        skill = (ROOT / "skills/memery/SKILL.md").read_text(encoding="utf-8")
+        index = (ROOT / "notes/README.txt").read_text(encoding="utf-8")
+        log = ROOT / "notes/log.txt"
+
+        self.assertIn("After every meaningful task or work session, append a concise dated entry", skill)
+        self.assertIn("log.txt", index)
+        self.assertTrue(log.is_file())
+        self.assertIn("Entries", log.read_text(encoding="utf-8"))
+
     def test_four_parts_have_distinct_acceptance_focuses(self):
         skill = (ROOT / "skills/github-agent/SKILL.md").read_text(encoding="utf-8")
 
