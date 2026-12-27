@@ -885,3 +885,22 @@ Part 1 regression tests — 2026-12-27
 - Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/a02dad13a1567eef84c81287df90c661278e3783
 - Pending: verify the test file from GitHub and inspect Actions for the latest commit.
 
+Part 2 capability routing — 2026-12-27
+--------------------------------------
+- Added a capability routing matrix to skills/repo/SKILL.md covering agent work,
+  repository selection, application development, architecture research, manifest/
+  package validation, memory, chat persona, media, and ElevenLabs voice.
+- Added a routing procedure that prioritizes explicit scope exclusions and warns
+  that a skill's presence does not prove a host/tool is connected or runtime works.
+- Part 1 regression test run 156 failed at unittest discovery. The boundary assertion
+  was case-sensitive against a sentence that starts with "Do not"; changed it to a
+  case-insensitive assertion. This is a test correction, not yet confirmed green.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/9736f9a1cf625239710067d50aabcb06d1d3a2ef
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/33babc3a9cae031886b5433b91d61daa78b6523f
+- Verified: routing skill and regression test were fetched back from GitHub.
+- Pending: confirm Actions for the latest commit; do not mark Part 2 complete until
+  routing coverage and relevant CI checks pass.
+- Scope stayed within AP-IDE-Plugin; no AP-IDE application access and no MCP, voice,
+  or media implementation changes.
+
