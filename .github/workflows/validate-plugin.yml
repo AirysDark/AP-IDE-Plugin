@@ -106,7 +106,7 @@ jobs:
           skills = sorted((root / "skills").glob("*/SKILL.md"))
           for skill in skills:
               relative = skill.relative_to(root).as_posix()
-              if f"\`{relative}\`" not in readme_text:
+              if f"`{relative}`" not in readme_text:
                   missing.append(f"README.md does not list {relative}")
           
           # Validate relative Markdown links and image targets in all Markdown
