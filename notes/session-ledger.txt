@@ -621,3 +621,21 @@ Continuation update — 2026-12-27 (Markdown link boundary hardening)
   workflow has been committed; CI for this new commit is pending inspection.
 - NEXT: confirm the new workflow run passes, then continue adding focused
   regression checks for the plugin's own repository-validation rules.
+
+
+Continuation update — 2026-12-27 (CI concurrency and runtime bounds)
+---------------------------------------------------------------------
+- CONFIRMED: Validation run 107 passed after Markdown link validation was
+  hardened to reject repository-escaping targets:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52113625288
+- CHANGED: .github/workflows/validate-plugin.yml now cancels superseded runs
+  for the same workflow/ref and sets a 10-minute job timeout. This limits
+  duplicate runner usage and prevents a stalled validation job running forever.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/d33dd735136faa262954667f0ab04881a2bffd2b
+- MEMORY CHECKED: notes/README.txt, notes/session-ledger.txt,
+  notes/old-agent-notes.txt, and the current validation workflow.
+- VALIDATION: Workflow fetched before editing; CI for this latest commit is
+  pending inspection. No app repository files or secrets were changed/accessed.
+- NEXT: confirm the new workflow run passes, then extract the inline Markdown
+  link checker into a testable script with regression cases if repository tooling
+  supports a clean, minimal change.
