@@ -100,3 +100,23 @@ Continuation update — 2026-12-27
   status check:
   https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52105468305
 - Next action: inspect run 10 and fix any newly exposed README consistency issue.
+
+
+Continuation update — 2026-12-27 (validation hardening)
+-------------------------------------------------------
+- CONFIRMED: Validation run 10 passed with the README inventory/local-target
+  check, and run 11 passed after the ledger update:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52105468305
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52105488101
+- FOUND: The initial Markdown-target regular expression in the new check was
+  incorrectly escaped and could miss link targets despite the workflow passing.
+- FIXED: Replaced the pattern with an explicit Markdown-link/image expression
+  and expanded validation from README.md to all repository Markdown files.
+  External URLs, data URLs, and in-page anchors are excluded.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/c654f474aafc4a4fbc951b527ed83e9c7f0e2a59
+- VERIFIED SOURCE: Fetched the updated workflow from GitHub; the corrected
+  regex and all-Markdown traversal are present.
+- UNVERIFIED: CI run for the latest workflow change was queued:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52105807264
+- Next action: inspect the new run; fix any real link issues before proceeding.
