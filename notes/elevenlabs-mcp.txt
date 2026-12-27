@@ -2,9 +2,6 @@ ELEVENLABS MCP INTEGRATION
 ==========================
 
 Date: 2026-12-27
-Repositories:
-- Pupii plugin: https://github.com/AirysDark/AP-IDE-Plugin
-
 CONFIRMED SOURCE FINDINGS
 -------------------------
 - The maintained MCP server implementation in this plugin is `mcp/server.py`.
@@ -31,4 +28,4 @@ UNVERIFIED / BLOCKERS
 
 NEXT ACTION
 -----------
-Continue plugin-level reliability work and validation. Revisit hosting/client checks only if a concrete issue needs diagnosing.
+Do not change MCP source or deployment configuration unless the user explicitly requests MCP work. Ordinary development requests target AirysDark/AP-IDE.
