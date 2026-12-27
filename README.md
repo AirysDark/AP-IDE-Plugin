@@ -12,7 +12,6 @@ Pupii is built and configured in this repository, `AirysDark/AP-IDE-Plugin`. Its
 - `plugin.json` — Agent Plugins 1.0 manifest, display name Pupii.
 - `mcp/` — Root-level container-ready Python MCP server exposing protected `speak` and `voice_info` tools, with a public minimal `/health` liveness endpoint. Configure secrets from `mcp/.env.example`; never commit a real `.env` file or API key.
 - The canonical newer server source is `AirysDark/Chatgptpluggin/mcp/`; the older `integrations/elevenlabs-mcp/` implementation is retained for compatibility until Railway's active service configuration is checked.
-- `integrations/elevenlabs-mcp/` — Earlier standalone integration scaffold; the root-level `mcp/` directory contains the newer server variant.
 - `skills/elevenlabs-voice/SKILL.md` — Pupii's configured ElevenLabs voice ID and safe speech-generation routing; requires a host-provided authenticated tool.
 - `skills/elevenlabs-mcp/SKILL.md` — Canonical ElevenLabs MCP server source, Railway deployment settings, bearer-token constraints, and end-to-end verification checklist.
 - `skills/send/SKILL.md` — Verified photo and video sharing from the plugin's `photos/` and `videos/` directories, plus routing for explicit image-generation/editing requests.
