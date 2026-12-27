@@ -47,3 +47,29 @@ Before every task involving code, GitHub, development, research, or repository f
 
 - **Pupii / agent / skills / plugin / memory → `AirysDark/AP-IDE-Plugin`.**
 - **Android app / compiler / board manager / USB upload / APK build → `AirysDark/AP-IDE`, when explicitly requested.**
+
+## Capability routing matrix
+
+Choose the narrowest relevant skill before acting. Read multiple skills only when the task crosses their boundaries.
+
+| User task | Primary skill | Supporting skill(s) | Expected outcome |
+|---|---|---|---|
+| Improve Pupii, agent behavior, or task execution | `github-agent` | `memery`, `repo` | Scoped implementation, tests, verified commit and evidence report |
+| Change how a repository is selected or which project a task belongs to | `repo` | `memery`, `github-agent` | Explicit target and allowed-path boundary before any repository operation |
+| Work on AP-IDE application code, build, board/core management, or USB upload | `ap-ide-development` | `repo`, `github-agent`, `memery` | Source-grounded application change only when explicitly assigned and permitted |
+| Investigate Android, Arduino, toolchain, protocol, or upstream architecture | `research` | `ap-ide-development`, `memery` | Evidence-backed findings separated from assumptions and implemented behavior |
+| Inspect or change plugin manifest, skill metadata, package structure, or documentation checks | `github-agent` | `memery` | Minimal package change validated by plugin CI |
+| Maintain project continuity or recover prior decisions | `memery` | `repo` | Read relevant notes first; persist verified durable findings afterward |
+| Change conversational tone or response behavior | `chat` | `github-agent` if editing the skill | Focused persona/instruction update with no unrelated subsystem changes |
+| Share an existing photo/video or route image generation/editing | `send` | `github-agent` only if the skill itself needs edits | Use the skill's defined media route; do not claim unavailable media exists |
+| Speak or troubleshoot configured ElevenLabs voice | `elevenlabs-voice` or `elevenlabs-mcp` as appropriate | `memery` | Distinguish configured capability from independently verified runtime behavior |
+
+### Routing procedure
+
+1. Classify the requested outcome from the user's words, not from the last file edited.
+2. Apply explicit exclusions first. An instruction to leave a subsystem alone overrides the matrix.
+3. Select one primary skill and only the supporting skills needed for the task.
+4. Confirm the target repository and allowed paths before reading or writing files.
+5. If no skill clearly covers the task, use `github-agent` for safe investigation and propose a focused skill addition only after identifying the repeatable capability gap.
+6. Do not infer that a skill's existence means the capability is connected, executable, or tested. Verify the host/tool route and actual evidence separately.
+
