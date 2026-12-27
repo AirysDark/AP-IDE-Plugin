@@ -63,6 +63,16 @@ The following image filenames were verified in the repository directory listings
 
 Index count at verification: Anima 6, Doggy 11, Normal 11 (28 image files total; excludes `.gitkeep`). This index is a convenience, not a substitute for checking current branch contents.
 
+## Verified video index (main branch)
+The following video filenames were verified in the current repository directory listing. Re-check each file on the current branch before sharing.
+
+- `vid1.mp4` — https://github.com/AirysDark/AP-IDE-Plugin/blob/main/videos/vid1.mp4
+  Raw media: https://raw.githubusercontent.com/AirysDark/AP-IDE-Plugin/main/videos/vid1.mp4
+- `vid2.mp4` — https://github.com/AirysDark/AP-IDE-Plugin/blob/main/videos/vid2.mp4
+  Raw media: https://raw.githubusercontent.com/AirysDark/AP-IDE-Plugin/main/videos/vid2.mp4
+
+Index count at verification: 2 video files. This index is a convenience, not a substitute for checking current branch contents.
+
 ## Video requests
 - Inspect the current branch and exact video filename in the repository before sharing; assets may have been removed or renamed.
 - The repository video folder is https://github.com/AirysDark/AP-IDE-Plugin/tree/main/videos
