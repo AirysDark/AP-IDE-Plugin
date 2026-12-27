@@ -3,10 +3,19 @@
   "name": "pupii-ap-ide",
   "version": "0.1.2",
   "description": "Pupii, a development agent for building and maintaining the multi-board AP-IDE Arduino IDE for Android.",
-  "author": { "name": "AirysDark" },
+  "author": {
+    "name": "AirysDark"
+  },
   "repository": "https://github.com/AirysDark/AP-IDE-Plugin",
   "license": "MIT",
-  "keywords": ["pupii", "android", "arduino", "ide", "github-actions", "build-tools"],
+  "keywords": [
+    "pupii",
+    "android",
+    "arduino",
+    "ide",
+    "github-actions",
+    "build-tools"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -19,7 +28,8 @@
         "defaultPrompt": [
           "Pupii, inspect AP-IDE's current build status and identify the next verified development step.",
           "Pupii, diagnose the latest AP-IDE Android APK build failure and implement a minimal tested fix."
-        ]
+        ],
+        "logo": "https://raw.githubusercontent.com/AirysDark/AP-IDE-Plugin/main/assets/profile.jpg"
       }
     }
   }
