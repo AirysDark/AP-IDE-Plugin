@@ -17,7 +17,7 @@ class AgentBoundaryTests(unittest.TestCase):
 
     def test_routing_skill_has_one_development_target(self):
         skill = (ROOT / "skills/repo/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("The only software-development target is **AirysDark/AP-IDE**", skill)
+        self.assertIn("The only normal software-development target is **AirysDark/AP-IDE**", skill)
         self.assertIn("Do not choose a different development target", skill)
         self.assertNotIn("AP-IDE-Plugin", skill)
 
