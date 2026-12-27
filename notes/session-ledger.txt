@@ -524,3 +524,27 @@ Continuation update — 2026-12-27 (root MCP server)
 - README commit: 6be9c51051f92788dcf048d6a01088983b9d2ea6
 - UNVERIFIED: Runtime, Docker build, MCP-client interoperability, and live ElevenLabs
   speech generation are not yet tested; inspect GitHub Actions after the ledger update.
+
+
+Continuation update — 2026-12-27 (ElevenLabs MCP alignment)
+----------------------------------------------------------
+- INSPECTED: Compared the root MCP implementation and older integration in
+  AirysDark/Chatgptpluggin with AP-IDE-Plugin's existing voice skill and README.
+- CONFIRMED: Chatgptpluggin/mcp/server.py is the newer implementation; it exposes
+  speak and voice_info over /mcp, requires a separate bearer token, and has a
+  public /health liveness endpoint. The older integrations/elevenlabs-mcp/ version
+  remains present, and Railway's active deployment root is not confirmed.
+- CHANGED: Added skills/elevenlabs-mcp/SKILL.md with deployment, authentication,
+  limitations, and verification checklist; linked it from skills/elevenlabs-voice/SKILL.md.
+- CHANGED: Updated README.md and notes/README.txt; created notes/elevenlabs-mcp.txt.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/6354078887a1a7daee470478f5a94baac9af764e
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/4ab1bc0e382bd4921fd85573b3a4b526b27b276f
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/ccfc39c7a2c699439ee8605f82aa4ec5c1a2dbec
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/c66de71c5847323d9dca8b19cef4225ba70ba80c
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/b5b216cd2c7a5625d7693ddaa10a427b1ce9ae10
+- SECURITY: No credentials were read or committed.
+- UNVERIFIED: Railway root directory/domain, service health, authenticated MCP tool
+  discovery, live ElevenLabs request, client playback, and compatibility of the
+  target ChatGPT connector with bearer-token authentication.
+- Next: fetch changed files back from GitHub and inspect the latest plugin validation run.
