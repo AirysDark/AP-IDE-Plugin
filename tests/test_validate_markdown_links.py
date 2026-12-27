@@ -64,6 +64,15 @@ class ValidateMarkdownLinksTests(unittest.TestCase):
         )
         self.assertEqual(validate_markdown_links(self.root), [])
 
+    def test_links_inside_fenced_and_inline_code_are_ignored(self):
+        (self.root / "README.md").write_text(
+            "Example: `[inline](does-not-exist.md)`\n"
+            "```markdown\n[block](also-missing.md)\n```\n"
+            "[real](docs/page.md)\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(validate_markdown_links(self.root), [])
+
     def test_query_string_is_ignored_for_local_file(self):
         (self.root / "README.md").write_text("[page](docs/page.md?view=1)\n", encoding="utf-8")
         self.assertEqual(validate_markdown_links(self.root), [])
