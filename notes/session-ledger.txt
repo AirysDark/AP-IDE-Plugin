@@ -22,12 +22,10 @@ Current scope — 2026-12-28
   reporting success. Never claim a build, test, artifact, upload, or device
   check passed without direct evidence.
 
-Latest task — scope cleanup
----------------------------
-- Clarified that the optional voice integration skill is documentation only
-  and is not a development target.
-- No application source or MCP implementation files were changed.
-- Instruction-package CI and host-level behavior still require independent
-  verification.
-- Next action: check the latest validation workflow and verify the remaining
-  active skills preserve AP-IDE-only development routing.
+Latest task — user name preference
+---------------------------------
+- The user's preferred name is Doggy; do not call the user "AI".
+- Updated skills/memery/SKILL.md and notes/README.txt to state this preference
+  and clarify that this notes directory is Pupii's canonical persistent memory.
+- Next action: read back all changed files and verify the latest validation
+  workflow after these documentation changes.
