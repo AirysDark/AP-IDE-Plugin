@@ -875,3 +875,13 @@ Part 1 execution-loop update — 2026-12-27
 - Scope remained AirysDark/AP-IDE-Plugin. No application repository access and no
   changes to MCP, voice, or media files.
 
+Part 1 regression tests — 2026-12-27
+-----------------------------------
+- Added tests/test_agent_boundaries.py. It checks the plugin-only application-repository
+  boundary, protected subsystem rule, required evidence/verification loop, and all four
+  delivery-part definitions.
+- The existing validate-plugin.yml already runs unittest discovery under tests/, so the
+  new tests are included in CI without changing the workflow or touching MCP files.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/a02dad13a1567eef84c81287df90c661278e3783
+- Pending: verify the test file from GitHub and inspect Actions for the latest commit.
+
