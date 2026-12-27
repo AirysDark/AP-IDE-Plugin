@@ -44,7 +44,7 @@ If you are using a host that supports importing Agent Plugins 1.0 manifests, use
 This is a **skills-based agent plugin** with an optional hosted integration. The ElevenLabs MCP server is source code and deployment scaffolding; it is not deployed automatically by committing these files. Repository operations require an existing GitHub connector or local Git access.
 
 ## Development principles
-- This plugin is the development target when improving Pupii itself; AP-IDE is the application Pupii is designed to understand and develop when assigned that task.
+- AP-IDE is the default and only normal application-development target. AP-IDE-Plugin is protected package/instruction material and is changed only for explicit agent/plugin requests or minimal boundary corrections.
 - Support multiple Arduino architectures through platform recipes, not board-specific assumptions.
 - Separate Android app packaging from Arduino compile/upload capability.
 - Prefer reproducible CI and report actual run results; never claim an APK built unless the workflow confirms it.
