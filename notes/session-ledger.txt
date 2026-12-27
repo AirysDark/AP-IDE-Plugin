@@ -820,3 +820,23 @@ Boundary correction — 2026-12-27
 - NEXT: Restrict all further development, reads, writes, and CI checks to
   AirysDark/AP-IDE-Plugin. Do not inspect AP-IDE as part of continued plugin
   development unless the user explicitly authorizes it.
+
+
+Continuation update — 2026-12-27 (strict repository isolation)
+-------------------------------------------------------------
+- CONFIRMED: Validation run 140 passed before this change:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52115410459
+- CHANGED: Removed the plugin validator's live fetch of
+  https://raw.githubusercontent.com/AirysDark/AP-IDE/main/README.md. The
+  plugin workflow now validates the bundled handover locally and does not
+  request content from the separate application repository.
+- CHANGED: Updated the AP-IDE development skill and README so plugin-only
+  tasks explicitly stay inside AP-IDE-Plugin; access to the application repo
+  requires an explicitly assigned application-development task and permitted scope.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/10cb69315c7cbdc66256c97fed793b2f1deeb7e7
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/96a60a81e589b635c1cfd6497c8a7c119a96c4dd
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/11030ee40947a472235fa67c0a2e1267671cb623
+- UNVERIFIED: Validation run for the isolation changes must complete. No
+  AP-IDE repository content was accessed as part of this continuation.
+- Current boundary: plugin repository only.
