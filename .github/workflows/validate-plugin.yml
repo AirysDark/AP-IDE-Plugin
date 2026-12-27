@@ -1,0 +1,60 @@
+name: Validate Pupii Plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate manifest and skills
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate plugin manifest JSON and required fields
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("plugin.json")
+          manifest = json.loads(path.read_text(encoding="utf-8"))
+          assert manifest.get("$schema") == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", "Unexpected or missing plugin schema"
+          assert isinstance(manifest.get("name"), str) and manifest["name"].strip(), "Missing plugin name"
+          allowed = {
+              "$schema", "name", "version", "description", "author",
+              "homepage", "repository", "license", "keywords", "extensions"
+          }
+          extra = set(manifest) - allowed
+          assert not extra, f"Unsupported top-level manifest keys: {sorted(extra)}"
+          assert isinstance(manifest.get("extensions", {}), dict), "extensions must be an object"
+          print(f"Manifest JSON and basic structure valid: {manifest['name']}")
+          PY
+
+      - name: Validate skill metadata and required project notes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          skills = sorted(Path("skills").glob("*/SKILL.md"))
+          assert skills, "No skills/*/SKILL.md files found"
+
+          for path in skills:
+              text = path.read_text(encoding="utf-8")
+              assert text.startswith("---\n"), f"{path}: missing YAML frontmatter opening"
+              parts = text.split("---\n", 2)
+              assert len(parts) == 3, f"{path}: malformed frontmatter delimiters"
+              frontmatter = parts[1]
+              assert any(line.startswith("name:") and line.split(":", 1)[1].strip() for line in frontmatter.splitlines()), f"{path}: missing name"
+              assert any(line.startswith("description:") and line.split(":", 1)[1].strip() for line in frontmatter.splitlines()), f"{path}: missing description"
+
+          assert Path("notes/README.txt").is_file(), "Missing notes/README.txt"
+          assert Path("notes/session-ledger.txt").is_file(), "Missing notes/session-ledger.txt"
+          print(f"Skill metadata and project notes checks passed for {len(skills)} skills")
+          PY
