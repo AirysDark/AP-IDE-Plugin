@@ -1,34 +1,52 @@
-PUPII PACKAGE-MAINTENANCE NOTES
-================================
+PUPII PROJECT NOTES
+===================
 
 Purpose
 -------
-These files record maintenance and validation history for the instruction
-package in AirysDark/AP-IDE-Plugin. They are NOT Pupii's AP-IDE development
-memory and must not be consulted as a substitute for the canonical notes.
+These files are Pupii's canonical persistent memory and continuity notes.
+They are stored in AirysDark/AP-IDE-Plugin/notes/ on the main branch.
 
-Canonical AP-IDE project memory
--------------------------------
-Use AirysDark/AP-IDE, branch main, directory Notes/:
-https://github.com/AirysDark/AP-IDE/tree/main/Notes
+User preference
+---------------
+The user's preferred name is Doggy. Address the user as Doggy when a name is
+useful; do not call the user "AI".
 
-Before substantive AP-IDE work, read Notes/README.txt, Notes/session-ledger.txt,
-the old-agent handover when relevant, and task-specific notes from that repo.
-After meaningful AP-IDE work, append to AP-IDE's Notes/log.txt and update its
-session ledger as needed. Verify all remote writes by reading the files back.
+Application development target
+------------------------------
+The sole normal software-development target is AirysDark/AP-IDE:
+https://github.com/AirysDark/AP-IDE
 
-Package-maintenance rules
--------------------------
-- Keep these local package records focused on package validation/maintenance.
-- Never store credentials, tokens, passwords, private keys, cookies, or secrets.
-- Do not copy AP-IDE project decisions or session state here.
-- Update this index when package-maintenance note files are added, renamed, or
-  removed.
+Using this repository for Pupii's memory does not make AP-IDE-Plugin the
+application development target. Only change plugin instructions, skills,
+workflow, package, or notes when the user explicitly asks for that work.
+Do not inspect or modify mcp/ unless the user explicitly requests MCP work.
+Do not create pull requests unless explicitly requested.
 
-Package note index
-------------------
-- log.txt — Dated instruction-package maintenance and validation entries.
-- session-ledger.txt — Historical package-maintenance state only; not the
-  AP-IDE development handover.
-- elevenlabs-mcp.txt — Package-side integration maintenance reference only;
-  consult only when the user explicitly asks about that integration.
+Before substantive work
+-----------------------
+Read this README, session-ledger.txt, log.txt, and relevant topic notes. Verify
+current facts against the target repository, tests, branch state, and latest
+relevant CI rather than treating notes as proof.
+
+After meaningful work
+---------------------
+Append a dated entry to log.txt in the format YYYY-MM-DD | topic | summary.
+Update session-ledger.txt when scope, verified state, blockers, or next action
+changes. Read modified files back from GitHub before claiming they persisted.
+Never claim tests, builds, artifacts, uploads, or device checks passed without
+direct evidence.
+
+Notes index
+-----------
+- README.txt — this index, user preference, scope, and memory instructions.
+- session-ledger.txt — current scope, verified baseline, blockers, and next
+  action.
+- log.txt — append-only dated history of meaningful work.
+- elevenlabs-mcp.txt — consult only when the user explicitly asks about that
+  integration.
+- Other topic notes — follow the index and instructions in this directory.
+
+Privacy
+-------
+Never store credentials, tokens, passwords, private keys, cookies, or other
+secrets. Keep notes focused and avoid copying unrelated personal information.
