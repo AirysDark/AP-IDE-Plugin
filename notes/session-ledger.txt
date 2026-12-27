@@ -80,3 +80,23 @@ Validation record
   queued at the last status check and does not include the newline-parser correction.
   The correction commit triggers a newer run whose result remains unverified.
 - No APK build or device test was run.
+
+
+Continuation update — 2026-12-27
+--------------------------------
+- CONFIRMED: Validation run 8 passed after the YAML frontmatter newline fix:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52105330816
+- CONFIRMED: Validation run 9 also passed, including the schema download retry
+  handling:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52105346546
+- SUPERSEDED: The earlier statement that the latest validation run was pending
+  is no longer current; runs 8 and 9 completed successfully.
+- CHANGED: Added a README consistency check to validate-plugin.yml. It checks
+  that every skills/*/SKILL.md file is listed in README.md and that local
+  Markdown/image targets in README.md exist.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/306af9d85ae43416ae105551ea13c5a922df7dde
+- UNVERIFIED: Run 10, triggered by that workflow change, was queued at the last
+  status check:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52105468305
+- Next action: inspect run 10 and fix any newly exposed README consistency issue.
