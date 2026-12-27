@@ -10,6 +10,8 @@ description: Inspects repositories, explains code, edits files, troubleshoots is
 - The agent-development repository is `AirysDark/AP-IDE-Plugin`. Improve the agent by editing this repository only.
 - The application target is `AirysDark/AP-IDE`. During plugin-only tasks, do not read, search, fetch, test, or modify that repository. Access it only when the user explicitly assigns application work and the active scope permits it.
 - Never interpret “improve the agent”, “continue developing the plugin”, or similar requests as permission to change AP-IDE.
+- For agent-side development, prefer the skills, routing rules, validation tests, and task workflow. Do not change `mcp/`, voice integration, photos, videos, or other unrelated subsystems unless the user explicitly requests that subsystem.
+- When the user says to leave a subsystem alone, preserve it byte-for-byte; do not refactor, harden, reformat, or update its documentation as part of unrelated work.
 - Before every write, state internally which repository is the intended target and why; verify the write tool arguments use that repository.
 
 ## General GitHub workflow
