@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ap-ide-agent",
+  "version": "0.1.0",
+  "description": "A development agent workflow for building and maintaining the multi-board AP-IDE Arduino IDE for Android.",
+  "author": { "name": "AirysDark" },
+  "repository": "https://github.com/AirysDark/AP-IDE-Plugin",
+  "license": "MIT",
+  "keywords": ["android", "arduino", "ide", "github-actions", "build-tools"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AP-IDE Agent",
+        "shortDescription": "Develop and build AP-IDE for Android",
+        "longDescription": "Guides repository inspection, Android APK build troubleshooting, multi-architecture Arduino toolchain work, USB upload planning, CI validation, and careful documentation updates for AP-IDE.",
+        "developerName": "AirysDark",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Inspect AP-IDE's current build status and identify the next verified development step.",
+          "Diagnose the latest AP-IDE Android APK build failure and propose a minimal fix."
+        ]
+      }
+    }
+  }
+}
