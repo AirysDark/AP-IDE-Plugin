@@ -182,3 +182,18 @@ Continuation update — 2026-12-27 (bidirectional skill inventory)
 - UNVERIFIED: CI for the corrected workflow is pending; run 18 validates the
   initial workflow edit and may fail due to the syntax issue. Run 19 validates
   the ledger update; check the newest run after this correction.
+
+Continuation update — 2026-12-27 (local plugin logo path)
+---------------------------------------------------------
+- CONFIRMED: The repository tree contains the bundled image at
+  assets/profile.jpg (blob SHA 4daf20685aec74841821a3182e8333cfd6543113).
+- FIXED: plugin.json previously set extensions.com.openai.interface.logo to
+  an absolute raw.githubusercontent.com URL. The package validator treated
+  that URL as a local path and reported a missing file. Changed the manifest
+  value to the existing bundled path assets/profile.jpg.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/d25762b53219613a110a87426a61975494253fa0
+- UNVERIFIED: Confirm the Agent Plugins schema check and the user's packaging
+  validator both accept this relative logo path. The GitHub Actions run for
+  this manifest commit must complete before calling it validated.
+- Next action: fetch plugin.json back from GitHub and inspect the latest CI run.
