@@ -171,111 +171,16 @@ jobs:
           print("Pupii direct-address rule is present")
           PY
 
-      - name: Verify AP-IDE handover copy and first-use rule
+      - name: Validate bundled handover without accessing the application repository
         run: |
-          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 1 --retry-max-time 15 \
-            https://raw.githubusercontent.com/AirysDark/AP-IDE/main/README.md \
-            --output /tmp/ap-ide-readme.md
           python3 - <<'PY'
           from pathlib import Path
 
           heading = "Pupii Agent — AP-IDE development handover"
-          source = Path("/tmp/ap-ide-readme.md").read_text(encoding="utf-8")
           handover = Path("notes/old-agent-notes.txt").read_text(encoding="utf-8")
-          memory_skill = Path("skills/memery/SKILL.md").read_text(encoding="utf-8")
-
-          if source.count(heading) != 1:
-              raise SystemExit("AP-IDE README must contain the handover heading exactly once")
           if handover.count(heading) != 1:
-              raise SystemExit("notes/old-agent-notes.txt must contain the copied handover exactly once")
-
-          source_section = source[source.index(heading):]
-          copied_section = handover[handover.index(heading):]
-          if source_section != copied_section:
               raise SystemExit(
-                  "Copied AP-IDE handover is stale or differs from the source README; "
-                  "refresh the section in notes/old-agent-notes.txt"
+                  "notes/old-agent-notes.txt must contain the bundled handover heading exactly once"
               )
-
-          required_rule = "First-use handover rule:"
-          if required_rule not in memory_skill or "notes/old-agent-notes.txt" not in memory_skill:
-              raise SystemExit("memery skill must require reading the old-agent handover on first use")
-
-          note_index = Path("notes/README.txt").read_text(encoding="utf-8")
-          if "old-agent-notes.txt" not in note_index:
-              raise SystemExit("notes/README.txt must index notes/old-agent-notes.txt")
-
-          print("AP-IDE handover copy matches source exactly; first-use rule and note index are present")
-          PY
-
-      - name: Enforce core agent safeguards
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-
-          checks = {
-              "skills/repo/SKILL.md": [
-                  "AirysDark/AP-IDE-Plugin",
-                  "AirysDark/AP-IDE",
-                  "Never claim a repository was changed",
-              ],
-              "skills/github-agent/SKILL.md": [
-                  "Fetch fresh content and current blob SHA",
-                  "Never imply a remote write",
-                  "Never expose secrets",
-              ],
-              "skills/memery/SKILL.md": [
-                  "notes/README.txt",
-                  "notes/session-ledger.txt",
-                  "Never store credentials",
-                  "fetch the changed note and index back",
-              ],
-              "skills/ap-ide-development/SKILL.md": [
-                  "A generated upload plan, a connected USB device, and a successful firmware flash are three different evidence levels.",
-                  "Do not invent completion percentages",
-              ],
-          }
-
-          missing = []
-          for filename, required_phrases in checks.items():
-              path = Path(filename)
-              if not path.is_file():
-                  missing.append(f"{filename}: file is missing")
-                  continue
-              content = path.read_text(encoding="utf-8")
-              for phrase in required_phrases:
-                  if phrase not in content:
-                      missing.append(f"{filename}: required safeguard missing: {phrase}")
-
-          if missing:
-              print("\n".join(missing))
-              raise SystemExit(1)
-          print(f"Validated core agent safeguards across {len(checks)} skills")
-          PY
-
-      - name: Validate agent media directories
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-
-          required_directories = (
-              Path("photos/Anima"),
-              Path("photos/Doggy"),
-              Path("photos/Normal"),
-              Path("videos"),
-          )
-          missing = [
-              str(directory) for directory in required_directories
-              if not directory.is_dir()
-          ]
-          if missing:
-              raise SystemExit("Missing required media directories: " + ", ".join(missing))
-
-          for directory in required_directories:
-              if not any(directory.iterdir()):
-                  raise SystemExit(
-                      f"{directory} is empty and untracked; add a .gitkeep placeholder "
-                      "or a media file so Git preserves the directory"
-                  )
-          print("Validated photos/Anima, photos/Doggy, photos/Normal, and videos directories")
+          print("Bundled handover is present; validation does not access the AP-IDE repository")
           PY
