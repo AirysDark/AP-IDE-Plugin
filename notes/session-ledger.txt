@@ -256,3 +256,20 @@ Continuation update — 2026-12-27 (consistent user address)
 - UNVERIFIED: CI triggered by this skill and ledger change must complete.
 - Next action: fetch the updated chat skill and ledger from GitHub and inspect
   the newest validation run.
+
+
+Continuation update — 2026-12-27 (CI guard for Doggy address rule)
+--------------------------------------------------------------------
+- CONFIRMED: Validation runs 30 and 31 both completed successfully:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52107352821
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52107362923
+- CHANGED: .github/workflows/validate-plugin.yml now includes a dedicated
+  regression check requiring skills/chat/SKILL.md to retain Pupii's explicit
+  rule to address the user as “Doggy” in direct replies.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/6dd98fbf519a236e2b89c45ac1dc8631f29b5f9b
+- VERIFIED: The workflow file was fetched back from GitHub and contains the
+  new step; the skill text and required notes were checked against remote main.
+- UNVERIFIED: CI for the new workflow guard and the subsequent ledger update
+  has not yet completed.
+- Next action: inspect the latest validation run and fix any YAML or CI issue.
