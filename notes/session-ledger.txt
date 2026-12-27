@@ -1,7 +1,7 @@
 PUPII DEVELOPMENT SESSION LEDGER
 ================================
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 Repository: AirysDark/AP-IDE-Plugin
 Branch: main
 
@@ -1030,3 +1030,19 @@ Validation follow-up — 2026-12-28
 - NEXT: Recheck Actions for the newest commit. Host import and a real authorized
   read-only task remain external acceptance gates. No PR was created; scope
   remained AP-IDE-Plugin only.
+
+
+Continuation update — 2026-12-28 (persistent-log CI gate)
+--------------------------------------------------------
+- CHANGED: Extended .github/workflows/validate-plugin.yml so notes/log.txt is
+  required to exist and contain non-whitespace content in the workflow's required
+  notes validation, alongside README and the session ledger.
+- CHANGED: Added a regression test in tests/test_release_readiness.py asserting
+  that CI includes notes/log.txt in the required non-empty note checks.
+- COMMITS:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/61300983f2654d619805777f407a52d31b942bf3
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/96ebfe3e66acea7f0cdbf78b7c8c0c133ad2af15
+- UNVERIFIED: The new exact-commit workflow result is pending; the latest known
+  run before these changes was still in progress.
+- NEXT: Verify the workflow for the newest commit and fetch the changed files
+  back from GitHub before reporting completion.
