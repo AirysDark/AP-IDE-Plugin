@@ -475,3 +475,29 @@ Continuation update — 2026-12-27 (ElevenLabs voice skill)
 - Limitation: This skill is instruction only; actual audio requires a host-provided
   authenticated ElevenLabs speech-generation tool. No audio generation integration
   was added by this change.
+
+
+Continuation update — 2026-12-27 (ElevenLabs MCP integration scaffold)
+-----------------------------------------------------------------------
+- CHANGED: Created `integrations/elevenlabs-mcp/` with `.env.example`,
+  `.gitignore`, `Dockerfile`, `requirements.txt`, and `server.py`.
+- IMPLEMENTED IN SOURCE: Async `speak(text)` MCP tool calls the ElevenLabs
+  text-to-speech endpoint, returns base64-encoded MP3, enforces a configurable
+  text length, handles missing/invalid API key and quota errors, and protects
+  the HTTP `/mcp` endpoint with a separate bearer token.
+- SECURITY: No real credentials were added. `.env.example` contains placeholders
+  only; `.gitignore` ignores `.env` and Python artifacts while allowing
+  `.env.example`.
+- CHANGED: README now documents the integration and explicitly says it is not
+  deployed or runtime-validated merely by being committed.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/ba7c5d7dd151728bc05a264068e27a03113798f1
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/5ab4cfbe4ba10483e1f5e1a0becbc0be0cfc39e6
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/b9e555bdbf1585e0d4b74ce9a8fcc6ab0ec47acb
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/eaee85b48e1bb517c1fa5f6332d2854caf5df0c9
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/869559b3dcedf9ddcff249a7e09709c8e113848a
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/5da0b4be45a7f1c47af57daed381636f870d38b6
+- UNVERIFIED: Runtime, Docker build, MCP client compatibility, and live ElevenLabs
+  generation have not been tested. CI status for these changes must be checked.
+- Next: fetch all integration files and README back from GitHub, inspect the latest
+  validation workflow result, and address any integration-specific validation gaps.
