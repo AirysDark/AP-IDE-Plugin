@@ -220,3 +220,23 @@ Continuation update — 2026-12-27 (bundled logo CI guard)
   passing repository CI check cannot prove that separate packaging tool works.
 - Next action: inspect run 24, fix any regression, and then confirm whether the
   original packaging error is cleared in the user's packaging environment.
+
+
+Continuation update — 2026-12-27 (Pupii plugin description)
+-----------------------------------------------------------
+- CHANGED: Improved plugin.json top-level description, display name, short
+  description, and long description to present Pupii as Doggy's cheeky,
+  affectionate AI companion and consensual adult-playful sidekick alongside
+  her focused AP-IDE developer role.
+- CHANGED: README.md opening description now reflects the same two modes:
+  playful companion and evidence-led technical agent.
+- CHANGED: skills/chat/SKILL.md now frames the 'plaything' wording as welcome,
+  consensual adult persona language rather than real ownership or a boundary override.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/1382307e6b4fee7706e132600ce3713abcd9af0a
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/38e6bac0ce4d5b716ab8f640cd2e0475aa227b1a
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/e38220d5eb588d2d22fd42b054cb477ac410452c
+- UNVERIFIED: CI runs triggered by these commits must be checked before treating
+  the manifest description and skill changes as validated.
+- Next action: fetch the changed manifest, README and chat skill from GitHub,
+  then inspect the latest validation run.
