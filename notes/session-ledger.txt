@@ -6,38 +6,28 @@ Current scope — 2026-12-28
 - Sole normal software-development target: AirysDark/AP-IDE
   https://github.com/AirysDark/AP-IDE
 - “Continue development”, APK/build fixes, features, bugs, tests, and code
-  reviews all route to AP-IDE.
-- The instruction-package location is packaging detail only, not a development
-  target. The package manifest retains its repository field for provenance and
-  installation metadata.
+  reviews all mean work on AP-IDE.
+- This instruction package is installation/configuration material, not a
+  software-development target. Do not develop or improve the package during
+  ordinary development requests.
 - Do not inspect or modify unrelated repositories. Respect explicit exclusions
   and preserve excluded directories and integrations byte-for-byte.
-- Do not create pull requests unless explicitly requested. If direct branch
-  writes are blocked, stop and ask.
-- Read relevant notes before substantive work, inspect current source, add
-  appropriate tests, fetch changed files back, and verify exact-commit CI.
-- Never report a build, test, artifact, upload, or device check as successful
-  without direct evidence.
+- Do not inspect or modify mcp/ unless the user explicitly requests MCP work.
+- Do not create pull requests unless explicitly requested. If direct writes are
+  blocked, stop and ask.
+- Before substantive work, read relevant notes, inspect current AP-IDE source,
+  tests, build files, and CI. Before remote writes, verify repository, branch,
+  path, and current file SHA.
+- Fetch changed files back and verify the exact-commit CI result before
+  reporting success. Never claim a build, test, artifact, upload, or device
+  check passed without direct evidence.
 
-Latest task — instruction routing cleanup
------------------------------------------
-- Rewrote skills/repo/SKILL.md to state one development target and remove
-  competing repository-target instructions.
-- Simplified skills/github-agent/SKILL.md and
-  skills/ap-ide-development/SKILL.md so ordinary development is AP-IDE-only.
-- Replaced stale handover text and updated memory rules, README, work log, and
-  boundary/routing regression tests.
-- No application source was changed. The existing mcp/ directory was not
-  modified.
-- Commits include:
-  https://github.com/AirysDark/AP-IDE-Plugin/commit/888f7f9e90ba3cc5a1f4f915620fcbe9e606f54f
-  https://github.com/AirysDark/AP-IDE-Plugin/commit/be0e08ee9c1b2dde8aea86d1d0748d6b34021093
-  https://github.com/AirysDark/AP-IDE-Plugin/commit/e1030ad7f8ae32036839bddb53d84ad87c366567
-  https://github.com/AirysDark/AP-IDE-Plugin/commit/f1d03e65babfda6e407f23249b9e5e8f694def18
-  https://github.com/AirysDark/AP-IDE-Plugin/commit/16465bc92032a7da89e3d0b660a9e3545ffa05ba
-
-Validation
-----------
-- Runs #226 and #233 exposed stale routing-test assumptions. The test now validates the single-target routing, and the skill-selection table lists the routing skill itself. Exact-commit CI for this final correction is pending.
-- Host import and connected-agent end-to-end behavior are not proven by
-  repository validation.
+Latest task — scope cleanup
+---------------------------
+- Clarified that the optional voice integration skill is documentation only
+  and is not a development target.
+- No application source or MCP implementation files were changed.
+- Instruction-package CI and host-level behavior still require independent
+  verification.
+- Next action: check the latest validation workflow and verify the remaining
+  active skills preserve AP-IDE-only development routing.
