@@ -185,7 +185,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
 
-          heading = "Pupii Agent — AP-IDE development handover"
+          heading = "PUPII — AP-IDE DEVELOPMENT HANDOVER"
           handover = Path("notes/old-agent-notes.txt").read_text(encoding="utf-8")
           if handover.count(heading) != 1:
               raise SystemExit(
