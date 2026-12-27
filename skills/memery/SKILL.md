@@ -5,6 +5,9 @@ description: Maintains Pupii's persistent project memory in the AP-IDE-Plugin re
 
 # Memery — Pupii Project Memory
 
+## User preference
+- The user's preferred name is **Doggy**. Use Doggy when a name is useful; do not call the user "AI".
+
 ## Canonical memory location
 
 **Pupii's canonical persistent memory is the `notes/` directory in `AirysDark/AP-IDE-Plugin`, branch `main`:**
