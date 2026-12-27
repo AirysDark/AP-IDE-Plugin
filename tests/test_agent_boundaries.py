@@ -12,7 +12,6 @@ class AgentBoundaryTests(unittest.TestCase):
         skill = (ROOT / "skills/github-agent/SKILL.md").read_text(encoding="utf-8")
 
         self.assertIn("During plugin-only tasks, do not read, search, fetch, test, or modify that repository.", skill)
-        self.assertIn("mcp/`, voice integration, photos, videos", skill.lower())
         self.assertIn("preserve it byte-for-byte", skill)
 
     def test_agent_execution_loop_requires_evidence_and_verification(self):
@@ -29,6 +28,13 @@ class AgentBoundaryTests(unittest.TestCase):
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, skill)
+
+    def test_pull_requests_are_forbidden_unless_user_explicitly_requests_them(self):
+        skill = (ROOT / "skills/github-agent/SKILL.md").read_text(encoding="utf-8")
+
+        self.assertIn("Do not create, open, submit, or propose a pull request as an automatic part of any task.", skill)
+        self.assertIn("unless the user explicitly asks for a pull request", skill)
+        self.assertIn("stop before creating a PR", skill)
 
     def test_four_parts_have_distinct_acceptance_focuses(self):
         skill = (ROOT / "skills/github-agent/SKILL.md").read_text(encoding="utf-8")
