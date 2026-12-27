@@ -14,6 +14,7 @@ class ValidateMarkdownLinksTests(unittest.TestCase):
         (self.root / "docs").mkdir()
         (self.root / "docs" / "page.md").write_text("# Page\n", encoding="utf-8")
         (self.root / "image.png").write_bytes(b"fixture")
+        (self.root / "docs" / "page(one).md").write_text("# Parentheses\n", encoding="utf-8")
 
     def tearDown(self):
         self.temp.cleanup()
@@ -22,6 +23,10 @@ class ValidateMarkdownLinksTests(unittest.TestCase):
         (self.root / "README.md").write_text(
             "[page](docs/page.md#intro) ![image](image.png)\n", encoding="utf-8"
         )
+        self.assertEqual(validate_markdown_links(self.root), [])
+
+    def test_local_target_with_parentheses(self):
+        (self.root / "README.md").write_text("[page](docs/page(one).md)\n", encoding="utf-8")
         self.assertEqual(validate_markdown_links(self.root), [])
 
     def test_missing_target_is_reported(self):
