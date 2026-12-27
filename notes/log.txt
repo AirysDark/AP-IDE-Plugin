@@ -9,6 +9,7 @@ secrets. This log supports AP-IDE development continuity.
 
 Entries
 -------
+2026-12-28 | Pupii memory path restored | Updated the published Pupii package to use AirysDark/AP-IDE-Plugin/notes/ as its canonical persistent memory, matching skills/memery/SKILL.md in the source repository. Release 0.1.3 was saved and read back; the published skill references plugin notes and no longer directs memory reads/writes to AP-IDE/Notes. The application development target remains AirysDark/AP-IDE. Next: ensure the repository manifest version matches the published release and check the editor's displayed skill refresh.
 2026-12-28 | Scope boundary cleanup | Reaffirmed AirysDark/AP-IDE as the sole normal software-development target. The instruction package is installation/configuration material, not a development target. Clarified that the optional voice integration skill does not authorize MCP changes; mcp/ remains untouched unless explicitly requested. No application source was changed. Exact-commit validation and host-level behavior remain to be checked. Next: verify active skill routing, changed-file read-back, and the newest validation workflow.
 2026-12-28 | CI failure fixed | Run #240 failed because the workflow expected an obsolete handover heading; all 33 unit tests and Markdown link validation passed before that step. Updated the check to match the actual AP-IDE handover heading. Fix committed as eaad50b5f2b41611ff125a2279f14dabb8eeb4d1. Awaiting validation on the new commit; no AP-IDE source or MCP implementation was changed.
 
