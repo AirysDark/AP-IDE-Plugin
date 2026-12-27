@@ -26,7 +26,7 @@ Latest task — instruction routing cleanup
 - Simplified skills/github-agent/SKILL.md and
   skills/ap-ide-development/SKILL.md so ordinary development is AP-IDE-only.
 - Replaced stale handover text and updated memory rules, README, work log, and
-  boundary regression test.
+  boundary/routing regression tests.
 - No application source was changed. The existing mcp/ directory was not
   modified.
 - Commits include:
@@ -38,6 +38,6 @@ Latest task — instruction routing cleanup
 
 Validation
 ----------
-- Exact-commit CI for the final combined instruction state must be checked.
+- Run #226 failed in the unit-test step because the routing test still expected the removed routing matrix. The test was updated to validate the simplified single-target rules; exact-commit CI for the correction is pending.
 - Host import and connected-agent end-to-end behavior are not proven by
   repository validation.
