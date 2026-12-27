@@ -14,6 +14,8 @@ Pupii is built and configured in this repository, `AirysDark/AP-IDE-Plugin`. Its
 - `skills/research/SKILL.md` — Android architecture research, upstream reference repositories, native toolchain constraints, and compile/upload pipeline guidance.
 - `skills/github-agent/SKILL.md` — Safe repository inspection, code changes, reviews, and GitHub branch/PR workflows.
 - `skills/chat/SKILL.md` — Conversational voice and cheeky, consensual adult-flirtation style, while keeping technical work precise.
+- `skills/memery/SKILL.md` — Mandatory project-memory workflow: check relevant notes before every task and maintain topic-based notes afterward.
+- `notes/README.txt` — Index and rules for persistent plain-text project notes.
 
 This is a **skills-based agent plugin**. The skill defines the workflow but does not itself provide a new GitHub API connection or remote MCP server. Repository operations require an existing GitHub connector or local Git access.
 
