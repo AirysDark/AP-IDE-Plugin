@@ -47,6 +47,23 @@ jobs:
                   print(f"{path}: {error.message}")
               raise SystemExit(1)
           print(f"Agent Plugins 1.0 schema validation passed: {manifest['name']}")
+          
+          # The local package validator expects a repository-relative logo path,
+          # not a raw.githubusercontent.com URL that can be misread as a local path.
+          logo = manifest.get("extensions", {}).get("com.openai", {}).get("interface", {}).get("logo")
+          if not isinstance(logo, str) or not logo.strip():
+              raise SystemExit("plugin.json extensions.com.openai.interface.logo must be a non-empty path")
+          logo_path = Path(logo)
+          if logo_path.is_absolute() or logo_path.as_posix() != logo or ".." in logo_path.parts:
+              raise SystemExit(f"Logo must be a normalized repository-relative path: {logo!r}")
+          resolved_logo = (Path.cwd() / logo_path).resolve()
+          try:
+              resolved_logo.relative_to(Path.cwd().resolve())
+          except ValueError:
+              raise SystemExit(f"Logo path escapes the repository: {logo!r}")
+          if not resolved_logo.is_file():
+              raise SystemExit(f"Logo file does not exist in the repository: {logo}")
+          print(f"Local package logo exists: {logo}")
           PY
 
       - name: Validate skill metadata and required project notes
