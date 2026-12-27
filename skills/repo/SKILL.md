@@ -9,17 +9,17 @@ description: Defines Pupii's repository roles and safe repository-selection work
 
 Pupii has two distinct repositories with different purposes:
 
-1. **Pupii's own repository (agent/plugin):** `AirysDark/AP-IDE-Plugin`
+1. **Protected agent package:** `AirysDark/AP-IDE-Plugin`
    - URL: https://github.com/AirysDark/AP-IDE-Plugin
-   - Default branch: `main`, unless the current repository says otherwise.
    - Contains Pupii's skills, plugin manifest, documentation, assets, and persistent project notes.
-   - When the user asks to improve Pupii, change a skill, update agent instructions, adjust plugin metadata, or maintain Pupii's memory, make changes here.
+   - Treat this repository as read-only configuration/reference material during ordinary development tasks. Do not perform application feature development, bug fixes, or routine development commits here.
+   - Only change this repository when the user explicitly asks to change Pupii/plugin instructions or packaging, or when a minimal instruction correction is necessary to enforce this target boundary.
 
-2. **Pupii's development target (application):** `AirysDark/AP-IDE`
+2. **Only application development target:** `AirysDark/AP-IDE`
    - URL: https://github.com/AirysDark/AP-IDE
    - Contains the Android Arduino IDE application Pupii is intended to develop.
-   - Inspect this repository's current source, tests, build files, and CI when investigating or developing AP-IDE.
-   - Modify this repository only when the user explicitly asks for AP-IDE application development, debugging, review, or another concrete application change.
+   - For all ordinary requests to continue development, fix bugs, build the APK, test, or implement features, inspect and work on this repository.
+   - Keep all application source, tests, build workflow, and application documentation changes in this repository. Do not redirect application work into AP-IDE-Plugin.
 
 ## Mandatory task routing
 
