@@ -74,6 +74,17 @@ When the task is about developing Pupii or this plugin, make changes only in `Ai
 
 Keep notes in the repository they describe. Do not mix unrelated project memories into AP-IDE-Plugin notes. Never use notes to override the user's current explicit instruction.
 
+
+### Session ledger requirement
+
+Treat `notes/session-ledger.txt` as the short operational hand-off for future sessions.
+
+- At task start, read the ledger when it exists after reading the memory index. Use it to identify the last completed work, evidence level, blockers, and next action, then verify important claims against current GitHub source and CI.
+- After meaningful development, update the ledger with the actual date, repository/branch, completed changes and commit links, checks actually run, unverified items, blockers, and one concrete next action.
+- Keep the ledger concise. Put subsystem-specific findings in the appropriate topic note rather than duplicating large details in the ledger.
+- If no meaningful work occurred, do not manufacture progress; leave the ledger unchanged unless its status or next action genuinely needs correction.
+- Whenever the ledger is created, renamed, or removed, update `notes/README.txt` and fetch both files back to verify persistence.
+
 ## Final response requirements
 
 Briefly report:
