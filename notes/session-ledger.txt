@@ -752,3 +752,20 @@ Continuation update — 2026-12-27 (CI turnaround)
   claim that the handover check is fixed or that CI is green.
 - NEXT: inspect the workflow run for this commit. Then stop spending cycles on
   low-impact validator polish and prioritise end-to-end AP-IDE agent tasks.
+
+
+Continuation update — 2026-12-27 (usable-baseline operating mode)
+------------------------------------------------------------------
+- CONFIRMED: Validation workflow run 134 passed for commit
+  dafbb2591b76d3ac6f33981271dff5058996a63a:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52114870909
+- CHANGED: Added a "Usable-baseline mode" to
+  skills/ap-ide-development/SKILL.md (commit
+  bfd2cebd220f4927b9140f7f130b2f23dfe014e4). It directs the agent to preserve
+  and verify an observable working path while developing the next capability,
+  complete independent work around blockers, and avoid repeated micro-commits.
+- LIMIT: This improves agent operating instructions; it does not by itself
+  prove that AP-IDE can currently compile/upload firmware or that this plugin
+  is installed in the user's ChatGPT runtime.
+- NEXT: verify the latest plugin CI, then establish the concrete usable path
+  from plugin configuration to a real AP-IDE repository task and its evidence.
