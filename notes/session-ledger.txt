@@ -967,3 +967,21 @@ Part 4 release and usability readiness — 2026-12-27
   Host import and end-to-end connected-agent behavior are not verified by CI.
 - Scope: AP-IDE-Plugin only. No app repository access; no MCP, voice, or media
   implementation files changed.
+
+
+Part 4 release record usability improvement — 2026-12-27
+-------------------------------------------------------
+- CHANGED: Extended RELEASE_CHECKLIST.md with a copyable release-record template
+  capturing version/tag, exact commit, workflow run/conclusion, host import,
+  GitHub authorization/read-only task, integrations, limitations, UTC date, and reviewer.
+- CHANGED: Added a regression test requiring those release-record fields, so the
+  template cannot silently disappear or lose key evidence fields.
+- COMMITS:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/1f442a01738e61f68266c2e2709ef0ac0395050e
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/db9138256898c1655e1e3dd4658ccad4649ab63e
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/ad51bc88dcd8172f1a2fda07aa05c2a371285938
+- VALIDATION: Earlier exact-commit run 170 passed for
+  ae49a9148f71d0455cc5ddb0023ec24a9e4a95bd. The new changes need their own
+  latest-commit Actions run; do not treat run 170 as validation of these changes.
+- SCOPE: AP-IDE-Plugin agent-side release docs/tests only. No reads or writes to
+  the AP-IDE application repository and no changes to mcp/, voice, or media.
