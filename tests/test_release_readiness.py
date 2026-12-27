@@ -82,7 +82,7 @@ class ReleaseReadinessTests(unittest.TestCase):
             for line in (ROOT / "notes/log.txt").read_text(encoding="utf-8").splitlines()
             if line.strip()
         ]
-        self.assertRegex(log_lines[-1], r"^\\d{4}-\\d{2}-\\d{2} \\| ")
+        self.assertRegex(log_lines[-1], r"^\d{4}-\d{2}-\d{2} \| ")
 
 
 if __name__ == "__main__":
