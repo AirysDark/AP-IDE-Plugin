@@ -45,13 +45,11 @@ class AgentBoundaryTests(unittest.TestCase):
 
     def test_memery_requires_append_only_log_entries_after_meaningful_work(self):
         skill = (ROOT / "skills/memery/SKILL.md").read_text(encoding="utf-8")
-        index = (ROOT / "notes/README.txt").read_text(encoding="utf-8")
-        log = ROOT / "notes/log.txt"
-
-        self.assertIn("After every meaningful task or work session, append a concise dated entry", skill)
-        self.assertIn("log.txt", index)
-        self.assertTrue(log.is_file())
-        self.assertIn("Entries", log.read_text(encoding="utf-8"))
+        self.assertIn("AirysDark/AP-IDE/Notes/README.txt", skill)
+        self.assertIn("AirysDark/AP-IDE/Notes/log.txt", skill)
+        self.assertIn("Do not silently fall back to the instruction-package repository's", skill)
+        self.assertIn("After every meaningful AP-IDE development task or work session", skill)
+        self.assertIn("not AP-IDE project memory", skill)
 
     def test_four_parts_have_distinct_acceptance_focuses(self):
         skill = (ROOT / "skills/github-agent/SKILL.md").read_text(encoding="utf-8")
