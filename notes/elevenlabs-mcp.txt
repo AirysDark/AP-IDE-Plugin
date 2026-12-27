@@ -4,16 +4,14 @@ ELEVENLABS MCP INTEGRATION
 Date: 2026-12-27
 Repositories:
 - Pupii plugin: https://github.com/AirysDark/AP-IDE-Plugin
-- Pupii app/server: https://github.com/AirysDark/Chatgptpluggin
 
 CONFIRMED SOURCE FINDINGS
 -------------------------
-- The newer MCP server implementation is Chatgptpluggin/mcp/server.py.
+- The maintained MCP server implementation in this plugin is `mcp/server.py`.
 - It exposes speak(text) and voice_info(), uses ElevenLabs text-to-speech, and returns base64-encoded MP3 data.
 - The HTTP MCP endpoint is /mcp and requires Authorization: Bearer MCP_ACCESS_TOKEN.
 - /health is a public liveness endpoint; it does not prove tool authentication or speech generation.
 - Required private variables include ELEVENLABS_API_KEY and a separate MCP_ACCESS_TOKEN. Voice/model defaults are siAKe4zCXHlXZLImxDof and eleven_multilingual_v2.
-- Chatgptpluggin/integrations/elevenlabs-mcp/ is an older implementation and its README specifies a different Railway root directory.
 - Railway's active source/root directory and deployment cannot be inferred from repository contents alone.
 
 PLUGIN CHANGES
@@ -28,12 +26,9 @@ No secrets were read or committed. Never place real API keys or bearer tokens in
 
 UNVERIFIED / BLOCKERS
 ---------------------
-- Which MCP directory Railway currently deploys.
-- Railway deployment health and public domain.
-- Authenticated MCP initialization/tool discovery.
-- Live ElevenLabs speech request and actual client playback.
-- Whether the target ChatGPT connector supports bearer-token authentication. If not, an OAuth-compatible layer or a compatible client configuration is required.
+- USER-CONFIRMED: The user's supplied ElevenLabs setup works 100%. Do not mark the integration itself incomplete in progress estimates.
+- UNVERIFIED HERE: Private Railway configuration and external host/client compatibility have not been independently inspected in this session. Only investigate if a concrete deployment or connection issue appears.
 
 NEXT ACTION
 -----------
-Inspect Railway service source/root directory and deployment settings; then test /health and authenticated MCP discovery without revealing secrets.
+Continue plugin-level reliability work and validation. Revisit hosting/client checks only if a concrete issue needs diagnosing.
