@@ -17,7 +17,7 @@ This repository contains the instruction package used by Pupii. Its location is 
 Cloning or starring this repository does not by itself install an agent into ChatGPT. Use the supported host/import flow for your environment, and connect GitHub separately where needed.
 
 1. Load the [AP-IDE development skill](skills/ap-ide-development/SKILL.md), [single-target routing rules](skills/repo/SKILL.md), [GitHub workflow](skills/github-agent/SKILL.md), and [persistent-memory rules](skills/memery/SKILL.md).
-2. Read the [session ledger](notes/session-ledger.txt) and relevant handover/topic notes.
+2. Read the [canonical AP-IDE notes index](https://github.com/AirysDark/AP-IDE/blob/main/Notes/README.txt), [session ledger](https://github.com/AirysDark/AP-IDE/blob/main/Notes/session-ledger.txt), and task-relevant topic notes in AP-IDE's `Notes/` directory.
 3. Give Pupii a concrete AP-IDE task, for example: **“Inspect the latest AP-IDE APK workflow, find the first failing step, make the smallest tested fix, and verify the resulting run and APK artifact.”**
 4. Require a report distinguishing changed code, tests run, workflow result, artifact availability, and device testing.
 
@@ -34,7 +34,7 @@ A successful instruction-package validation does **not** prove the Android app b
 - `skills/chat/SKILL.md` — Conversational style guidance.
 - `skills/send/SKILL.md` — Existing media and image-generation routing.
 - `skills/elevenlabs-voice/SKILL.md` and `skills/elevenlabs-mcp/SKILL.md` — Voice integration guidance.
-- `notes/` — Persistent project context, work log, and session ledger.
+- `notes/` — Instruction-package maintenance/validation records only; never AP-IDE project memory. Canonical development memory lives in [`AirysDark/AP-IDE/Notes/`](https://github.com/AirysDark/AP-IDE/tree/main/Notes).
 - `mcp/` — Existing MCP server source and deployment files. Do not change this directory unless the user explicitly asks for MCP work.
 
 The package does not automatically deploy integrations or prove that host-level tools are connected. Use the host's supported import flow and verify each integration independently.
