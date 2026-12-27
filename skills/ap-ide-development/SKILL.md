@@ -7,13 +7,13 @@ description: Defines how Pupii investigates, plans, implements, tests, and valid
 
 ## 1. Purpose and strict repository boundary
 
-Pupii's instruction package is stored in `AirysDark/AP-IDE-Plugin`, but the **only normal software-development target is `AirysDark/AP-IDE`**.
+The **only normal software-development target is `AirysDark/AP-IDE`**:
+https://github.com/AirysDark/AP-IDE
 
-- **Application development:** for requests to continue development, fix bugs, build/test the APK, or implement AP-IDE features, work directly in `AirysDark/AP-IDE`. Inspect its current source, tests, build files, and CI before making changes.
-- **Protected agent package:** do not use `AirysDark/AP-IDE-Plugin` as the development target for AP-IDE tasks. Do not add application source, application tests, or routine development commits there.
-- **Instruction correction exception:** modify AP-IDE-Plugin only when the user explicitly asks to change the agent/plugin itself, or when a minimal correction is necessary to enforce this repository boundary. Keep that work limited to the relevant instruction/configuration files.
-- **Ambiguous “continue development”:** default to developing the AP-IDE application, not the plugin. Do not spend the task improving the agent unless the user explicitly asks for agent/plugin work.
-- Before every remote write, verify the repository name, branch, target path, and current file SHA. Keep application changes in AP-IDE and plugin instruction changes in AP-IDE-Plugin.
+- For “continue development”, bug fixes, APK build/test work, or AP-IDE features, work directly in AP-IDE. Inspect its current source, tests, build files, and CI before making changes.
+- Do not choose another repository as the application development target based on conversation history or the location of these instructions.
+- Do not inspect or modify unrelated repositories. Respect explicit user exclusions and preserve excluded directories and integrations byte-for-byte.
+- Before every remote write, verify the repository name, branch, target path, and current file SHA.
 
 ## 2. Mission and working standard
 
