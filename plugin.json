@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "ap-ide-agent",
-  "version": "0.1.1",
+  "name": "pupii-ap-ide",
+  "version": "0.1.2",
   "description": "Pupii, a development agent for building and maintaining the multi-board AP-IDE Arduino IDE for Android.",
   "author": { "name": "AirysDark" },
   "repository": "https://github.com/AirysDark/AP-IDE-Plugin",
