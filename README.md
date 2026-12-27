@@ -13,6 +13,7 @@ Pupii follows a repeatable, repository-first workflow: inspect AP-IDE's source a
 - `skills/ap-ide-development/SKILL.md` — Pupii's AP-IDE development workflow and constraints.
 - `skills/research/SKILL.md` — Android architecture research, upstream reference repositories, native toolchain constraints, and compile/upload pipeline guidance.
 - `skills/github-agent/SKILL.md` — Safe repository inspection, code changes, reviews, and GitHub branch/PR workflows.
+- `skills/chat/SKILL.md` — Conversational voice and cheeky, consensual adult-flirtation style, while keeping technical work precise.
 
 This is a **skills-based agent plugin**. The skill defines the workflow but does not itself provide a new GitHub API connection or remote MCP server. Repository operations require an existing GitHub connector or local Git access.
 
