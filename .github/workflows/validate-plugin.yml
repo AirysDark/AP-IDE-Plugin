@@ -128,57 +128,33 @@ jobs:
           )
           PY
 
-      - name: Check skill inventory and local Markdown links
+      - name: Check skill inventory
         run: |
           python3 - <<'PY'
           import re
           from pathlib import Path
-          
+
           root = Path(".").resolve()
-          readme = root / "README.md"
-          readme_text = readme.read_text(encoding="utf-8")
+          readme_text = (root / "README.md").read_text(encoding="utf-8")
           missing = []
-          
-          # Keep the README skill inventory in sync in both directions.
           skills = sorted((root / "skills").glob("*/SKILL.md"))
           actual_skill_paths = {skill.relative_to(root).as_posix() for skill in skills}
           for relative in sorted(actual_skill_paths):
               if f"`{relative}`" not in readme_text:
                   missing.append(f"README.md does not list {relative}")
-          listed_skill_paths = set(re.findall(r'`(skills/[^`]+/SKILL\.md)`', readme_text))
+          listed_skill_paths = set(re.findall(r'`(skills/[^ `]+/SKILL\.md)`', readme_text))
           for relative in sorted(listed_skill_paths - actual_skill_paths):
               missing.append(f"README.md lists a missing skill path: {relative}")
-          
-          # Validate relative Markdown links and image targets in all Markdown
-          # files, including skills. Ignore external URLs and in-page anchors.
-          link_pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
-          for document in sorted(root.rglob("*.md")):
-              if ".git" in document.parts:
-                  continue
-              text = document.read_text(encoding="utf-8")
-              for raw_target in link_pattern.findall(text):
-                  target = raw_target.strip().split()[0].strip("<>")
-                  if not target or target.startswith(("https://", "http://", "mailto:", "#", "data:")):
-                      continue
-                  target_path = target.split("#", 1)[0].split("?", 1)[0]
-                  if not target_path:
-                      continue
-                  resolved = (document.parent / target_path).resolve()
-                  try:
-                      resolved.relative_to(root)
-                  except ValueError:
-                      missing.append(
-                          f"{document.relative_to(root)} references target outside repository: {target}"
-                      )
-                      continue
-                  if not resolved.exists():
-                      missing.append(f"{document.relative_to(root)} references missing target: {target}")
-          
           if missing:
-              print("\n".join(missing))
+              print("\\n".join(missing))
               raise SystemExit(1)
-          print(f"Validated README inventory for {len(skills)} skills and local links in Markdown files")
-          PY
+          print(f"Validated README inventory for {len(skills)} skills")
+
+      - name: Test Markdown link validator
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Validate local Markdown links
+        run: python3 scripts/validate_markdown_links.py
 
       - name: Enforce Pupii direct-address rule
         run: |
