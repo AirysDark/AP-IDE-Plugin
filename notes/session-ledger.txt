@@ -25,8 +25,12 @@ Current state
 - CONFIRMED: The updated workflow now downloads the versioned Agent Plugins 1.0
   schema from the agentplugins/agent-plugins-spec repository and validates plugin.json
   with jsonschema Draft 2020-12.
-- UNVERIFIED: Run 3 for full schema validation is queued, so that enhanced check has
-  not yet passed. No APK build or device test was run.
+- CONFIRMED: Run 3, which includes full Agent Plugins 1.0 schema validation, passed:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52104948999
+- CONFIRMED: Run 4 also passed after the ledger update:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52104972609
+- UNVERIFIED: Run 5 for stricter YAML skill metadata validation is queued. No APK
+  build or device test was run.
 
 Most recent completed work
 --------------------------
@@ -47,11 +51,13 @@ Current task / next concrete action
   https://github.com/AirysDark/AP-IDE-Plugin/commit/27620015ef3e41717c68991b37a8cffcec3fc896
   https://github.com/AirysDark/AP-IDE-Plugin/commit/6595b2a80beddb5d2b0eee65c55f447356784949
   https://github.com/AirysDark/AP-IDE-Plugin/commit/1038d306c634e5bebed846e85dfec0cff3209cb4
-- Added .github/workflows/validate-plugin.yml with full JSON Schema validation plus
-  skill frontmatter and required-notes checks. The schema is downloaded from its
-  versioned 1.0.0 path; schema source is external and network availability is a CI dependency.
-- Run 1 and run 2 passed. Run 3, which includes the full schema validator, is queued.
-- Next: check run 3's result and fix any real validation or workflow failures.
+- Added .github/workflows/validate-plugin.yml with full JSON Schema validation and
+  stricter YAML parsing for skill frontmatter. The check now validates lowercase
+  kebab-case skill names, folder/name agreement, non-empty descriptions, and required
+  non-empty notes files. Pinned PyYAML and jsonschema versions for reproducibility.
+- Runs 1–4 passed, including the full manifest schema check. Run 5, testing the new
+  YAML metadata validation, is queued at the latest check.
+- Next: inspect run 5 and fix any confirmed failures.
 
 Validation record
 -----------------
@@ -61,6 +67,8 @@ Validation record
   https://github.com/AirysDark/AP-IDE-Plugin/commit/a435022f1385875e957248dfd2e88fd864de314f
 - Full schema validation update:
   https://github.com/AirysDark/AP-IDE-Plugin/commit/632a2bc8554dbe3bb63005da421d5ef58efb77a4
-- Latest workflow file fetched back and confirmed. Runs 1 and 2 passed; run 3 was
-  queued at last check, so full schema validation is not yet confirmed passing.
+- Stricter YAML skill validation:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/707b4b37f88b5b4f2d9f89d0fa52392a9a4d431e
+- Latest workflow fetched back from GitHub; run 3 and run 4 passed. Run 5 for the
+  stricter metadata checks is queued and remains unverified.
 - No APK build or device test was run.
