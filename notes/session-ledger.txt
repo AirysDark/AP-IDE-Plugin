@@ -157,3 +157,20 @@ Continuation update — 2026-12-27 (notes index CI guard)
   https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52106240254
 - Next concrete action: check runs 15 and 16; fix any failure before adding
   further validation.
+
+
+Continuation update — 2026-12-27 (bidirectional skill inventory)
+------------------------------------------------------------------
+- CONFIRMED: Validation runs 16 and 17 both succeeded:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52106261837
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52106278271
+- CHANGED: Workflow now checks the README skill inventory in both directions:
+  every existing skills/*/SKILL.md must be listed, and every README-listed
+  skills/<name>/SKILL.md path must exist. This catches stale skill entries as
+  well as missing entries.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/a789645c5503ed23e91f91d5f3034f7fb4912006
+- UNVERIFIED: CI run triggered by this workflow change; check the newest run
+  before treating the new reverse-inventory check as validated.
+- Next concrete action: inspect the latest CI run, then continue tightening
+  plugin validation only when a specific, testable gap is found.
