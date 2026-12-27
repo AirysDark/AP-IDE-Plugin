@@ -602,3 +602,22 @@ Continuation update — 2026-12-27 (validation regex correction)
   be checked.
 - NEXT: inspect the latest validation run, fix any real failure, then continue
   agent workflow end-to-end testing. No secrets accessed.
+
+
+Continuation update — 2026-12-27 (Markdown link boundary hardening)
+--------------------------------------------------------------------
+- VERIFIED: Validation workflow run 105 passed all 11 steps:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52113519949
+- FIXED: Markdown local-link validation now rejects targets resolving outside
+  the repository root, instead of only checking whether the resolved target
+  exists. This prevents parent-directory traversal links from being accepted
+  as valid repository-local targets.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/4c916f2aea36abb266a01d24b521d27ae23cd57a
+- MEMORY CHECKED: notes/README.txt, notes/session-ledger.txt,
+  notes/old-agent-notes.txt, skills/repo/SKILL.md,
+  skills/github-agent/SKILL.md, skills/ap-ide-development/SKILL.md,
+  skills/memery/SKILL.md, README.md, and validate-plugin.yml.
+- VALIDATION: The workflow source was fetched before editing. The updated
+  workflow has been committed; CI for this new commit is pending inspection.
+- NEXT: confirm the new workflow run passes, then continue adding focused
+  regression checks for the plugin's own repository-validation rules.
