@@ -12,7 +12,8 @@ Pupii is developed in `AirysDark/AP-IDE-Plugin`; the Android application Pupii m
 - **Agent/plugin task:** edit only `AirysDark/AP-IDE-Plugin`—skills, instructions, metadata, bundled references, and agent workflows.
 - **Application task:** edit `AirysDark/AP-IDE` only when the user explicitly asks to develop, debug, review, test, or otherwise work on the AP-IDE application.
 - **Ambiguous “continue development”:** use the active project context. In this plugin project, continue improving the agent, not the application. Do not use ambiguity as permission to write to AP-IDE.
-- Reading AP-IDE as reference to improve agent instructions is allowed when useful; writing to it is not allowed for plugin-only tasks.
+- For plugin-only tasks, do not access, inspect, fetch, test, or modify the AP-IDE repository. Work only from this plugin repository and its bundled notes.
+- Access the AP-IDE repository only after the user explicitly assigns an application-development task and the active task boundary permits it.
 - Before every remote write, verify the repository name, branch, target path, and current file SHA. Never treat a skill edit as an application-code change.
 
 ## 2. Mission and working standard
