@@ -211,7 +211,11 @@ jobs:
           if required_rule not in memory_skill or "notes/old-agent-notes.txt" not in memory_skill:
               raise SystemExit("memery skill must require reading the old-agent handover on first use")
 
-          print("AP-IDE handover copy matches source exactly; first-use rule is present")
+          note_index = Path("notes/README.txt").read_text(encoding="utf-8")
+          if "old-agent-notes.txt" not in note_index:
+              raise SystemExit("notes/README.txt must index notes/old-agent-notes.txt")
+
+          print("AP-IDE handover copy matches source exactly; first-use rule and note index are present")
           PY
 
       - name: Enforce core agent safeguards
