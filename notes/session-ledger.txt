@@ -174,3 +174,11 @@ Continuation update — 2026-12-27 (bidirectional skill inventory)
   before treating the new reverse-inventory check as validated.
 - Next concrete action: inspect the latest CI run, then continue tightening
   plugin validation only when a specific, testable gap is found.
+
+- FOLLOW-UP FIX: Static inspection caught a Python quoting error in the newly
+  added reverse-inventory regex before CI completed. Fixed the regex to use
+  single-quoted Python raw-string syntax in commit
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/fbf38f5c2a7ce84592454082ab5586885ac9fc5a
+- UNVERIFIED: CI for the corrected workflow is pending; run 18 validates the
+  initial workflow edit and may fail due to the syntax issue. Run 19 validates
+  the ledger update; check the newest run after this correction.
