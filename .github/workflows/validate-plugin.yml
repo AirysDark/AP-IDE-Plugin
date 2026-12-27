@@ -107,7 +107,7 @@ jobs:
               if not isinstance(description, str) or not description.strip():
                   raise SystemExit(f"{path}: description must be a non-empty string")
 
-          required_notes = (Path("notes/README.txt"), Path("notes/session-ledger.txt"))
+          required_notes = (Path("notes/README.txt"), Path("notes/session-ledger.txt"), Path("notes/log.txt"))
           for note in required_notes:
               if not note.is_file() or not note.read_text(encoding="utf-8").strip():
                   raise SystemExit(f"Missing or empty required project note: {note}")
