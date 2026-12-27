@@ -2,7 +2,6 @@
 
 import json
 from pathlib import Path
-import re
 import unittest
 
 
@@ -50,6 +49,8 @@ class ReleaseReadinessTests(unittest.TestCase):
             "Workflow conclusion:",
             "Host and import method:",
             "GitHub authorization/read-only task result:",
+            "Pull request created? (must be no unless explicitly requested):",
+            "Persistent log entry verified:",
             "External integrations tested and results:",
             "Known limitations / items not verified:",
             "Release date (UTC):",
@@ -58,6 +59,12 @@ class ReleaseReadinessTests(unittest.TestCase):
         for field in required_fields:
             with self.subTest(field=field):
                 self.assertIn(field, checklist)
+
+    def test_release_checklist_enforces_agent_operating_boundaries(self):
+        checklist = (ROOT / "RELEASE_CHECKLIST.md").read_text(encoding="utf-8").lower()
+        self.assertIn("did not create or open a pull request unless the user explicitly requested one", checklist)
+        self.assertIn("notes/log.txt", checklist)
+        self.assertIn("excluded subsystems untouched", checklist)
 
 
 if __name__ == "__main__":
