@@ -67,5 +67,11 @@ class ReleaseReadinessTests(unittest.TestCase):
         self.assertIn("excluded subsystems untouched", checklist)
 
 
+    def test_ci_requires_the_persistent_log_as_a_nonempty_note(self):
+        workflow = (ROOT / ".github/workflows/validate-plugin.yml").read_text(encoding="utf-8")
+        self.assertIn('Path("notes/log.txt")', workflow)
+        self.assertIn("if not note.is_file() or not note.read_text(encoding=\"utf-8\").strip():", workflow)
+
+
 if __name__ == "__main__":
     unittest.main()
