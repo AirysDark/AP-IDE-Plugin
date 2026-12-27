@@ -1046,3 +1046,22 @@ Continuation update — 2026-12-28 (persistent-log CI gate)
   run before these changes was still in progress.
 - NEXT: Verify the workflow for the newest commit and fetch the changed files
   back from GitHub before reporting completion.
+
+Validation follow-up — 2026-12-28 (exact-commit CI confirmed)
+-------------------------------------------------------------
+- CONFIRMED: GitHub Actions run #189 passed for exact commit
+  40bbd4f31b0d849b302af15960e5e5c6eefece02:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52125329495
+- CONFIRMED: All 11 validation steps succeeded, including the Python regression
+  suite, required-note checks, link checks, and handover boundary checks.
+- CHANGED: Appended the verified outcome and remaining gates to notes/log.txt;
+  this ledger update follows that log entry.
+- STILL NOT VERIFIED: Import into the intended supported host and a real
+  authorized read-only GitHub task. CI does not demonstrate either capability.
+- TOOL LIMITATION: validate-plugin.yml supports workflow_dispatch, but the
+  connected GitHub actions exposed here do not provide a dispatch action. Do not
+  claim a manually dispatched run was started.
+- SCOPE: AP-IDE-Plugin only. No PR created; AP-IDE application repository,
+  mcp/, voice, and media implementation untouched.
+- NEXT: verify the new log/ledger commits with exact-commit CI, then prioritize
+  the external host-import and authorized read-only task acceptance checks.
