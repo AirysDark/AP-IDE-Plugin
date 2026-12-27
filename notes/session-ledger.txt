@@ -691,3 +691,17 @@ Continuation update — 2026-12-27 (code-example false positives)
   the regression fix fully validated.
 - NEXT: confirm CI; then decide whether reference-style Markdown links merit a
   separate parser improvement, keeping this lightweight validator's scope clear.
+
+
+Continuation update — 2026-12-27 (validator scope correction)
+-----------------------------------------------------------------
+- CONFIRMED: Validation run 117 passed the parenthesized-target regression:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52113998521
+- ATTEMPTED: Ignore Markdown link examples inside code spans. During remote edits,
+  escaping/patch alignment became unreliable, so the incomplete change was reverted
+  instead of leaving a broken validator or malformed tests.
+- CHANGED: Restored the known-good parser loop and a clean regression suite; retained
+  the parenthesized filename test. More complex Markdown parsing is deferred until
+  it can be validated locally or updated with a safer full-file replacement.
+- COMMITS: parser 8e99f94fea78efd8671d3c56cc5166218ccddee3; tests 8e24cf038d2a7c00cd167a7841c267248096d252.
+- STATUS: CI for the recovery commits still needs checking.
