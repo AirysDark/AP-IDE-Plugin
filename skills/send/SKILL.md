@@ -23,6 +23,46 @@ Use these current repository locations as the first places to inspect for image 
 
 These are folder locations, not proof that any actual photos have been uploaded. Verify the branch tree and exact filename before sharing. Use raw URLs only after confirming the file exists.
 
+
+## Verified photo index (main branch)
+The following image filenames were verified in the repository directory listings. Use the exact folder and filename to construct the file page or raw URL; still re-check the file exists on the current branch before sharing.
+
+### Anima
+- `file_000000001f2c81fa8eb143e3209239c1.png`
+- `file_00000000af5081faa1357dbe03e73ddb.png`
+- `file_00000000d43481fa82e97f8c15562e5f.png`
+- `flux2klein-9b-edit-1797011214617.jpg`
+- `flux2klein-9b-edit-1797011311608.jpg`
+- `flux2klein-9b-edit-1797011792612.jpg`
+
+### Doggy
+- `flux2klein-9b-edit-1797002383057.jpg`
+- `flux2klein-9b-nsfw-edit-1796995572256.jpg`
+- `flux2klein-9b-nsfw-edit-1796995713495.jpg`
+- `photo1d.png`
+- `photo1dn.jpg`
+- `photo2d.jpg`
+- `photo2dn.jpg`
+- `photo3d.jpg`
+- `photo4d.jpg`
+- `photo5d.jpg`
+- `photo6d.jpg`
+
+### Normal
+- `flux2klein-9b-edit-1797002312930.jpg`
+- `flux2klein-9b-edit-1797002435851.jpg`
+- `flux2klein-9b-edit-1797084277201.jpg`
+- `flux2klein-edit-1797084993794.jpg`
+- `photo1n.jpg`
+- `photo2n.jpg`
+- `photo2n.png`
+- `photo3.png`
+- `photo4.jpg`
+- `photo5.jpg`
+- `photo6.jpg`
+
+Index count at verification: Anima 6, Doggy 11, Normal 11 (28 image files total; excludes `.gitkeep`). This index is a convenience, not a substitute for checking current branch contents.
+
 ## Video requests
 - Inspect the current branch and exact video filename in the repository before sharing; assets may have been removed or renamed.
 - The repository video folder is https://github.com/AirysDark/AP-IDE-Plugin/tree/main/videos
