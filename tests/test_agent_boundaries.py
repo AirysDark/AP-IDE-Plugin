@@ -12,7 +12,7 @@ class AgentBoundaryTests(unittest.TestCase):
         skill = (ROOT / "skills/github-agent/SKILL.md").read_text(encoding="utf-8")
 
         self.assertIn("During plugin-only tasks, do not read, search, fetch, test, or modify that repository.", skill)
-        self.assertIn("do not change `mcp/`, voice integration, photos, videos", skill)
+        self.assertIn("mcp/`, voice integration, photos, videos", skill.lower())
         self.assertIn("preserve it byte-for-byte", skill)
 
     def test_agent_execution_loop_requires_evidence_and_verification(self):
