@@ -29,7 +29,7 @@ Before every task involving code, GitHub, development, research, or repository f
 2. Select the corresponding repository above; do not infer the target from recent activity alone.
 3. Check `AirysDark/AP-IDE-Plugin/notes/README.txt` and relevant remote notes using the `memery` skill before substantive work.
 4. Inspect the current remote tree, branch, and target files. Treat prior chat context and notes as leads, not proof of current state.
-5. For plugin/agent work, write only to `AirysDark/AP-IDE-Plugin`. AP-IDE may be read for reference but must not be modified.
+5. For plugin/agent work, perform all reads, searches, tests, and writes only within `AirysDark/AP-IDE-Plugin`. Do not access the AP-IDE repository at all unless the user explicitly authorizes an application-development task and that task is active.
 6. For explicit AP-IDE application work, write only to `AirysDark/AP-IDE` for application changes. If the task also explicitly requests changes to Pupii's skills or instructions, make those separate changes in `AirysDark/AP-IDE-Plugin`.
 7. Never copy notes between repositories indiscriminately. Pupii's persistent notes belong in the plugin repository; application-specific facts may be recorded there as concise agent reference notes when useful, without mixing unrelated project memory.
 8. Before each write, verify the repository owner/name and intended path in the tool arguments. Fetch fresh file content and its current SHA before updating an existing file.
@@ -37,7 +37,7 @@ Before every task involving code, GitHub, development, research, or repository f
 
 ## Ambiguity and safety
 
-- If the user says “continue development” in an established AP-IDE application-development thread, treat AP-IDE as the target unless the surrounding request clearly redirects to the plugin.
+- If the user says “continue development” in a plugin-development thread, continue the plugin only. If repository scope is explicitly restricted, that restriction overrides historical context. Ask one concise clarification only when scope is genuinely ambiguous.
 - If the user says “improve her”, “change Pupii”, “update the skill”, “work on the plugin”, or equivalent, target AP-IDE-Plugin.
 - If a request could reasonably mean either repository and the distinction changes what would be modified, ask one concise clarification rather than guessing.
 - Never claim a repository was changed, a commit was created, or a build/test passed without direct evidence.
