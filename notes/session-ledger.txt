@@ -38,6 +38,6 @@ Latest task — instruction routing cleanup
 
 Validation
 ----------
-- Run #226 failed in the unit-test step because the routing test still expected the removed routing matrix. The test was updated to validate the simplified single-target rules, and a case-sensitive wording assertion was corrected. Exact-commit CI for the final commit is pending.
+- Runs #226 and #233 exposed stale routing-test assumptions. The test now validates the single-target routing, and the skill-selection table lists the routing skill itself. Exact-commit CI for this final correction is pending.
 - Host import and connected-agent end-to-end behavior are not proven by
   repository validation.
