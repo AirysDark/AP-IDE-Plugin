@@ -31,3 +31,20 @@ Use this checklist before calling a plugin snapshot release-ready. A green valid
 ## Release record
 
 Record the release tag/version, exact commit SHA, validation run URL, host/import method tested, integration checks performed, known limitations, and date. If host import or integration testing was not possible, mark it **not verified** rather than implying success.
+
+Use this copyable record for each release candidate:
+
+```text
+Release tag/version:
+Repository: AirysDark/AP-IDE-Plugin
+Branch:
+Exact commit SHA:
+Validation workflow run URL:
+Workflow conclusion:
+Host and import method:
+GitHub authorization/read-only task result:
+External integrations tested and results:
+Known limitations / items not verified:
+Release date (UTC):
+Reviewer:
+```
