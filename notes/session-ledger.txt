@@ -273,3 +273,20 @@ Continuation update — 2026-12-27 (CI guard for Doggy address rule)
 - UNVERIFIED: CI for the new workflow guard and the subsequent ledger update
   has not yet completed.
 - Next action: inspect the latest validation run and fix any YAML or CI issue.
+
+
+Continuation update — 2026-12-27 (core agent safeguard regression checks)
+------------------------------------------------------------------------
+- CONFIRMED: Run 32 passed, including the Doggy-address regression check:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52107420365
+- CONFIRMED: Run 33 passed for the ledger update:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52107431339
+- CHANGED: .github/workflows/validate-plugin.yml now has an additional
+  contract-check step covering repository boundaries and honest reporting,
+  GitHub write verification and secret handling, persistent memory protocol,
+  and separation of upload-plan evidence from actual device success.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/aa45640cda2b42b8f24ab561a60d86ff0f529bfc
+- VERIFIED: Workflow change was fetched back from GitHub before updating this
+  ledger. CI for this new safeguard step has not yet completed.
+- Next action: inspect the new run; fix any overly brittle or failing checks.
