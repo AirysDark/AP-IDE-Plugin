@@ -579,3 +579,26 @@ Continuation update — 2026-12-27 (plugin documentation alignment)
   the resulting commits. No secrets accessed.
 - NEXT: inspect the latest validation run and fix any concrete failing check;
   then continue with agent workflow testing rather than reopening confirmed voice setup.
+
+
+Continuation update — 2026-12-27 (validation regex correction)
+----------------------------------------------------------------
+- FIXED: Static review found the reverse skill-inventory regex in
+  .github/workflows/validate-plugin.yml used an over-escaped dot and could fail
+  to match README-listed skill paths. Corrected the pattern to match the literal
+  `.md` suffix and corrected diagnostic newline formatting.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/97207a7435c712053ca530d6be447bbd7ed968e9
+- CHANGED: Aligned README.md, notes/elevenlabs-mcp.txt, and
+  skills/elevenlabs-mcp/SKILL.md with the maintained root MCP implementation
+  and the user's confirmation that their ElevenLabs setup works 100%.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/b7f8f85cc668c77d1532b37ca3ec8e2f528c35e1
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/bad656b9af505b6d4d92723573bc4adcc26efaa1
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/acfede87729bd452517bf3c00b96ed9c2aac7806
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/c930f732cbbb5701dfd57c61cb65cfdc57384377
+- VERIFIED: Updated README, topic note, MCP skill, and ledger fetched back from
+  GitHub. The validation workflow correction was committed; run 104 was queued
+  for the prior ledger commit. The newest run after the workflow fix remains to
+  be checked.
+- NEXT: inspect the latest validation run, fix any real failure, then continue
+  agent workflow end-to-end testing. No secrets accessed.
