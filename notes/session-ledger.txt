@@ -1086,3 +1086,14 @@ Continuation update — 2026-12-28 (dated log enforcement)
 - NEXT: append this work to notes/log.txt, fetch all changed files back, and
   verify the newest exact-commit Actions run. Do not claim the new rule passed
   until CI completes successfully.
+
+
+Dated-log test correction — 2026-12-28
+-------------------------------------
+- REVIEW FINDING: Remote read-back caught an over-escaped raw regex in the new
+  Python assertion. Corrected tests/test_release_readiness.py so it matches
+  actual date prefixes instead of literal backslash sequences.
+- COMMIT:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/24f4ce2ec59dcd1e3f2b9630b493ead2cb172354
+- CI for the final combined state must be checked against the newest commit
+  after the mandatory log entry is appended.
