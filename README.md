@@ -57,3 +57,9 @@ The root `mcp/` implementation exposes `speak` and `voice_info`, protects `/mcp`
 
 ## Status
 Skills-based Pupii plugin with a root-level ElevenLabs MCP implementation. The user confirms the ElevenLabs setup works 100%. Plugin validation run 144 passed on 2026-12-27. The workflow is self-contained and no longer fetches files from the separate AP-IDE repository. The connected-agent import route and a real AP-IDE end-to-end development task remain to be verified; plugin CI alone does not establish either.
+
+## Release and usability readiness
+
+Use the [release-readiness checklist](RELEASE_CHECKLIST.md) before tagging or distributing a snapshot. It separates automated package validation from host import, GitHub authorization, external integration, and real application/device verification. The checklist is intentionally explicit about checks that must be marked **not verified** when they have not been performed.
+
+Latest plugin validation: [run #166 passed](https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52117162834) for commit `c54e4b82ce49ea829e7624ac39ac7a34e0cdd282`. This validates the repository package checks only; host import and connected-agent end-to-end operation remain unverified.
