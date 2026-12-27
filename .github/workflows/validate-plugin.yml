@@ -116,12 +116,15 @@ jobs:
           readme_text = readme.read_text(encoding="utf-8")
           missing = []
           
-          # Every skill must be discoverable from the root README.
+          # Keep the README skill inventory in sync in both directions.
           skills = sorted((root / "skills").glob("*/SKILL.md"))
-          for skill in skills:
-              relative = skill.relative_to(root).as_posix()
+          actual_skill_paths = {skill.relative_to(root).as_posix() for skill in skills}
+          for relative in sorted(actual_skill_paths):
               if f"`{relative}`" not in readme_text:
                   missing.append(f"README.md does not list {relative}")
+          listed_skill_paths = set(re.findall(r"`(skills/[^"`]+/SKILL\.md)`", readme_text))
+          for relative in sorted(listed_skill_paths - actual_skill_paths):
+              missing.append(f"README.md lists a missing skill path: {relative}")
           
           # Validate relative Markdown links and image targets in all Markdown
           # files, including skills. Ignore external URLs and in-page anchors.
