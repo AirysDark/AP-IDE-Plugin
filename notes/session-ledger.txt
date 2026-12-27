@@ -29,8 +29,11 @@ Current state
   https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52104948999
 - CONFIRMED: Run 4 also passed after the ledger update:
   https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52104972609
-- UNVERIFIED: Run 5 for stricter YAML skill metadata validation is queued. No APK
-  build or device test was run.
+- CONFIRMED: Runs 5 and 6 failed before skill validation because fetching the
+  external schema returned HTTP 503 (confirmed in run 6 job logs).
+- CONFIRMED: Added curl retry handling for transient schema-download failures and
+  corrected newline handling in the YAML frontmatter parser. These fixes are committed;
+  the latest validation run is pending. No APK build or device test was run.
 
 Most recent completed work
 --------------------------
@@ -55,9 +58,10 @@ Current task / next concrete action
   stricter YAML parsing for skill frontmatter. The check now validates lowercase
   kebab-case skill names, folder/name agreement, non-empty descriptions, and required
   non-empty notes files. Pinned PyYAML and jsonschema versions for reproducibility.
-- Runs 1–4 passed, including the full manifest schema check. Run 5, testing the new
-  YAML metadata validation, is queued at the latest check.
-- Next: inspect run 5 and fix any confirmed failures.
+- Runs 1–4 passed. Runs 5 and 6 failed at the external schema download with HTTP
+  503, before the YAML validation step. The workflow now retries transient curl errors,
+  and the frontmatter newline parsing has been corrected.
+- Next: inspect the latest run for a successful schema download and validate all skills.
 
 Validation record
 -----------------
@@ -69,6 +73,10 @@ Validation record
   https://github.com/AirysDark/AP-IDE-Plugin/commit/632a2bc8554dbe3bb63005da421d5ef58efb77a4
 - Stricter YAML skill validation:
   https://github.com/AirysDark/AP-IDE-Plugin/commit/707b4b37f88b5b4f2d9f89d0fa52392a9a4d431e
-- Latest workflow fetched back from GitHub; run 3 and run 4 passed. Run 5 for the
-  stricter metadata checks is queued and remains unverified.
+- Workflow and ledger were fetched back from GitHub. Latest fixes:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/545820bfe87d8e64dc82e11f77be9b9f04e01592
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/648b3f21ef72ed8945526f9a5f89f387bf89707b
+- Runs 5 and 6 failed on HTTP 503 while downloading the external schema; run 7 was
+  queued at the last status check and does not include the newline-parser correction.
+  The correction commit triggers a newer run whose result remains unverified.
 - No APK build or device test was run.
