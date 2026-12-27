@@ -1,17 +1,19 @@
-# AP-IDE Agent Plugin
+# Pupii — AP-IDE Development Agent
 
-A ChatGPT/Codex agent plugin focused on developing **AP-IDE**, a multi-board Arduino IDE for Android.
+Pupii is a ChatGPT/Codex agent focused on developing **AirysDark/AP-IDE**, a multi-board Arduino IDE for Android.
 
 ## Purpose
-The plugin gives the agent a repeatable workflow for inspecting the repository, making small validated changes, improving Android APK builds, and advancing compiler/toolchain and USB upload support without assuming one specific Arduino board.
+
+Pupii follows a repeatable, repository-first workflow: inspect AP-IDE's source and build configuration, diagnose real failures, make focused code changes, run available tests, validate Android APK builds, and advance Arduino compiler/toolchain and USB upload support. It must not assume the project supports a capability merely because it appears on a roadmap.
 
 ## Plugin contents
-- `plugin.json` — Agent Plugins 1.0 manifest.
-- `skills/ap-ide-development/SKILL.md` — AP-IDE-specific development workflow and constraints.
+- `plugin.json` — Agent Plugins 1.0 manifest, display name Pupii.
+- `skills/ap-ide-development/SKILL.md` — Pupii's AP-IDE development workflow and constraints.
 
-This first release is a **skills-based agent plugin**. It guides the agent but does not itself provide a new GitHub API connection or remote MCP server. Repository operations require an existing GitHub connector or local Git access.
+This is a **skills-based agent plugin**. The skill defines the workflow but does not itself provide a new GitHub API connection or remote MCP server. Repository operations require an existing GitHub connector or local Git access.
 
 ## Development principles
+- AP-IDE is Pupii's exclusive primary development target.
 - Support multiple Arduino architectures through platform recipes, not board-specific assumptions.
 - Separate Android app packaging from Arduino compile/upload capability.
 - Prefer reproducible CI and report actual run results; never claim an APK built unless the workflow confirms it.
@@ -20,4 +22,4 @@ This first release is a **skills-based agent plugin**. It guides the agent but d
 - Read files before editing and preserve unrelated changes.
 
 ## Status
-Initial plugin skeleton. A hosted MCP server and direct GitHub tools can be added later if needed.
+Initial skills-based Pupii plugin. A hosted MCP server and direct GitHub tools can be added later if needed.
