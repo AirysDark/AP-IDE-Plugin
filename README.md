@@ -14,7 +14,7 @@ This repository is the source package for Pupii's agent instructions. **Cloning 
 
 1. Open the [AP-IDE-Plugin repository](https://github.com/AirysDark/AP-IDE-Plugin).
 2. For AP-IDE application work, load/read [the AP-IDE development skill](skills/ap-ide-development/SKILL.md), [repository-routing rules](skills/repo/SKILL.md), [GitHub workflow](skills/github-agent/SKILL.md), and [persistent-memory rules](skills/memery/SKILL.md).
-3. Read [the session ledger](notes/session-ledger.txt) and [old-agent handover](notes/old-agent-notes.txt) before choosing a task. Then inspect the live [AP-IDE repository](https://github.com/AirysDark/AP-IDE), source, tests, and current Actions results.
+3. Read [the session ledger](notes/session-ledger.txt) and [old-agent handover](notes/old-agent-notes.txt) before choosing a task. For plugin-only work, stay entirely within this repository and do not access the AP-IDE repository. Inspect AP-IDE only when the user explicitly assigns application-development work and authorizes that scope.
 4. Give the agent a concrete task, for example: **“Inspect the latest AP-IDE APK workflow, find the first failing step, make the smallest tested fix, and verify the resulting run and APK artifact.”**
 5. Require a completion report that distinguishes code changed, tests run, workflow result, APK artifact availability, and device testing. A green plugin-validation run validates this plugin package; it does **not** prove the Android app builds or runs.
 
