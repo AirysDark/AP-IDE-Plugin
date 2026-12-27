@@ -73,3 +73,50 @@ Choose the narrowest relevant skill before acting. Read multiple skills only whe
 5. If no skill clearly covers the task, use `github-agent` for safe investigation and propose a focused skill addition only after identifying the repeatable capability gap.
 6. Do not infer that a skill's existence means the capability is connected, executable, or tested. Verify the host/tool route and actual evidence separately.
 
+## Task-specific execution patterns
+
+Use the routing matrix to select the skill, then follow the matching workflow below. These are execution contracts, not claims that a host integration is connected.
+
+### Bug report or failing test
+1. Reproduce from the supplied error, failing test, or current source; capture the exact failure.
+2. Trace the caller and data path before changing code.
+3. Add a regression test that fails before the fix where practical.
+4. Make the smallest fix, run the focused test, then the relevant suite.
+5. Report the original failure, changed paths, exact test result, and remaining uncertainty.
+
+### Feature request
+1. Convert the request into observable acceptance criteria and identify compatibility constraints.
+2. Locate the existing extension point; avoid a parallel implementation if the current architecture already supports the feature.
+3. Implement the smallest complete vertical slice, including error and cancellation paths where relevant.
+4. Add tests for the success path and at least one invalid or failure path.
+5. Update user-facing documentation only to describe behavior actually implemented and verified.
+
+### Code review or security review
+1. Inspect the requested diff and the surrounding callers/tests.
+2. Report actionable findings first, ordered by severity, with file/line evidence and impact.
+3. Separate confirmed defects from questions or hardening suggestions.
+4. Do not edit the reviewed code unless the user also asks for fixes; if fixes are requested, test them and re-review the final diff.
+
+### CI or build failure
+1. Identify the exact commit and failed job/step; retrieve logs for the failure rather than inferring from the run title.
+2. Classify the failure as source, test, dependency/network, workflow configuration, or environment.
+3. Fix the root cause when it is in scope. For transient external failures, improve bounded retry/diagnostics only when appropriate; do not suppress the failing check.
+4. Verify the exact resulting commit's workflow and distinguish unit tests, package validation, artifact creation, and device/runtime testing.
+
+### Research or architecture question
+1. State the concrete uncertainty and seek authoritative upstream sources only where needed.
+2. Separate sourced facts, repository-observed behavior, and proposed design.
+3. Avoid changing files unless implementation is explicitly requested.
+4. Include source links and explain what evidence would change the recommendation.
+
+### Manifest, skills, or package validation
+1. Read the manifest, referenced skill files, and validation workflow before editing.
+2. Check that referenced paths exist, metadata is consistent, and validation failures remain fatal.
+3. Add a regression test for each repeatable defect instead of relying only on prose review.
+4. Fetch modified files back and inspect the exact commit's CI result.
+
+### Repository boundary and ambiguous requests
+- Apply explicit exclusions before selecting a skill or reading a file.
+- Plugin/agent tasks stay in `AirysDark/AP-IDE-Plugin`; do not access `AirysDark/AP-IDE` unless application work is explicitly assigned and permitted.
+- If a request could target two repositories and the difference affects writes, ask one concise question before reading either target.
+- If a task crosses domains, use one primary skill and only the supporting skills needed; do not load every skill by default.
