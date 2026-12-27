@@ -985,3 +985,14 @@ Part 4 release record usability improvement — 2026-12-27
   latest-commit Actions run; do not treat run 170 as validation of these changes.
 - SCOPE: AP-IDE-Plugin agent-side release docs/tests only. No reads or writes to
   the AP-IDE application repository and no changes to mcp/, voice, or media.
+
+
+Part 4 latest-CI documentation refresh — 2026-12-27
+----------------------------------------------------
+- Updated README.md to replace the stale run #166 baseline with run #174,
+  successful on exact commit 037e71aa288b93ca121bda72f389ca668f7ed95f.
+- Explicitly records that host import and connected-agent end-to-end operation
+  remain unverified and points readers to the release checklist.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/64faa26583c760b7d6c0c6d3ce8334a15fd23ba5
+- New README and ledger commit requires its own exact-commit Actions verification.
+- Scope: AP-IDE-Plugin documentation and notes only; no mcp/ or AP-IDE application repository access.
