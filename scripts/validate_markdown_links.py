@@ -19,7 +19,7 @@ def validate_markdown_links(root: Path) -> list[str]:
         except (OSError, UnicodeError) as exc:
             errors.append(f"{document.relative_to(root)} cannot be read: {exc}")
             continue
-        for raw_target in LINK_PATTERN.findall(content):
+        # Links inside fenced or inline code are examples, not navigable targets.\n        content = re.sub(r"(?ms)^ {0,3}(```+|~~~+).*?^ {0,3}\\1[^\\n]*(?:\\n|$)", "", content)\n        content = re.sub(r"`+[^`]*`+", "", content)\n        for raw_target in LINK_PATTERN.findall(content):
             target = raw_target.strip().split()[0].strip("<>")
             if not target or target.startswith(EXTERNAL_PREFIXES):
                 continue
