@@ -438,3 +438,14 @@ Continuation update — 2026-12-27 (send skill)
   https://github.com/AirysDark/AP-IDE-Plugin/commit/648a5e7be22d3d09c735e7c86ead88397e409c86
   https://github.com/AirysDark/AP-IDE-Plugin/commit/1bc9307ee61f7a19fca802bcc3dd409037183567
 - UNVERIFIED: CI for the new skill and README update is pending inspection.
+
+
+Continuation update — 2026-12-27 (send photo index)
+---------------------------------------------------
+- CHANGED: Added the verified current-main photo filename index to
+  `skills/send/SKILL.md`, grouped under Anima (6), Doggy (11), and Normal (11).
+  Total indexed image files: 28, excluding .gitkeep placeholders.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/6d7d33e88bcb5609312f092f5874fdc4cf45ef2f
+- VERIFIED: Fetched the updated skill from GitHub and confirmed the index heading
+  exists and the filename section is present.
+- UNVERIFIED: CI status for this commit has not yet been checked.
