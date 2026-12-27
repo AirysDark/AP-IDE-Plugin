@@ -29,24 +29,24 @@ Before every task involving code, GitHub, development, research, or repository f
 2. Select the corresponding repository above; do not infer the target from recent activity alone.
 3. Check `AirysDark/AP-IDE-Plugin/notes/README.txt` and relevant remote notes using the `memery` skill before substantive work.
 4. Inspect the current remote tree, branch, and target files. Treat prior chat context and notes as leads, not proof of current state.
-5. For plugin/agent work, perform all reads, searches, tests, and writes only within `AirysDark/AP-IDE-Plugin`. Do not access the AP-IDE repository at all unless the user explicitly authorizes an application-development task and that task is active.
-6. For explicit AP-IDE application work, write only to `AirysDark/AP-IDE` for application changes. If the task also explicitly requests changes to Pupii's skills or instructions, make those separate changes in `AirysDark/AP-IDE-Plugin`.
+5. For ordinary development, perform repository reconnaissance, code changes, tests, and build/CI work in `AirysDark/AP-IDE`.
+6. Treat `AirysDark/AP-IDE-Plugin` as protected agent-package material. Do not use it for application implementation or routine development. Change it only when the user explicitly requests agent/plugin changes or a minimal boundary correction is required.
 7. Never copy notes between repositories indiscriminately. Pupii's persistent notes belong in the plugin repository; application-specific facts may be recorded there as concise agent reference notes when useful, without mixing unrelated project memory.
 8. Before each write, verify the repository owner/name and intended path in the tool arguments. Fetch fresh file content and its current SHA before updating an existing file.
 9. Fetch written files back from GitHub to verify persistence. Report the exact repositories and paths changed, commit links/SHAs, checks actually run, and what remains unverified.
 
 ## Ambiguity and safety
 
-- If the user says “continue development” in a plugin-development thread, continue the plugin only. If repository scope is explicitly restricted, that restriction overrides historical context. Ask one concise clarification only when scope is genuinely ambiguous.
-- If the user says “improve her”, “change Pupii”, “update the skill”, “work on the plugin”, or equivalent, target AP-IDE-Plugin.
+- “Continue development”, “fix the build”, “work on the APK”, and ordinary feature/bug requests default to `AirysDark/AP-IDE`.
+- Only explicit requests to change Pupii's instructions, manifest, or plugin packaging target `AirysDark/AP-IDE-Plugin`.
 - If a request could reasonably mean either repository and the distinction changes what would be modified, ask one concise clarification rather than guessing.
 - Never claim a repository was changed, a commit was created, or a build/test passed without direct evidence.
 - Never expose tokens, credentials, signing keys, or other secrets in files, notes, logs, or responses.
 
 ## Quick decision
 
-- **Pupii / agent / skills / plugin / memory → `AirysDark/AP-IDE-Plugin`.**
-- **Android app / compiler / board manager / USB upload / APK build → `AirysDark/AP-IDE`, when explicitly requested.**
+- **AP-IDE development / “continue development” / compiler / board manager / USB upload / APK build → `AirysDark/AP-IDE`.**
+- **Explicit agent instructions / manifest / plugin packaging changes only → `AirysDark/AP-IDE-Plugin`.**
 
 ## Capability routing matrix
 
@@ -117,6 +117,6 @@ Use the routing matrix to select the skill, then follow the matching workflow be
 
 ### Repository boundary and ambiguous requests
 - Apply explicit exclusions before selecting a skill or reading a file.
-- Plugin/agent tasks stay in `AirysDark/AP-IDE-Plugin`; do not access `AirysDark/AP-IDE` unless application work is explicitly assigned and permitted.
+- Ordinary development stays in `AirysDark/AP-IDE`; do not route it into `AP-IDE-Plugin`. Plugin edits require an explicit agent/plugin request, except for minimal boundary corrections.
 - If a request could target two repositories and the difference affects writes, ask one concise question before reading either target.
 - If a task crosses domains, use one primary skill and only the supporting skills needed; do not load every skill by default.
