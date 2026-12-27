@@ -807,3 +807,16 @@ Continuation update — 2026-12-27 (AP-IDE build baseline verified)
 - NEXT: keep plugin instructions aligned with this real baseline and verify
   plugin validation run 138 after the ledger commit. Provide the artifact run
   link for immediate APK access rather than claiming a release APK exists.
+
+
+Boundary correction — 2026-12-27
+--------------------------------
+- USER CORRECTION: Do not touch the AirysDark/AP-IDE repository during this
+  task. Work only in AirysDark/AP-IDE-Plugin unless the user explicitly changes
+  this boundary.
+- ACKNOWLEDGED: Prior work queried AP-IDE's workflow and artifact status. No
+  AP-IDE files were modified in that investigation, but inspecting the app
+  repository was outside the user's intended scope for this plugin task.
+- NEXT: Restrict all further development, reads, writes, and CI checks to
+  AirysDark/AP-IDE-Plugin. Do not inspect AP-IDE as part of continued plugin
+  development unless the user explicitly authorizes it.
