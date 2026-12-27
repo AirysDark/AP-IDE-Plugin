@@ -720,3 +720,22 @@ Continuation update — 2026-12-27 (symlink traversal regression)
   considered validated. Code-example stripping remains unimplemented.
 - NEXT: inspect CI for the new commit and verify the test file and ledger
   after updating the ledger.
+
+
+Continuation update — 2026-12-27 (Markdown code-example filtering)
+------------------------------------------------------------------
+- CONFIRMED: Validation run 129 passed all 13 steps, including the symlink
+  traversal regression test:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52114520843
+- CHANGED: Added `strip_code_examples()` to the Markdown validator. It skips
+  fenced code blocks and blanks inline code spans before extracting links.
+- CHANGED: Added a regression test containing nonexistent links inside inline
+  and fenced code, alongside a real valid link.
+- COMMITS:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/11a283f0fde8b56d848b4b38d4d420398871c40f
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/bccb7e65909502c5a5019d4f553a8156f6090da0
+- VERIFIED: Fetched back the validator and test from GitHub. Workflow run 131
+  for the new regression test is pending; do not claim this latest change is
+  green until that run completes.
+- NEXT: inspect run 131, correct any concrete failures, and then consider
+  reference-style links as a separate enhancement.
