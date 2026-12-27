@@ -28,7 +28,7 @@ class SkillRoutingTests(unittest.TestCase):
     def test_all_ordinary_development_routes_to_ap_ide_only(self):
         routing = (SKILLS / "repo/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("The only software-development target is **AirysDark/AP-IDE**", routing)
-        self.assertIn("“Continue development”", routing)
+        self.assertIn("“continue development”", routing)
         self.assertIn("Do not choose a different development target", routing)
         self.assertNotIn("AP-IDE-Plugin", routing)
 
