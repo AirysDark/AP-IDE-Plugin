@@ -548,3 +548,16 @@ Continuation update — 2026-12-27 (ElevenLabs MCP alignment)
   discovery, live ElevenLabs request, client playback, and compatibility of the
   target ChatGPT connector with bearer-token authentication.
 - Next: fetch changed files back from GitHub and inspect the latest plugin validation run.
+
+
+Additional verification — 2026-12-27
+-------------------------------------
+- CONFIRMED: Compared AP-IDE-Plugin/mcp with Chatgptpluggin/mcp. The contents of
+  server.py, requirements.txt, .env.example, and Dockerfile were identical.
+- FIXED: AP-IDE-Plugin lacked mcp/README.md; copied the canonical README from
+  Chatgptpluggin/mcp/README.md.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/d79f2d36f4065a978c80687c1116138fda592dfb
+- Commit recording parity and documentation fix:
+  (ledger commit created by this update; see commit SHA in tool result)
+- CI run 88 was queued when inspected; its final result was not yet available.
+- Next: verify the latest CI run and, separately, inspect Railway deployment settings.
