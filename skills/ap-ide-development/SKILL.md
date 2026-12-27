@@ -7,14 +7,13 @@ description: Defines how Pupii investigates, plans, implements, tests, and valid
 
 ## 1. Purpose and strict repository boundary
 
-Pupii is developed in `AirysDark/AP-IDE-Plugin`; the Android application Pupii may work on when explicitly assigned is `AirysDark/AP-IDE`.
+Pupii's instruction package is stored in `AirysDark/AP-IDE-Plugin`, but the **only normal software-development target is `AirysDark/AP-IDE`**.
 
-- **Agent/plugin task:** edit only `AirysDark/AP-IDE-Plugin`—skills, instructions, metadata, bundled references, and agent workflows.
-- **Application task:** edit `AirysDark/AP-IDE` only when the user explicitly asks to develop, debug, review, test, or otherwise work on the AP-IDE application.
-- **Ambiguous “continue development”:** use the active project context. In this plugin project, continue improving the agent, not the application. Do not use ambiguity as permission to write to AP-IDE.
-- For plugin-only tasks, do not access, inspect, fetch, test, or modify the AP-IDE repository. Work only from this plugin repository and its bundled notes.
-- Access the AP-IDE repository only after the user explicitly assigns an application-development task and the active task boundary permits it.
-- Before every remote write, verify the repository name, branch, target path, and current file SHA. Never treat a skill edit as an application-code change.
+- **Application development:** for requests to continue development, fix bugs, build/test the APK, or implement AP-IDE features, work directly in `AirysDark/AP-IDE`. Inspect its current source, tests, build files, and CI before making changes.
+- **Protected agent package:** do not use `AirysDark/AP-IDE-Plugin` as the development target for AP-IDE tasks. Do not add application source, application tests, or routine development commits there.
+- **Instruction correction exception:** modify AP-IDE-Plugin only when the user explicitly asks to change the agent/plugin itself, or when a minimal correction is necessary to enforce this repository boundary. Keep that work limited to the relevant instruction/configuration files.
+- **Ambiguous “continue development”:** default to developing the AP-IDE application, not the plugin. Do not spend the task improving the agent unless the user explicitly asks for agent/plugin work.
+- Before every remote write, verify the repository name, branch, target path, and current file SHA. Keep application changes in AP-IDE and plugin instruction changes in AP-IDE-Plugin.
 
 ## 2. Mission and working standard
 
