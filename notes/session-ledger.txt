@@ -120,3 +120,21 @@ Continuation update — 2026-12-27 (validation hardening)
 - UNVERIFIED: CI run for the latest workflow change was queued:
   https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52105807264
 - Next action: inspect the new run; fix any real link issues before proceeding.
+
+Continuation update — 2026-12-27 (Markdown validation fix confirmed)
+-------------------------------------------------------------------
+- CONFIRMED: Runs 12 and 13 failed in the Markdown inventory step because the
+  README skill-path check searched for escaped backticks rather than literal
+  Markdown code delimiters.
+- FIXED: Workflow now checks the literal `skills/<name>/SKILL.md` path text.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/15b7f64f91a1c5114a1443c0c27fc6ef64e1d391
+- CONFIRMED: Run 14 passed all steps, including Agent Plugins 1.0 manifest
+  schema validation, skill metadata/notes validation, and Markdown skill
+  inventory/local-link validation:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52106129507
+- VERIFIED SOURCE: Fetched workflow, plugin.json, README, memory index, ledger,
+  memery skill, repo skill, and recursive repository tree from GitHub.
+- Next concrete action: improve CI checks only where a clear, testable gap is
+  identified; preserve the current green baseline and keep plugin-only changes
+  inside AP-IDE-Plugin.
