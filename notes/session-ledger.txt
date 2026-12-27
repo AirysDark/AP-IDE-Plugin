@@ -19,11 +19,14 @@ Current state
 - CONFIRMED: skills/repo/SKILL.md defines repository routing.
 - CONFIRMED: skills/memery/SKILL.md requires remote notes checks and verification.
 - CONFIRMED: notes/ currently had no topic notes before this ledger was created.
-- CONFIRMED: plugin.json parses as JSON and its top-level keys match the published
-  Agent Plugins 1.0 schema's allowed property list; only a structural review was
-  performed, not a full JSON Schema validation.
-- UNVERIFIED: GitHub Actions has not shown a run for the new workflow yet; the API
-  returned zero workflow runs when checked. No APK build or device test was run.
+- CONFIRMED: The first two runs of validate-plugin.yml completed successfully:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52104856047
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52104868201
+- CONFIRMED: The updated workflow now downloads the versioned Agent Plugins 1.0
+  schema from the agentplugins/agent-plugins-spec repository and validates plugin.json
+  with jsonschema Draft 2020-12.
+- UNVERIFIED: Run 3 for full schema validation is queued, so that enhanced check has
+  not yet passed. No APK build or device test was run.
 
 Most recent completed work
 --------------------------
@@ -44,18 +47,20 @@ Current task / next concrete action
   https://github.com/AirysDark/AP-IDE-Plugin/commit/27620015ef3e41717c68991b37a8cffcec3fc896
   https://github.com/AirysDark/AP-IDE-Plugin/commit/6595b2a80beddb5d2b0eee65c55f447356784949
   https://github.com/AirysDark/AP-IDE-Plugin/commit/1038d306c634e5bebed846e85dfec0cff3209cb4
-- Added .github/workflows/validate-plugin.yml to check manifest JSON/basic structure,
-  skill frontmatter metadata, and required memory files on pushes and pull requests.
-- Workflow file was fetched back from GitHub and confirmed present.
-- Next: confirm the new workflow triggers and passes on GitHub Actions; then consider
-  full schema validation if a suitable validator is available.
+- Added .github/workflows/validate-plugin.yml with full JSON Schema validation plus
+  skill frontmatter and required-notes checks. The schema is downloaded from its
+  versioned 1.0.0 path; schema source is external and network availability is a CI dependency.
+- Run 1 and run 2 passed. Run 3, which includes the full schema validator, is queued.
+- Next: check run 3's result and fix any real validation or workflow failures.
 
 Validation record
 -----------------
 - Remote GitHub tree and relevant source files fetched successfully on 2026-12-27.
 - Ledger, notes index, and memery skill were fetched back from GitHub after writes.
-- New validation workflow commit:
+- Initial workflow commit:
   https://github.com/AirysDark/AP-IDE-Plugin/commit/a435022f1385875e957248dfd2e88fd864de314f
-- Workflow content fetched back; Actions API currently reports zero runs, so its
-  execution and pass/fail status remain unverified.
-- No full JSON Schema validator, APK build, or device test was run.
+- Full schema validation update:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/632a2bc8554dbe3bb63005da421d5ef58efb77a4
+- Latest workflow file fetched back and confirmed. Runs 1 and 2 passed; run 3 was
+  queued at last check, so full schema validation is not yet confirmed passing.
+- No APK build or device test was run.
