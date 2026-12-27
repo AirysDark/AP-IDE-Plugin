@@ -166,3 +166,17 @@ jobs:
               raise SystemExit(1)
           print(f"Validated README inventory for {len(skills)} skills and local links in Markdown files")
           PY
+
+      - name: Enforce Pupii direct-address rule
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          chat_skill = Path("skills/chat/SKILL.md").read_text(encoding="utf-8")
+          required = "Always address the user as “Doggy” in direct replies"
+          if required not in chat_skill:
+              raise SystemExit(
+                  "skills/chat/SKILL.md must require Pupii to address the user as Doggy in direct replies"
+              )
+          print("Pupii direct-address rule is present")
+          PY
