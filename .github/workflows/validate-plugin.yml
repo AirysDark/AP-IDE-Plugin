@@ -91,33 +91,44 @@ jobs:
           print(f"Validated YAML metadata for {len(skills)} skills and required project notes")
           PY
 
-      - name: Check README references to skills and local assets
+      - name: Check skill inventory and local Markdown links
         run: |
           python3 - <<'PY'
           import re
           from pathlib import Path
           
-          readme = Path("README.md")
-          text = readme.read_text(encoding="utf-8")
+          root = Path(".").resolve()
+          readme = root / "README.md"
+          readme_text = readme.read_text(encoding="utf-8")
           missing = []
           
-          # Ensure every installed skill is discoverable from the repository README.
-          for skill in sorted(Path("skills").glob("*/SKILL.md")):
-              if f"`{skill.as_posix()}`" not in text:
-                  missing.append(f"README.md does not list {skill.as_posix()}")
+          # Every skill must be discoverable from the root README.
+          skills = sorted((root / "skills").glob("*/SKILL.md"))
+          for skill in skills:
+              relative = skill.relative_to(root).as_posix()
+              if f"\`{relative}\`" not in readme_text:
+                  missing.append(f"README.md does not list {relative}")
           
-          # Check local Markdown links and image targets in README; external URLs and
-          # in-page anchors are intentionally excluded.
-          for target in re.findall(r"!?[[^]]*](([^)]+))", text):
-              target = target.strip().split()[0].strip("<>")
-              if not target or target.startswith(("https://", "http://", "mailto:", "#")):
+          # Validate relative Markdown links and image targets in all Markdown
+          # files, including skills. Ignore external URLs and in-page anchors.
+          link_pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+          for document in sorted(root.rglob("*.md")):
+              if ".git" in document.parts:
                   continue
-              local = (readme.parent / target.split("#", 1)[0]).resolve()
-              if not local.exists():
-                  missing.append(f"README.md references missing local target: {target}")
+              text = document.read_text(encoding="utf-8")
+              for raw_target in link_pattern.findall(text):
+                  target = raw_target.strip().split()[0].strip("<>")
+                  if not target or target.startswith(("https://", "http://", "mailto:", "#", "data:")):
+                      continue
+                  target_path = target.split("#", 1)[0].split("?", 1)[0]
+                  if not target_path:
+                      continue
+                  resolved = (document.parent / target_path).resolve()
+                  if not resolved.exists():
+                      missing.append(f"{document.relative_to(root)} references missing target: {target}")
           
           if missing:
               print("\n".join(missing))
               raise SystemExit(1)
-          print("README skill inventory and local Markdown/image targets passed")
+          print(f"Validated README inventory for {len(skills)} skills and local links in Markdown files")
           PY
