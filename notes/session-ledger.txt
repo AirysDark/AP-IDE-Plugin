@@ -329,3 +329,21 @@ Validation correction — 2026-12-27 (handover note CI ordering)
 - Status: note, index, and skill were fetched back and verified. Do not describe
   the first CI run as passing; the later run is the successful validation.
 - Next action: confirm run 39 completes successfully.
+
+
+Continuation update — 2026-12-27 (copy AP-IDE README handover)
+------------------------------------------------------------------
+- CHANGED: Appended the complete section beginning at the exact heading
+  “Pupii Agent — AP-IDE development handover” from AirysDark/AP-IDE/README.md
+  through the end of that README to notes/old-agent-notes.txt in
+  AirysDark/AP-IDE-Plugin. The section text was copied verbatim, including
+  its repository links, product requirements, implementation-state notes,
+  CI/build distinctions, workflow, and prioritized development plan.
+- Source README blob SHA inspected: 0c0b8e3bb3f98bf3ce709972df86a24c4139de2d
+- Plugin note commit: a0df907e7311fb0dc1cbc2554caead405c182671
+- VERIFIED: Fetched notes/old-agent-notes.txt back from GitHub and confirmed
+  the final section exactly matches the source README from the requested
+  heading through EOF.
+- UNVERIFIED: CI for this notes update has not yet been checked.
+- Next action: inspect the latest AP-IDE-Plugin validation run and confirm
+  the note/CI checks remain green.
