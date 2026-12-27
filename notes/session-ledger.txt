@@ -1065,3 +1065,24 @@ Validation follow-up — 2026-12-28 (exact-commit CI confirmed)
   mcp/, voice, and media implementation untouched.
 - NEXT: verify the new log/ledger commits with exact-commit CI, then prioritize
   the external host-import and authorized read-only task acceptance checks.
+
+
+Continuation update — 2026-12-28 (dated log enforcement)
+--------------------------------------------------------
+- CHANGED: CI now rejects notes/log.txt unless its final non-empty line starts
+  with the dated entry prefix YYYY-MM-DD | . This enforces a useful entry shape,
+  not merely the existence of a non-empty file.
+- CHANGED: Added regression coverage for the CI rule and the current log's final
+  entry date format in tests/test_release_readiness.py.
+- COMMITS:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/80fd54da45a191cd9a304ab3fa5f75b2c3fc27c7
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/4d28af134f74eba107fe711479ddd9b78cd27f61
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/086847a96c96af9a1eac602d00e350c4cac869f8
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/26e2cbf0f499e927b0c5074614c8fd50dcbe8a6f
+- CI: Run #193 passed for c6ca73f0c347b164f145a8dff45189017deee4f7, validating
+  the earlier non-empty log gate. Run #195 was still in progress for an
+  intermediate ledger commit when this new change superseded it; the final
+  dated-log enforcement commits require a fresh exact-commit run.
+- NEXT: append this work to notes/log.txt, fetch all changed files back, and
+  verify the newest exact-commit Actions run. Do not claim the new rule passed
+  until CI completes successfully.
