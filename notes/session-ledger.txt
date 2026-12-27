@@ -996,3 +996,25 @@ Part 4 latest-CI documentation refresh — 2026-12-27
 - Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/64faa26583c760b7d6c0c6d3ce8334a15fd23ba5
 - New README and ledger commit requires its own exact-commit Actions verification.
 - Scope: AP-IDE-Plugin documentation and notes only; no mcp/ or AP-IDE application repository access.
+
+Continuation update — 2026-12-28 (release acceptance safeguards)
+-----------------------------------------------------------------
+- CHANGED: RELEASE_CHECKLIST.md now explicitly requires verifying that no pull
+  request was created unless requested, that notes/log.txt has a dated entry,
+  and that excluded subsystems remained untouched.
+- CHANGED: tests/test_release_readiness.py now checks these requirements and
+  requires the corresponding fields in the release-record template.
+- COMMITS:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/ab0e1dd61ccd4433acdc6e23b74c16b5bfb5d369
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/2d0180f14f84b701794761073cf4fa6ef21576a9
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/8e5287e518d75b893f4b7abda569b2051d4be18e
+- BASELINE: Validation run 183 passed for prior commit
+  8d667ae0a11e2cb8d3d2a35deaf876ec4ee55a66:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52119325675
+- UNVERIFIED: CI for the new checklist/test/log/ledger commits must be checked
+  against the newest exact commit.
+- BLOCKER: Supported-host import and a real authorized read-only task still
+  require verification in the user's intended host; repository CI cannot prove
+  either. No pull request was created. Scope remained AP-IDE-Plugin only;
+  AP-IDE, mcp/, voice, and media implementations were not modified.
+- NEXT: verify the latest validation run and fetch back the changed files.
