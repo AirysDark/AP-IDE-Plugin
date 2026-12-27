@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ReleaseReadinessTests(unittest.TestCase):
     def test_manifest_has_release_identity_and_repository_metadata(self):
         manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
-        self.assertRegex(manifest["version"], r"^\\d+\\.\\d+\\.\\d+$")
+        self.assertRegex(manifest["version"], r"^\d+\.\d+\.\d+$")
         self.assertEqual(manifest["repository"], "https://github.com/AirysDark/AP-IDE-Plugin")
         self.assertTrue(manifest["name"])
         self.assertTrue(manifest["license"])
