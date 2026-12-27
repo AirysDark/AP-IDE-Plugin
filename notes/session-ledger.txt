@@ -347,3 +347,24 @@ Continuation update — 2026-12-27 (copy AP-IDE README handover)
 - UNVERIFIED: CI for this notes update has not yet been checked.
 - Next action: inspect the latest AP-IDE-Plugin validation run and confirm
   the note/CI checks remain green.
+
+
+Continuation update — 2026-12-27 (handover drift regression guard)
+-------------------------------------------------------------------
+- CONFIRMED: Validation run 42 passed after the AP-IDE README handover was
+  copied into notes/old-agent-notes.txt:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52108322436
+- CHANGED: Added a CI step in .github/workflows/validate-plugin.yml that fetches
+  the current AP-IDE README with retries, compares the full handover section
+  byte-for-byte against the copy in notes/old-agent-notes.txt, and checks that
+  skills/memery/SKILL.md still requires first-use reading of the handover.
+- VERIFIED SOURCE: Fetched the workflow back from GitHub; the comparison and
+  first-use checks are present. A local content comparison during this task
+  confirmed the current copied section exactly matches AP-IDE/README.md.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/ecc623308a9d500d182e05e73be02399ee6c92c0
+- UNVERIFIED: CI run 43 is queued; its result must be checked before this new
+  regression guard is considered validated:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52108493494
+- Next action: inspect run 43, fix any failure, and verify the latest ledger
+  update's own run.
