@@ -37,7 +37,7 @@ class SkillRoutingTests(unittest.TestCase):
         for requirement in (
             "Respect explicit exclusions",
             "Fetch changed files back",
-            "verify exact-commit CI",
+            "Check CI for the exact resulting commit",
             "Never create a pull request unless the user explicitly asks",
             "Do not claim a build, test, upload, or device check succeeded",
         ):
