@@ -639,3 +639,25 @@ Continuation update — 2026-12-27 (CI concurrency and runtime bounds)
 - NEXT: confirm the new workflow run passes, then extract the inline Markdown
   link checker into a testable script with regression cases if repository tooling
   supports a clean, minimal change.
+
+
+Continuation update — 2026-12-27 (testable Markdown link validation)
+----------------------------------------------------------------------
+- CONFIRMED: Validation run 110 passed for commit
+  f1962bd53e3fa1507a639bd4287c2f86d6c0b4d1:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52113725708
+- CHANGED: Extracted relative Markdown-link and image-target checking from the
+  workflow heredoc into scripts/validate_markdown_links.py. It reports missing
+  targets, rejects resolved paths outside the repository, ignores external
+  URLs and in-page anchors, and handles local query/fragment suffixes.
+- CHANGED: Added tests/test_validate_markdown_links.py covering valid local
+  links/images, missing targets, parent traversal, external URLs/anchors, and
+  query strings. CI now runs unittest discovery and the reusable validator.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/e4197df7d51a883a4397e1b12d8b00edb5c88ed9
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/f17f90a245d70f53d477e6e09e6a274c5c59227f
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/6dd1daaee41e408f8468e70adf1f761dcf960cff
+- VERIFIED SOURCE: Fetched back the new script, tests, and updated workflow from
+  GitHub. The new workflow commit's CI run was not yet returned by the run lookup;
+  do not claim the new tests have passed until that run is inspected.
+- NEXT: inspect Actions for the latest main commit; fix any test/workflow failures.
