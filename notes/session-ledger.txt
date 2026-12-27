@@ -138,3 +138,22 @@ Continuation update — 2026-12-27 (Markdown validation fix confirmed)
 - Next concrete action: improve CI checks only where a clear, testable gap is
   identified; preserve the current green baseline and keep plugin-only changes
   inside AP-IDE-Plugin.
+
+Continuation update — 2026-12-27 (notes index CI guard)
+------------------------------------------------------
+- CONFIRMED: Run 14 passed after fixing literal Markdown backtick matching:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52106129507
+- CHANGED: Added a workflow check requiring every `notes/*.txt` topic note
+  other than `notes/README.txt` to be named in the notes index. This prevents
+  persistent notes from silently becoming undiscoverable.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/99718ed896adbb2b0f9aa56700488a7072fce5af
+- VERIFIED SOURCE: Workflow fetched from GitHub and the index completeness
+  check is present.
+- UNVERIFIED: Run 16 for the notes-index guard is queued:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52106261837
+- UNVERIFIED: Run 15, triggered by the prior ledger update, was in progress at
+  the latest check:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52106240254
+- Next concrete action: check runs 15 and 16; fix any failure before adding
+  further validation.
