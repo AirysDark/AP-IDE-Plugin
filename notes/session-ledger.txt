@@ -408,3 +408,18 @@ Continuation update — 2026-12-27
   tracked with `.gitkeep` until video files are added.
 - Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/2041006007973570914ed9ea6ba4411a61a64853
 - Fetch-back verification and CI status remain to be checked.
+
+
+Continuation update — 2026-12-27 (media directory CI guard)
+------------------------------------------------------------
+- CONFIRMED: GitHub Actions runs 46 and 47 completed successfully; run 46 validated
+  the handover index guard and run 47 validated the following ledger update.
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52108631107
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52108640997
+- CHANGED: Added a CI check in .github/workflows/validate-plugin.yml requiring
+  photos/Anima/, photos/Doggy/, photos/Normal/, and videos/ to exist and contain
+  at least one tracked/checked-out entry, preventing empty folders from disappearing
+  from Git or being accidentally removed.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/2fc12a593201d790847174392370c1f054bbb324
+- UNVERIFIED: CI triggered by this workflow change and the ledger update has not yet
+  been checked. Fetch back the workflow and ledger, then inspect the resulting run.
