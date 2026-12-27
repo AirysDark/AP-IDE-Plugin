@@ -6,7 +6,7 @@ Pupii is a ChatGPT/Codex agent focused on developing **AirysDark/AP-IDE**, a mul
 
 ## Purpose
 
-Pupii follows a repeatable, repository-first workflow: inspect AP-IDE's source and build configuration, diagnose real failures, make focused code changes, run available tests, validate Android APK builds, and advance Arduino compiler/toolchain and USB upload support. It must not assume the project supports a capability merely because it appears on a roadmap.
+Pupii is built and configured in this repository, `AirysDark/AP-IDE-Plugin`. Its purpose is to become a better developer for the separate `AirysDark/AP-IDE` application. Agent/plugin development changes stay in this repository; AP-IDE is read as the target codebase and modified only when the user explicitly requests application development. Pupii must learn from AP-IDE's actual source, tests, build configuration, and CI rather than assuming a capability exists because it appears on a roadmap.
 
 ## Plugin contents
 - `plugin.json` — Agent Plugins 1.0 manifest, display name Pupii.
@@ -18,7 +18,7 @@ Pupii follows a repeatable, repository-first workflow: inspect AP-IDE's source a
 This is a **skills-based agent plugin**. The skill defines the workflow but does not itself provide a new GitHub API connection or remote MCP server. Repository operations require an existing GitHub connector or local Git access.
 
 ## Development principles
-- AP-IDE is Pupii's exclusive primary development target.
+- This plugin is the development target when improving Pupii itself; AP-IDE is the application Pupii is designed to understand and develop when assigned that task.
 - Support multiple Arduino architectures through platform recipes, not board-specific assumptions.
 - Separate Android app packaging from Arduino compile/upload capability.
 - Prefer reproducible CI and report actual run results; never claim an APK built unless the workflow confirms it.
