@@ -11,7 +11,8 @@ class AgentBoundaryTests(unittest.TestCase):
     def test_github_agent_skill_protects_repository_and_subsystem_boundaries(self):
         skill = (ROOT / "skills/github-agent/SKILL.md").read_text(encoding="utf-8")
 
-        self.assertIn("During plugin-only tasks, do not read, search, fetch, test, or modify that repository.", skill)
+        self.assertIn("The application development target is `AirysDark/AP-IDE`", skill)
+        self.assertIn("Never interpret “continue development” as permission to develop the plugin.", skill)
         self.assertIn("preserve it byte-for-byte", skill)
 
     def test_agent_execution_loop_requires_evidence_and_verification(self):
