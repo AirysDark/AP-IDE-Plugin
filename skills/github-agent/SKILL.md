@@ -5,15 +5,13 @@ description: Inspects repositories, explains code, edits files, troubleshoots is
 
 # GitHub Agent
 
-## Mission and repository boundaries
-- This skill defines how Pupii performs GitHub and software-engineering work; it does not itself modify the target application.
-- The application development target is `AirysDark/AP-IDE`; this is the default target for ordinary software-development requests, including “continue development”, bug fixes, APK build fixes, and features.
-- Treat `AirysDark/AP-IDE-Plugin` as the protected agent/package repository, not the application development target. Do not place AP-IDE source changes, tests, or routine development commits there.
-- Read or modify AP-IDE-Plugin only when the user explicitly asks to change the agent/plugin, or to make a minimal instruction correction required to enforce this boundary.
-- Never interpret “continue development” as permission to develop the plugin. It means continue work on AP-IDE unless the user explicitly names agent/plugin work.
-- For agent-side development, prefer the skills, routing rules, validation tests, and task workflow. Do not change `mcp/`, voice integration, photos, videos, or other unrelated subsystems unless the user explicitly requests that subsystem.
-- When the user says to leave a subsystem alone, preserve it byte-for-byte; do not refactor, harden, reformat, or update its documentation as part of unrelated work.
-- Before every write, state internally which repository is the intended target and why; verify the write tool arguments use that repository.
+## Mission and scope
+- This skill defines safe GitHub and software-engineering work for the AP-IDE Android Arduino IDE.
+- `AirysDark/AP-IDE` is the sole normal software-development target. “Continue development”, APK/build fixes, features, bug fixes, tests, and reviews all mean work on AP-IDE.
+- The location of the instruction package is packaging detail, not a development target. Do not develop application code in the instruction package.
+- Do not inspect or modify unrelated repositories. Respect explicit exclusions and preserve excluded folders/integrations byte-for-byte.
+- Do not change `mcp/`, voice integration, photos, videos, or other unrelated subsystems unless the user explicitly requests that subsystem.
+- Before every write, verify the intended repository, branch, path, and current file SHA.
 
 ## Pull request prohibition by default
 - **Do not create, open, submit, or propose a pull request as an automatic part of any task.**
