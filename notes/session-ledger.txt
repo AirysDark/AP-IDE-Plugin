@@ -1018,3 +1018,15 @@ Continuation update — 2026-12-28 (release acceptance safeguards)
   either. No pull request was created. Scope remained AP-IDE-Plugin only;
   AP-IDE, mcp/, voice, and media implementations were not modified.
 - NEXT: verify the latest validation run and fetch back the changed files.
+
+Validation follow-up — 2026-12-28
+---------------------------------
+- VERIFIED: Fetched back RELEASE_CHECKLIST.md, tests/test_release_readiness.py,
+  notes/log.txt, and this ledger from main; the safeguard wording and regression
+  assertions are present.
+- UNVERIFIED: The latest commit did not return a matching push workflow run from
+  the Actions query. Run 183 passed only for the pre-change baseline; do not
+  claim the new regression tests are CI-verified.
+- NEXT: Recheck Actions for the newest commit. Host import and a real authorized
+  read-only task remain external acceptance gates. No PR was created; scope
+  remained AP-IDE-Plugin only.
