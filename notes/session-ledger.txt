@@ -676,3 +676,18 @@ Continuation update — 2026-12-27 (Markdown link parser edge case)
   claiming this regression is resolved in the workflow.
 - NEXT: inspect CI, then consider handling reference-style Markdown links and
   fenced code examples if needed without broadening scope unnecessarily.
+
+
+Continuation update — 2026-12-27 (code-example false positives)
+-----------------------------------------------------------------
+- CONFIRMED: Validation run 117 passed after the parenthesized-filename fix:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52113998521
+- IMPROVEMENT: Static review identified another false-positive class: Markdown
+  link examples inside fenced or inline code are not navigable links and should
+  not trigger missing-target errors. Validator now strips those code spans before
+  scanning; added a focused regression test.
+- COMMITS: parser 017aa87bfcb40e5ca28d0f967b3c165253dbe4b3; test 87434e632e3834c4a190bba1d1810ebcd6a3ec20.
+- STATUS: Fetch-back and CI for these changes must be checked before calling
+  the regression fix fully validated.
+- NEXT: confirm CI; then decide whether reference-style Markdown links merit a
+  separate parser improvement, keeping this lightweight validator's scope clear.
