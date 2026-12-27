@@ -661,3 +661,18 @@ Continuation update — 2026-12-27 (testable Markdown link validation)
   GitHub. The new workflow commit's CI run was not yet returned by the run lookup;
   do not claim the new tests have passed until that run is inspected.
 - NEXT: inspect Actions for the latest main commit; fix any test/workflow failures.
+
+
+Continuation update — 2026-12-27 (Markdown link parser edge case)
+-------------------------------------------------------------------
+- CONFIRMED: Validation workflow run 114 passed all 13 steps, including the
+  extracted Markdown validator unit tests and whole-repository link scan:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52113872438
+- IMPROVEMENT: Static review found the original link regex stopped at the first
+  closing parenthesis, falsely parsing valid local Markdown links whose filename
+  contains parentheses. Updated the matcher to support a single balanced level
+  of parentheses and added a regression test for docs/page(one).md.
+- STATUS: Source and test updates committed; latest CI must be checked before
+  claiming this regression is resolved in the workflow.
+- NEXT: inspect CI, then consider handling reference-style Markdown links and
+  fenced code examples if needed without broadening scope unnecessarily.
