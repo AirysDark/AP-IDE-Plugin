@@ -23,3 +23,7 @@ description: Use Pupii's configured ElevenLabs voice when the user requests spok
 - The host must provide an authenticated ElevenLabs speech-generation tool/connector for actual audio generation.
 - Do not make direct network requests from the skill or invent tool names, credentials, or playback capabilities.
 - The ChatGPT plugin's skill capability cannot replace ChatGPT's built-in Voice output engine or force all native spoken replies to use an external voice.
+
+
+## MCP implementation reference
+For the remote service's actual tool names, Railway deployment instructions, bearer-token requirement, and verification checklist, follow `skills/elevenlabs-mcp/SKILL.md`. The canonical newer server source is `AirysDark/Chatgptpluggin/mcp/`; the older `integrations/elevenlabs-mcp/` directory must not be assumed to be deployed. This skill alone does not connect or execute the MCP server.
