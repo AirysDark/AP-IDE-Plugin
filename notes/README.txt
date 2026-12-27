@@ -20,10 +20,13 @@ Rules
 
 Note index
 ----------
+- log.txt — Append a brief dated entry after every meaningful task/work session;
+  summarize changes, checks/evidence, blockers, and the next action.
 - session-ledger.txt — Current development snapshot, last completed work,
   validation evidence, blockers, and next concrete action. Refresh after
-  meaningful development sessions; use topic notes for detailed findings.
+  meaningful development; use topic notes for detailed findings.
 - old-agent-notes.txt — Previous AI agent handover: dependency resolution,
   driver/MAX investigation constraints, Bluetooth serial plan, repository
   boundaries, and continuity rules. Read on first use in each new session.
-- elevenlabs-mcp.txt — Canonical ElevenLabs MCP source, Railway deployment distinction, authentication caveats, and verification status.
+- elevenlabs-mcp.txt — Canonical ElevenLabs MCP source, Railway deployment settings,
+  authentication caveats, and verification status.
