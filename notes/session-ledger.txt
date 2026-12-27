@@ -290,3 +290,26 @@ Continuation update — 2026-12-27 (core agent safeguard regression checks)
 - VERIFIED: Workflow change was fetched back from GitHub before updating this
   ledger. CI for this new safeguard step has not yet completed.
 - Next action: inspect the new run; fix any overly brittle or failing checks.
+
+
+Continuation update — 2026-12-27 (old-agent handover note)
+---------------------------------------------------------
+- CHANGED: Created notes/old-agent-notes.txt from the handover guidance
+  supplied by the user. It covers exact project/library dependency resolution,
+  the evidence gate for root/custom drivers and Keyestudio MAX, Bluetooth
+  serial as a separate planned transport adapter, durable notes, repository
+  boundaries, and honest implementation-status reporting.
+- CHANGED: Added the handover note to notes/README.txt.
+- CHANGED: skills/memery/SKILL.md now requires Pupii to read the handover note
+  on first use in each new agent session, and again when its topics are relevant.
+  The note is explicitly historical context; live source and CI remain authoritative.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/4274aa5a0486855f37f91f71dc8e633205dcf4ea
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/18b85c4b4ed7edce20c0f3ca5313658633038cc2
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/e8dec364b4392ca6033efc413bde12e17ccb4f9a
+- VERIFIED: The new note was fetched from GitHub; its index entry was committed.
+  Workflow and ledger-triggered CI runs are pending as of this update.
+- UNVERIFIED: No AP-IDE application implementation or device-level capability was
+  changed or tested in this note-management task.
+- Next action: fetch the note, index, and skill back; inspect CI and confirm the
+  first-use handover instruction passes repository validation.
