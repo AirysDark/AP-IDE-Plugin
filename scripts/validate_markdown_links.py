@@ -22,6 +22,7 @@ def validate_markdown_links(root: Path) -> list[str]:
         # Links inside fenced or inline code are examples, not navigable targets.
         content = re.sub(r"(?ms)^ {0,3}(```+|~~~+).*?^ {0,3}\\1[^\\n]*(?:\\n|$)", "", content)
         content = re.sub(r"`+[^`]*`+", "", content)
+        for raw_target in LINK_PATTERN.findall(content):
             target = raw_target.strip().split()[0].strip("<>")
             if not target or target.startswith(EXTERNAL_PREFIXES):
                 continue
