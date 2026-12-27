@@ -73,5 +73,17 @@ class ReleaseReadinessTests(unittest.TestCase):
         self.assertIn("if not note.is_file() or not note.read_text(encoding=\"utf-8\").strip():", workflow)
 
 
+    def test_ci_requires_the_latest_log_entry_to_be_dated(self):
+        workflow = (ROOT / ".github/workflows/validate-plugin.yml").read_text(encoding="utf-8")
+        self.assertIn("Require the latest log entry to be a dated, identifiable record.", workflow)
+        self.assertIn('re.match(r"^\\d{4}-\\d{2}-\\d{2} \\| ", log_lines[-1])', workflow)
+        log_lines = [
+            line.strip()
+            for line in (ROOT / "notes/log.txt").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        self.assertRegex(log_lines[-1], r"^\\d{4}-\\d{2}-\\d{2} \\| ")
+
+
 if __name__ == "__main__":
     unittest.main()
