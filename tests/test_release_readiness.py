@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ReleaseReadinessTests(unittest.TestCase):
     def test_manifest_has_release_identity_and_repository_metadata(self):
         manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
-        self.assertRegex(manifest["version"], r"^\d+\.\d+\.\d+$")
+        self.assertRegex(manifest["version"], r"^\\d+\\.\\d+\\.\\d+$")
         self.assertEqual(manifest["repository"], "https://github.com/AirysDark/AP-IDE-Plugin")
         self.assertTrue(manifest["name"])
         self.assertTrue(manifest["license"])
@@ -40,6 +40,24 @@ class ReleaseReadinessTests(unittest.TestCase):
     def test_readme_does_not_claim_host_import_is_verified(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8").lower()
         self.assertIn("host import and connected-agent end-to-end operation remain unverified", readme)
+
+    def test_release_checklist_has_a_complete_copyable_release_record(self):
+        checklist = (ROOT / "RELEASE_CHECKLIST.md").read_text(encoding="utf-8")
+        required_fields = (
+            "Release tag/version:",
+            "Exact commit SHA:",
+            "Validation workflow run URL:",
+            "Workflow conclusion:",
+            "Host and import method:",
+            "GitHub authorization/read-only task result:",
+            "External integrations tested and results:",
+            "Known limitations / items not verified:",
+            "Release date (UTC):",
+            "Reviewer:",
+        )
+        for field in required_fields:
+            with self.subTest(field=field):
+                self.assertIn(field, checklist)
 
 
 if __name__ == "__main__":
