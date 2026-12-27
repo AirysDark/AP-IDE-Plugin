@@ -769,3 +769,24 @@ Continuation update — 2026-12-27 (usable-baseline operating mode)
   is installed in the user's ChatGPT runtime.
 - NEXT: verify the latest plugin CI, then establish the concrete usable path
   from plugin configuration to a real AP-IDE repository task and its evidence.
+
+
+Continuation update — 2026-12-27 (immediate-use documentation)
+--------------------------------------------------------------
+- CONFIRMED: Plugin validation run 136 passed for commit
+  57be60bcaaa8246fbccaa4f00d968c7d847a210d:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52115080627
+- CHANGED: README now has a "Get started now" section with an immediate
+  instruction-loading workflow, a concrete first AP-IDE task prompt, and
+  explicit distinctions between the instruction package, a connected agent,
+  and verified app development.
+- CLARIFIED: Importing/cloning this repository does not automatically install
+  Pupii in ChatGPT. Host import and GitHub authorization must be confirmed
+  through the host's supported path; no unsupported install path is claimed.
+- COMMIT: https://github.com/AirysDark/AP-IDE-Plugin/commit/48095b2e7b3565dfefbf386a7984d68292c13a56
+- VERIFIED: README fetched back from GitHub; new quick-start and readiness
+  sections are present. Validation run 137 is queued at the time of this note:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52115230497
+- NEXT: verify run 137. Then continue toward actual end-to-end agent use by
+  checking the host/import boundary and the live AP-IDE build workflow. Do not
+  claim the app built or that Pupii is connected until evidence confirms it.
