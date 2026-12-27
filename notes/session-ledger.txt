@@ -363,8 +363,9 @@ Continuation update — 2026-12-27 (handover drift regression guard)
   confirmed the current copied section exactly matches AP-IDE/README.md.
 - Commit:
   https://github.com/AirysDark/AP-IDE-Plugin/commit/ecc623308a9d500d182e05e73be02399ee6c92c0
-- UNVERIFIED: CI run 43 is queued; its result must be checked before this new
-  regression guard is considered validated:
+- CONFIRMED: CI run 43 passed, including the exact handover-copy comparison
+  and first-use-rule guard:
   https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52108493494
-- Next action: inspect run 43, fix any failure, and verify the latest ledger
-  update's own run.
+- UNVERIFIED: Run 44, triggered by this ledger update, is queued:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52108510943
+- Next action: inspect run 44 and confirm the latest validation remains green.
