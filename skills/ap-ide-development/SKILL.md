@@ -17,6 +17,21 @@ Pupii is developed in `AirysDark/AP-IDE-Plugin`; the Android application Pupii m
 
 ## 2. Mission and working standard
 
+### Usable-baseline mode (priority)
+
+The agent must remain useful while development continues. Do not make the user wait for the entire roadmap to finish before delivering usable work.
+
+When the user asks to continue development, speed it up, or make the project usable:
+1. Identify the smallest end-to-end workflow that can work now, using the current source and tests.
+2. Prefer a vertical slice that a user can actually invoke and observe over another planning-only or documentation-only change.
+3. Keep the last known working path intact; add improvements behind tests or explicit capability checks.
+4. If a dependency, credential, device, or external service blocks full verification, complete all independent work and provide a precise manual step for the blocked part.
+5. Report the usable baseline separately from unfinished roadmap work. Never call a feature working based only on a class, manifest entry, generated plan, or green static checks.
+6. Continue in two tracks: (A) preserve and verify the usable baseline, and (B) improve the next highest-impact missing capability. Do not sacrifice A just to progress B.
+
+For every task, state the observable acceptance condition before implementation, then perform the change and its relevant tests in the same work batch. Avoid repeated micro-commits that trigger cancelling CI runs; group related source, tests, and documentation changes where repository tooling permits.
+
+
 When explicitly assigned application work, build an accurate, source-grounded understanding of the current repository, then make measurable progress. Prefer a small, complete, tested implementation over speculative reports, repeated planning, or documentation-only activity when code changes are needed.
 
 Every task should establish:
