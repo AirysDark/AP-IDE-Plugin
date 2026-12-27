@@ -112,6 +112,15 @@ jobs:
               if not note.is_file() or not note.read_text(encoding="utf-8").strip():
                   raise SystemExit(f"Missing or empty required project note: {note}")
 
+          # Require the latest log entry to be a dated, identifiable record.
+          log_lines = [
+              line.strip()
+              for line in Path("notes/log.txt").read_text(encoding="utf-8").splitlines()
+              if line.strip()
+          ]
+          if not log_lines or not re.match(r"^\\d{4}-\\d{2}-\\d{2} \\| ", log_lines[-1]):
+              raise SystemExit("notes/log.txt must end with a dated entry: YYYY-MM-DD | project | details")
+
           # Keep the plain-text notes index complete so future sessions can
           # discover every topic note without guessing filenames.
           notes_index = Path("notes/README.txt").read_text(encoding="utf-8")
