@@ -449,3 +449,14 @@ Continuation update — 2026-12-27 (send photo index)
 - VERIFIED: Fetched the updated skill from GitHub and confirmed the index heading
   exists and the filename section is present.
 - UNVERIFIED: CI status for this commit has not yet been checked.
+
+
+Continuation update — 2026-12-27 (send video index)
+----------------------------------------------------
+- CHANGED: Added a verified video index to `skills/send/SKILL.md` listing
+  `videos/vid1.mp4` and `videos/vid2.mp4`, with GitHub file-page and raw-media
+  links. The skill still requires checking the current branch before sharing.
+- Skill commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/b9da2564999814e4e62dacafde2827a62240c324
+- VERIFIED: The video directory listing on main contains both MP4 files; the
+  skill update is committed. Fetch-back and CI status to be checked.
+- Next action: fetch the skill and ledger back from GitHub and inspect CI.
