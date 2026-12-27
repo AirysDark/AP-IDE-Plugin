@@ -904,3 +904,17 @@ Part 2 capability routing — 2026-12-27
 - Scope stayed within AP-IDE-Plugin; no AP-IDE application access and no MCP, voice,
   or media implementation changes.
 
+
+Part 2 task-specific workflow coverage — 2026-12-27
+---------------------------------------------------
+- Expanded `skills/repo/SKILL.md` with task-specific execution patterns for bug
+  reports, features, reviews, CI/build failures, research, manifest/package checks,
+  and ambiguous repository scope.
+- Added `tests/test_skill_routing.py` to check that every skill named in the routing
+  matrix exists and that the common task workflows remain documented.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/376cc941fb836957cc81f6081ecd48ed5b312300
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/4f9c685512f6bcdd4c40a3e905d1472d84ac0293
+- Verified both files were fetched back from GitHub. Run 161 for the test commit was
+  queued at last inspection; Part 2 remains in progress until exact-commit CI passes.
+- Scope: AP-IDE-Plugin only. No AP-IDE app access; no MCP, voice, or media files changed.
