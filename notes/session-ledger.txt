@@ -840,3 +840,21 @@ Continuation update — 2026-12-27 (strict repository isolation)
 - UNVERIFIED: Validation run for the isolation changes must complete. No
   AP-IDE repository content was accessed as part of this continuation.
 - Current boundary: plugin repository only.
+
+
+Continuation update — 2026-12-27 (routing consistency)
+------------------------------------------------------
+- CONFIRMED: Plugin validation run 144 passed:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52115544399
+- CHANGED: Aligned skills/repo/SKILL.md and skills/github-agent/SKILL.md with
+  the strict plugin-only boundary. Plugin tasks now explicitly avoid all
+  reads/searches/tests/writes against AirysDark/AP-IDE unless the user
+  explicitly authorizes application work and it is the active task.
+- CHANGED: README status now references successful run 144 and notes that
+  plugin validation no longer fetches the application repository.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/dd56d1ede4e013d74986c84487627581dc65c5ad
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/ddb8fe6d89d339be37c5bdacbe4fe4accf2e8fb3
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/ceba46635939abf3c837126a95a62e551c1cc824
+- UNVERIFIED: CI for these routing/documentation updates is pending.
+- Boundary remains strict: work only in AP-IDE-Plugin.
