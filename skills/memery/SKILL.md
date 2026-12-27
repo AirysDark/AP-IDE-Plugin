@@ -17,6 +17,14 @@ Run this protocol every time a task is started, continued, resumed, or completed
 
 ### 1. Check memory before doing work
 
+**First-use handover rule:** On first use in every new agent session, read
+`AirysDark/AP-IDE-Plugin/notes/old-agent-notes.txt` before choosing development
+work. This handover records previous-agent priorities and constraints. Re-read
+it whenever the task concerns project/library dependency resolution, Bluetooth
+serial, root/custom drivers, Keyestudio MAX, or continuity/repository boundaries.
+Treat it as historical context, then verify mutable claims against current
+source, tests, and CI. Do not assume that a planned feature is implemented.
+
 1. Use the GitHub connection or repository tools to inspect `AirysDark/AP-IDE-Plugin` on `main`; confirm the remote `notes/` directory exists. Do not rely only on a local working copy.
 2. Fetch and read `AirysDark/AP-IDE-Plugin/notes/README.txt` from GitHub.
 3. List the remote `notes/` filenames using the repository tree, then fetch and read every note relevant to the task's repository, subsystem, error, decision, or goal.
