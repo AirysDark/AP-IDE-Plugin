@@ -918,3 +918,19 @@ Part 2 task-specific workflow coverage — 2026-12-27
 - Verified both files were fetched back from GitHub. Run 161 for the test commit was
   queued at last inspection; Part 2 remains in progress until exact-commit CI passes.
 - Scope: AP-IDE-Plugin only. No AP-IDE app access; no MCP, voice, or media files changed.
+
+
+Part 3 reliability and regression protection — 2026-12-27
+----------------------------------------------------------
+- Added `tests/test_workflow_contract.py` to guard the validation workflow's
+  triggers, unittest discovery, Markdown-link validation, timeout/concurrency,
+  plugin-only repository isolation, and fail-on-error behavior.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/29c8e1096eebfb373dee856a6177f14db26cc8da
+- The new test file was committed; final exact-commit CI validation remains required.
+- Existing validator tests already cover missing links, parent-directory traversal,
+  symlink escape, valid links/images, parenthesized filenames, code examples,
+  external URLs, anchors, and local query strings.
+- Part 3 remains in progress: more regression coverage and the latest green CI result
+  are required before completion can be claimed.
+- Scope: AP-IDE-Plugin only. No AP-IDE app repository access; no MCP, voice, or media
+  implementation changes.
