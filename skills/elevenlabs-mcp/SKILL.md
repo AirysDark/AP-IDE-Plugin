@@ -15,7 +15,7 @@ description: Explains and routes Pupii's remote ElevenLabs MCP integration, incl
   - `mcp/Dockerfile`
   - `mcp/.env.example`
   - `mcp/README.md`
-- `integrations/elevenlabs-mcp/` is an older standalone implementation. Do not describe it as the preferred implementation unless deployment settings prove it is the active Railway service.
+- The obsolete `integrations/elevenlabs-mcp/` directory has been removed from both repositories. Use only the root `mcp/` implementation.
 - AP-IDE-Plugin contains its own copy/scaffold and agent instructions. Keep documentation aligned with the Chatgptpluggin canonical source; do not assume the two repositories are automatically synchronized.
 
 ## Tools exposed by the current root server
