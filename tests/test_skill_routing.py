@@ -1,4 +1,4 @@
-"""Regression tests for task-to-skill routing and execution coverage."""
+"""Regression tests for single-target task routing and skill coverage."""
 
 from pathlib import Path
 import re
@@ -10,14 +10,12 @@ SKILLS = ROOT / "skills"
 
 
 class SkillRoutingTests(unittest.TestCase):
-    def test_routing_matrix_primary_and_supporting_skills_exist(self):
+    def test_routing_names_all_available_supporting_skills(self):
         routing = (SKILLS / "repo/SKILL.md").read_text(encoding="utf-8")
-        matrix = routing.split("## Capability routing matrix", 1)[1].split(
-            "### Routing procedure", 1
+        section = routing.split("## Skill selection", 1)[1].split(
+            "## Evidence standard", 1
         )[0]
-        referenced = set(re.findall(r"`([a-z][a-z0-9-]*)`", matrix))
-        # Only skill identifiers are expected here; table prose may also contain
-        # backticked technical terms, so validate known skill-shaped references.
+        referenced = set(re.findall(r"`([a-z][a-z0-9-]*)`", section))
         known = {
             "github-agent", "memery", "repo", "ap-ide-development",
             "research", "chat", "send", "elevenlabs-voice", "elevenlabs-mcp",
@@ -27,25 +25,21 @@ class SkillRoutingTests(unittest.TestCase):
             with self.subTest(skill=name):
                 self.assertTrue((SKILLS / name / "SKILL.md").is_file())
 
-    def test_common_task_workflows_define_actionable_steps(self):
+    def test_all_ordinary_development_routes_to_ap_ide_only(self):
         routing = (SKILLS / "repo/SKILL.md").read_text(encoding="utf-8")
-        expected = (
-            "Bug report or failing test",
-            "Feature request",
-            "Code review or security review",
-            "CI or build failure",
-            "Research or architecture question",
-            "Manifest, skills, or package validation",
-            "Repository boundary and ambiguous requests",
-        )
-        for heading in expected:
-            with self.subTest(heading=heading):
-                self.assertIn(f"### {heading}", routing)
+        self.assertIn("The only software-development target is **AirysDark/AP-IDE**", routing)
+        self.assertIn("“Continue development”", routing)
+        self.assertIn("Do not choose a different development target", routing)
+        self.assertNotIn("AP-IDE-Plugin", routing)
+
+    def test_routing_preserves_scope_and_evidence_safeguards(self):
+        routing = (SKILLS / "repo/SKILL.md").read_text(encoding="utf-8")
         for requirement in (
-            "regression test",
-            "exact commit",
-            "Separate sourced facts",
-            "Apply explicit exclusions before selecting a skill",
+            "Respect explicit exclusions",
+            "Fetch changed files back",
+            "verify exact-commit CI",
+            "Never create a pull request unless the user explicitly asks",
+            "Do not claim a build, test, upload, or device check succeeded",
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement.lower(), routing.lower())
