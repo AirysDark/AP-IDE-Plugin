@@ -90,3 +90,34 @@ jobs:
 
           print(f"Validated YAML metadata for {len(skills)} skills and required project notes")
           PY
+
+      - name: Check README references to skills and local assets
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          
+          readme = Path("README.md")
+          text = readme.read_text(encoding="utf-8")
+          missing = []
+          
+          # Ensure every installed skill is discoverable from the repository README.
+          for skill in sorted(Path("skills").glob("*/SKILL.md")):
+              if f"`{skill.as_posix()}`" not in text:
+                  missing.append(f"README.md does not list {skill.as_posix()}")
+          
+          # Check local Markdown links and image targets in README; external URLs and
+          # in-page anchors are intentionally excluded.
+          for target in re.findall(r"!?[[^]]*](([^)]+))", text):
+              target = target.strip().split()[0].strip("<>")
+              if not target or target.startswith(("https://", "http://", "mailto:", "#")):
+                  continue
+              local = (readme.parent / target.split("#", 1)[0]).resolve()
+              if not local.exists():
+                  missing.append(f"README.md references missing local target: {target}")
+          
+          if missing:
+              print("\n".join(missing))
+              raise SystemExit(1)
+          print("README skill inventory and local Markdown/image targets passed")
+          PY
