@@ -30,3 +30,5 @@ Package note index
 - log.txt — Dated instruction-package maintenance and validation entries.
 - session-ledger.txt — Historical package-maintenance state only; not the
   AP-IDE development handover.
+- elevenlabs-mcp.txt — Package-side integration maintenance reference only;
+  consult only when the user explicitly asks about that integration.
