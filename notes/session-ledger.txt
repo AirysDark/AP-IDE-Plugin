@@ -947,3 +947,23 @@ Part 3 workflow-contract expansion — 2026-12-27
   workflow behavior. Exact-commit CI still must pass before Part 3 is closed.
 - Scope remained AP-IDE-Plugin only. No application-repository access and no
   MCP, voice, or media subsystem changes.
+
+
+Part 4 release and usability readiness — 2026-12-27
+---------------------------------------------------
+- Added RELEASE_CHECKLIST.md covering package integrity, automated validation,
+  exact-commit review, host import, GitHub authorization, external integration,
+  and honest reporting of unverified app/device outcomes.
+- Linked the checklist from README.md and updated the documented plugin CI
+  baseline to successful run 166 for commit
+  c54e4b82ce49ea829e7624ac39ac7a34e0cdd282.
+- Added tests/test_release_readiness.py to check manifest release identity,
+  checklist discoverability, release gates, and explicit host-import limitations.
+- Commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/cf82841369cfd1c1ab63b9a6e348c40b6a32d4fb
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/3e02b0e08c8edba5498d94341ad2e68f5b7154f9
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/5b1ff4bdfb9e6033941a1c27f2c373867a753814
+- Validation of the Part 4 changes is pending the latest exact-commit Actions run.
+  Host import and end-to-end connected-agent behavior are not verified by CI.
+- Scope: AP-IDE-Plugin only. No app repository access; no MCP, voice, or media
+  implementation files changed.
