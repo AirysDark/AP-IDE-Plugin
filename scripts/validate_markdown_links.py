@@ -4,7 +4,7 @@ import re
 import sys
 from pathlib import Path
 
-LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\(((?:\\.|[^()])*(?:\([^()]*\)(?:\\.|[^()])*)*)\)")
 EXTERNAL_PREFIXES = ("https://", "http://", "mailto:", "#", "data:")
 
 
