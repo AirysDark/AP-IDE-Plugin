@@ -19,7 +19,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Pupii",
+        "displayName": "Pupii-ap-ide",
         "shortDescription": "Pupii develops AP-IDE",
         "longDescription": "Pupii is a repository-focused development agent for AP-IDE. It inspects source code and CI, fixes verified bugs, tests Android APK builds, and advances multi-architecture Arduino compilation and USB upload support.",
         "developerName": "AirysDark",
