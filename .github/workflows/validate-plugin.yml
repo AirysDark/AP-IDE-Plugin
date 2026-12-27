@@ -88,7 +88,21 @@ jobs:
               if not note.is_file() or not note.read_text(encoding="utf-8").strip():
                   raise SystemExit(f"Missing or empty required project note: {note}")
 
-          print(f"Validated YAML metadata for {len(skills)} skills and required project notes")
+          # Keep the plain-text notes index complete so future sessions can
+          # discover every topic note without guessing filenames.
+          notes_index = Path("notes/README.txt").read_text(encoding="utf-8")
+          topic_notes = sorted(
+              path for path in Path("notes").glob("*.txt")
+              if path.name != "README.txt"
+          )
+          for note in topic_notes:
+              if note.name not in notes_index:
+                  raise SystemExit(f"notes/README.txt does not index {note.as_posix()}")
+
+          print(
+              f"Validated YAML metadata for {len(skills)} skills, required project notes, "
+              f"and index entries for {len(topic_notes)} topic notes"
+          )
           PY
 
       - name: Check skill inventory and local Markdown links
