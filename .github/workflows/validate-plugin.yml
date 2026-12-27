@@ -180,3 +180,48 @@ jobs:
               )
           print("Pupii direct-address rule is present")
           PY
+
+      - name: Enforce core agent safeguards
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          checks = {
+              "skills/repo/SKILL.md": [
+                  "AirysDark/AP-IDE-Plugin",
+                  "AirysDark/AP-IDE",
+                  "Never claim a repository was changed",
+              ],
+              "skills/github-agent/SKILL.md": [
+                  "Fetch fresh content and current blob SHA",
+                  "Never imply a remote write",
+                  "Never expose secrets",
+              ],
+              "skills/memery/SKILL.md": [
+                  "notes/README.txt",
+                  "notes/session-ledger.txt",
+                  "Never store credentials",
+                  "fetch the changed note and index back",
+              ],
+              "skills/ap-ide-development/SKILL.md": [
+                  "A generated upload plan, a connected USB device, and a successful firmware flash are three different evidence levels.",
+                  "Do not invent completion percentages",
+              ],
+          }
+
+          missing = []
+          for filename, required_phrases in checks.items():
+              path = Path(filename)
+              if not path.is_file():
+                  missing.append(f"{filename}: file is missing")
+                  continue
+              content = path.read_text(encoding="utf-8")
+              for phrase in required_phrases:
+                  if phrase not in content:
+                      missing.append(f"{filename}: required safeguard missing: {phrase}")
+
+          if missing:
+              print("\\n".join(missing))
+              raise SystemExit(1)
+          print(f"Validated core agent safeguards across {len(checks)} skills")
+          PY
