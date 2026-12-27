@@ -386,3 +386,17 @@ Continuation update — 2026-12-27 (note index CI guard)
   claiming this added index assertion passed.
 - Next action: confirm CI for the latest guard commit, then proceed to an
   end-to-end AP-IDE source/build workflow rather than adding documentation only.
+
+
+Continuation update — 2026-12-27
+--------------------------------
+- CONFIRMED: Created root-level photo directories in AirysDark/AP-IDE-Plugin:
+  photos/Anima/, photos/Doggy/, and photos/Normal/.
+- Each directory contains a .gitkeep placeholder so Git tracks the directory before
+  photos are added. This change did not modify the separate AirysDark/AP-IDE app repo.
+- Directory placeholder commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/db5b4cec1147edd23e6a82f44f7e5b37a38cf9c7
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/ebffc5ab5e0f9ace29f931d0ea046af39149c132
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/9cfe1e0c2490088543c5b94887db58abeffdfe6a
+- Validation: placeholder files were created through GitHub; fetch-back verification
+  and CI status remain to be checked.
