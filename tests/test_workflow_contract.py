@@ -42,6 +42,31 @@ class WorkflowContractTests(unittest.TestCase):
             self.workflow,
         )
 
+    def test_manifest_schema_and_local_logo_are_validated(self):
+        self.assertIn("Draft202012Validator(schema).iter_errors(manifest)", self.workflow)
+        self.assertIn("plugin.json", self.workflow)
+        self.assertIn("Logo path escapes the repository", self.workflow)
+        self.assertIn("resolved_logo.is_file()", self.workflow)
+
+    def test_skill_metadata_and_notes_inventory_are_guarded(self):
+        for contract in (
+            "yaml.safe_load(parts[1])",
+            "name != path.parent.name",
+            "description must be a non-empty string",
+            "notes/README.txt does not index",
+            "README.md does not list",
+            "README.md lists a missing skill path",
+            "Pupii direct-address rule is present",
+            "handover.count(heading) != 1",
+        ):
+            with self.subTest(contract=contract):
+                self.assertIn(contract, self.workflow)
+
+    def test_validation_dependencies_are_pinned(self):
+        self.assertIn("jsonschema==4.23.0", self.workflow)
+        self.assertIn("PyYAML==6.0.2", self.workflow)
+        self.assertIn('python-version: "3.12"', self.workflow)
+
     def test_validation_failure_is_not_configured_to_be_ignored(self):
         self.assertNotIn("continue-on-error: true", self.workflow)
         self.assertNotIn("|| true", self.workflow)
