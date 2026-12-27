@@ -934,3 +934,16 @@ Part 3 reliability and regression protection — 2026-12-27
   are required before completion can be claimed.
 - Scope: AP-IDE-Plugin only. No AP-IDE app repository access; no MCP, voice, or media
   implementation changes.
+
+
+Part 3 workflow-contract expansion — 2026-12-27
+------------------------------------------------
+- Expanded tests/test_workflow_contract.py to protect manifest JSON Schema
+  validation, repository-contained logo checks, skill metadata/folder agreement,
+  required descriptions, notes-index completeness, README skill inventory,
+  direct-address and bundled-handover checks, and pinned Python dependencies.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/1f0d04420c7a063fedfb3e2ffe6d8b2e88f40bc9
+- This adds regression checks around the existing workflow rather than changing
+  workflow behavior. Exact-commit CI still must pass before Part 3 is closed.
+- Scope remained AP-IDE-Plugin only. No application-repository access and no
+  MCP, voice, or media subsystem changes.
