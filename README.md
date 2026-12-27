@@ -10,6 +10,7 @@ Pupii is built and configured in this repository, `AirysDark/AP-IDE-Plugin`. Its
 
 ## Plugin contents
 - `plugin.json` — Agent Plugins 1.0 manifest, display name Pupii.
+- `integrations/elevenlabs-mcp/` — Container-ready Python MCP server exposing a protected `speak` tool backed by ElevenLabs text-to-speech. Configure secrets from `.env.example`; never commit a real `.env` file or API key.
 - `skills/elevenlabs-voice/SKILL.md` — Pupii's configured ElevenLabs voice ID and safe speech-generation routing; requires a host-provided authenticated tool.
 - `skills/send/SKILL.md` — Verified photo and video sharing from the plugin's `photos/` and `videos/` directories, plus routing for explicit image-generation/editing requests.
 - `skills/repo/SKILL.md` — Canonical repository roles and task-routing rules: AP-IDE-Plugin is Pupii's repo; AP-IDE is the application development repo.
@@ -20,7 +21,7 @@ Pupii is built and configured in this repository, `AirysDark/AP-IDE-Plugin`. Its
 - `skills/memery/SKILL.md` — Mandatory project-memory workflow: check relevant notes before every task and maintain topic-based notes afterward.
 - `notes/README.txt` — Index and rules for persistent plain-text project notes.
 
-This is a **skills-based agent plugin**. The skill defines the workflow but does not itself provide a new GitHub API connection or remote MCP server. Repository operations require an existing GitHub connector or local Git access.
+This is a **skills-based agent plugin** with an optional hosted integration. The ElevenLabs MCP server is source code and deployment scaffolding; it is not deployed automatically by committing these files. Repository operations require an existing GitHub connector or local Git access.
 
 ## Development principles
 - This plugin is the development target when improving Pupii itself; AP-IDE is the application Pupii is designed to understand and develop when assigned that task.
@@ -32,4 +33,4 @@ This is a **skills-based agent plugin**. The skill defines the workflow but does
 - Read files before editing and preserve unrelated changes.
 
 ## Status
-Initial skills-based Pupii plugin. A hosted MCP server and direct GitHub tools can be added later if needed.
+Initial skills-based Pupii plugin with an ElevenLabs MCP server implementation scaffold. The MCP server, container image, remote authentication, and live speech generation still require runtime/deployment testing with valid secrets.
