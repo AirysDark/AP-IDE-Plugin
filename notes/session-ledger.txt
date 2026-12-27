@@ -858,3 +858,20 @@ Continuation update — 2026-12-27 (routing consistency)
   https://github.com/AirysDark/AP-IDE-Plugin/commit/ceba46635939abf3c837126a95a62e551c1cc824
 - UNVERIFIED: CI for these routing/documentation updates is pending.
 - Boundary remains strict: work only in AP-IDE-Plugin.
+
+Part 1 execution-loop update — 2026-12-27
+-----------------------------------------
+- Added a required agent execution loop: scope gate, baseline evidence, smallest complete
+  plan, implementation, tests, final diff/fetch-back, exact-commit CI check, and evidence-
+  based closeout.
+- Defined four delivery parts so progress is acceptance-criteria based rather than an
+  invented percentage. Part 1 is the usable agent foundation; Parts 2–4 cover capability
+  coverage, regression protection, and release/usability.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/f61b8a2496771bd8f2d344244c10e0ed387deb63
+- Verified: the skill file was fetched back from GitHub after the update.
+- Existing validation run 152 passed for the preceding commit
+  f8d2ee63524b53f915a03bd8734d15b8b8c7e7d9. The new commit's run must be checked
+  separately before claiming validation success.
+- Scope remained AirysDark/AP-IDE-Plugin. No application repository access and no
+  changes to MCP, voice, or media files.
+
