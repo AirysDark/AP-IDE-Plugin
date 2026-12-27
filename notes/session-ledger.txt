@@ -739,3 +739,16 @@ Continuation update — 2026-12-27 (Markdown code-example filtering)
   green until that run completes.
 - NEXT: inspect run 131, correct any concrete failures, and then consider
   reference-style links as a separate enhancement.
+
+
+Continuation update — 2026-12-27 (CI turnaround)
+------------------------------------------------
+- FOUND: Workflow run 132 failed at the external AP-IDE README fetch after
+  repeated HTTP 503 responses. The validator unit tests and local-link scan
+  passed earlier in that run; the workflow did not establish a green result.
+- CHANGED: Commit 2b7b846a5794018fb59feafd3b1d0771b5b4bb00 enables pip caching
+  in setup-python and bounds transient external fetch retries to reduce wasted
+  runner time. This is a workflow efficiency/reliability improvement, not a
+  claim that the handover check is fixed or that CI is green.
+- NEXT: inspect the workflow run for this commit. Then stop spending cycles on
+  low-impact validator polish and prioritise end-to-end AP-IDE agent tasks.
