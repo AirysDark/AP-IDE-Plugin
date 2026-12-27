@@ -20,5 +20,6 @@ Rules
 
 Note index
 ----------
-No topic notes have been created yet. Add a descriptive .txt file when a task
-produces durable findings worth carrying into future sessions.
+- session-ledger.txt — Current development snapshot, last completed work,
+  validation evidence, blockers, and next concrete action. Refresh after
+  meaningful development sessions; use topic notes for detailed findings.
