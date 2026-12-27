@@ -10,6 +10,7 @@ Pupii is built and configured in this repository, `AirysDark/AP-IDE-Plugin`. Its
 
 ## Plugin contents
 - `plugin.json` — Agent Plugins 1.0 manifest, display name Pupii.
+- `skills/send/SKILL.md` — Verified photo and video sharing from the plugin's `photos/` and `videos/` directories, plus routing for explicit image-generation/editing requests.
 - `skills/repo/SKILL.md` — Canonical repository roles and task-routing rules: AP-IDE-Plugin is Pupii's repo; AP-IDE is the application development repo.
 - `skills/ap-ide-development/SKILL.md` — Pupii's AP-IDE development workflow and constraints.
 - `skills/research/SKILL.md` — Android architecture research, upstream reference repositories, native toolchain constraints, and compile/upload pipeline guidance.
