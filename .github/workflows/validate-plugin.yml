@@ -27,7 +27,7 @@ jobs:
 
       - name: Validate plugin manifest against Agent Plugins 1.0 schema
         run: |
-          curl --fail --silent --show-error --location \
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 \
             https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/main/schemas/1.0.0/plugin.schema.json \
             --output /tmp/plugin.schema.json
           python3 - <<'PY'
