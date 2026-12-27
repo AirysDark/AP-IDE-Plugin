@@ -11,9 +11,15 @@ class AgentBoundaryTests(unittest.TestCase):
     def test_github_agent_skill_protects_repository_and_subsystem_boundaries(self):
         skill = (ROOT / "skills/github-agent/SKILL.md").read_text(encoding="utf-8")
 
-        self.assertIn("The application development target is `AirysDark/AP-IDE`", skill)
-        self.assertIn("Never interpret “continue development” as permission to develop the plugin.", skill)
-        self.assertIn("preserve it byte-for-byte", skill)
+        self.assertIn("`AirysDark/AP-IDE` is the sole normal software-development target.", skill)
+        self.assertIn("“Continue development”, APK/build fixes, features, bug fixes, tests, and reviews all mean work on AP-IDE.", skill)
+        self.assertIn("preserve excluded folders/integrations byte-for-byte", skill)
+
+    def test_routing_skill_has_one_development_target(self):
+        skill = (ROOT / "skills/repo/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("The only software-development target is **AirysDark/AP-IDE**", skill)
+        self.assertIn("Do not choose a different development target", skill)
+        self.assertNotIn("AP-IDE-Plugin", skill)
 
     def test_agent_execution_loop_requires_evidence_and_verification(self):
         skill = (ROOT / "skills/github-agent/SKILL.md").read_text(encoding="utf-8")
