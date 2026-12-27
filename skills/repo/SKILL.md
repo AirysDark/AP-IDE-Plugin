@@ -29,7 +29,7 @@ This repository contains Pupii's instruction package. Its location is packaging 
 
 | Task | Primary skill | Supporting skills |
 |---|---|---|
-| AP-IDE source, APK build, bug fix, feature, test | `ap-ide-development` | `github-agent`, `memery` |
+| AP-IDE source, APK build, bug fix, feature, test | `ap-ide-development` | `github-agent`, `memery`, `repo` |
 | Android/Arduino architecture research | `research` | `ap-ide-development`, `memery` |
 | GitHub inspection, editing, CI, or review | `github-agent` | `memery` |
 | Recover prior decisions or record verified findings | `memery` | Relevant task skill |
