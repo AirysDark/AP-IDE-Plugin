@@ -561,3 +561,21 @@ Additional verification — 2026-12-27
   (ledger commit created by this update; see commit SHA in tool result)
 - CI run 88 was queued when inspected; its final result was not yet available.
 - Next: verify the latest CI run and, separately, inspect Railway deployment settings.
+
+
+Continuation update — 2026-12-27 (plugin documentation alignment)
+--------------------------------------------------------------------
+- CHANGED: Removed stale cross-repository MCP source references from README.md,
+  notes/elevenlabs-mcp.txt, and skills/elevenlabs-mcp/SKILL.md. These files now
+  describe the maintained root `mcp/` implementation within AP-IDE-Plugin.
+- CHANGED: Updated ElevenLabs status language to record the user's confirmation
+  that their supplied setup works 100%; independent access to private hosting
+  settings is not treated as a blocker unless troubleshooting is requested.
+- MEMORY CHECKED: notes/README.txt, notes/session-ledger.txt,
+  notes/old-agent-notes.txt, notes/elevenlabs-mcp.txt, README.md,
+  skills/memery/SKILL.md, skills/elevenlabs-mcp/SKILL.md, and the validation workflow.
+- VALIDATION: Source files fetched from GitHub before edits. Changes are being
+  written sequentially and will be fetched back; CI status must be checked after
+  the resulting commits. No secrets accessed.
+- NEXT: inspect the latest validation run and fix any concrete failing check;
+  then continue with agent workflow testing rather than reopening confirmed voice setup.
