@@ -158,6 +158,13 @@ jobs:
                   if not target_path:
                       continue
                   resolved = (document.parent / target_path).resolve()
+                  try:
+                      resolved.relative_to(root)
+                  except ValueError:
+                      missing.append(
+                          f"{document.relative_to(root)} references target outside repository: {target}"
+                      )
+                      continue
                   if not resolved.exists():
                       missing.append(f"{document.relative_to(root)} references missing target: {target}")
           
