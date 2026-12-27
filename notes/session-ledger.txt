@@ -501,3 +501,26 @@ Continuation update — 2026-12-27 (ElevenLabs MCP integration scaffold)
   generation have not been tested. CI status for these changes must be checked.
 - Next: fetch all integration files and README back from GitHub, inspect the latest
   validation workflow result, and address any integration-specific validation gaps.
+
+
+Continuation update — 2026-12-27 (root MCP server)
+--------------------------------------------------
+- CHANGED: Created root-level `mcp/` containing `.env.example`, `.gitignore`,
+  `Dockerfile`, `requirements.txt`, and `server.py`, following the user-supplied
+  server design.
+- IMPLEMENTED IN SOURCE: MCP tools `speak` and `voice_info`; ElevenLabs
+  text-to-speech endpoint; base64 MP3 result; configurable character cap; bearer
+  authentication on `/mcp`; minimal public `/health` endpoint; fail-closed startup
+  if `MCP_ACCESS_TOKEN` is absent.
+- SECURITY: Only placeholder secrets committed; `.gitignore` excludes real env files.
+- README updated to document the root-level server and distinguish the earlier
+  `integrations/elevenlabs-mcp/` scaffold.
+- File commits:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/c97fa1afb195e062997b2bd3b39016c35c56f5db
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/503894e8348a68f40ba4340651db0b80823c916b
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/fffbf36eb7bf10feeb7edb8a9420bc591646453a
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/e91cc172dfe58d967ff2c9e5102d2e688aa6453e
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/8bd5ec8f12bf9607a90c63d1df4d38f129fbe5c5
+- README commit: 6be9c51051f92788dcf048d6a01088983b9d2ea6
+- UNVERIFIED: Runtime, Docker build, MCP-client interoperability, and live ElevenLabs
+  speech generation are not yet tested; inspect GitHub Actions after the ledger update.
