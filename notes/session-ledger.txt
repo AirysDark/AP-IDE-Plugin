@@ -400,3 +400,11 @@ Continuation update — 2026-12-27
   https://github.com/AirysDark/AP-IDE-Plugin/commit/9cfe1e0c2490088543c5b94887db58abeffdfe6a
 - Validation: placeholder files were created through GitHub; fetch-back verification
   and CI status remain to be checked.
+
+
+Continuation update — 2026-12-27
+--------------------------------
+- CONFIRMED: Created root-level `videos/` directory in AirysDark/AP-IDE-Plugin,
+  tracked with `.gitkeep` until video files are added.
+- Commit: https://github.com/AirysDark/AP-IDE-Plugin/commit/2041006007973570914ed9ea6ba4411a61a64853
+- Fetch-back verification and CI status remain to be checked.
