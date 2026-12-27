@@ -38,7 +38,7 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertNotIn("git clone https://github.com/AirysDark/AP-IDE.git", self.workflow)
         self.assertNotIn("raw.githubusercontent.com/AirysDark/AP-IDE/", self.workflow)
         self.assertIn(
-            "Validate bundled handover without accessing the application repository",
+            "Validate package-maintenance scope without accessing the application repository",
             self.workflow,
         )
 
@@ -66,6 +66,7 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("jsonschema==4.23.0", self.workflow)
         self.assertIn("PyYAML==6.0.2", self.workflow)
         self.assertIn('python-version: "3.12"', self.workflow)
+        self.assertNotIn("cache: pip", self.workflow)
 
     def test_validation_failure_is_not_configured_to_be_ignored(self):
         self.assertNotIn("continue-on-error: true", self.workflow)
