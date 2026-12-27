@@ -57,7 +57,7 @@ class WorkflowContractTests(unittest.TestCase):
             "README.md does not list",
             "README.md lists a missing skill path",
             "Pupii direct-address rule is present",
-            "handover.count(heading) != 1",
+            "Package maintenance notes are clearly separated from AP-IDE project memory",
         ):
             with self.subTest(contract=contract):
                 self.assertIn(contract, self.workflow)
