@@ -41,6 +41,21 @@ class ValidateMarkdownLinksTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("outside repository", errors[0])
 
+    def test_symlink_target_outside_root_is_rejected(self):
+        outside = Path(self.temp.name).parent / (self.root.name + "-outside.md")
+        outside.write_text("# Outside\n", encoding="utf-8")
+        link = self.root / "outside-link.md"
+        try:
+            link.symlink_to(outside)
+        except (OSError, NotImplementedError):
+            outside.unlink(missing_ok=True)
+            self.skipTest("symlink creation is unavailable on this platform")
+        (self.root / "README.md").write_text("[escape](outside-link.md)\n", encoding="utf-8")
+        errors = validate_markdown_links(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("outside repository", errors[0])
+        outside.unlink(missing_ok=True)
+
     def test_external_urls_and_in_page_anchors_are_ignored(self):
         (self.root / "README.md").write_text(
             "[web](https://example.com) [mail](mailto:a@example.com) "
