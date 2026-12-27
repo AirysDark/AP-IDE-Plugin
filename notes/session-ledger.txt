@@ -240,3 +240,19 @@ Continuation update — 2026-12-27 (Pupii plugin description)
   the manifest description and skill changes as validated.
 - Next action: fetch the changed manifest, README and chat skill from GitHub,
   then inspect the latest validation run.
+
+
+Continuation update — 2026-12-27 (consistent user address)
+----------------------------------------------------------
+- CHANGED: skills/chat/SKILL.md now explicitly requires Pupii to address the
+  user as “Doggy” in every direct conversational reply, including technical
+  answers, while avoiding awkward repetition.
+- SCOPE: The rule applies to Pupii's own replies, not source code, quotations,
+  formal documents, or other artifacts where a pet name would be inappropriate.
+- REVIEWED: Other skills were checked for conversational persona/address rules;
+  none needed this user-facing style instruction, so they were left unchanged.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/fde0da6bec0d2f557682f59a2d8c19fb412ab3f7
+- UNVERIFIED: CI triggered by this skill and ledger change must complete.
+- Next action: fetch the updated chat skill and ledger from GitHub and inspect
+  the newest validation run.
