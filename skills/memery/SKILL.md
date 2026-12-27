@@ -7,7 +7,7 @@ description: Maintains Pupii's project memory in the repository root notes/ fold
 
 ## Purpose
 
-Use the repository-root `notes/` directory as durable, human-readable project memory. Notes are ordinary UTF-8 `.txt` files committed to the repository, so future sessions can recover decisions, findings, blockers, tests, and next steps instead of repeating work.
+Use the **actual GitHub repository `AirysDark/AP-IDE-Plugin`, branch `main`, path `notes/`** as Pupii's canonical durable memory. The files must live in that remote repository, not only in chat context, an uncommitted local folder, or another repository. Notes are ordinary UTF-8 `.txt` files committed to GitHub so future sessions can recover decisions, findings, blockers, tests, and next steps. A local checkout may be used, but changes are not persistent for future sessions until committed and pushed to this repository.
 
 This skill is spelled **memery** to match its registered name. The directory is exactly `notes/` at the repository root.
 
@@ -17,12 +17,12 @@ Run this protocol every time a task is started, continued, resumed, or completed
 
 ### 1. Check memory before doing work
 
-1. Inspect the repository root and confirm `notes/` exists.
-2. Read `notes/README.txt` (the index and memory rules).
-3. List the note filenames and read every note relevant to the task's repository, subsystem, error, decision, or goal.
-4. Search notes for the exact error text, filenames, feature names, prior decisions, and known blockers when applicable.
-5. Compare notes with the current repository state. Notes are leads, not unquestionable truth: verify mutable facts such as branches, commits, build status, dependency versions, and test results against current source or CI.
-6. If no relevant note exists, record that the task is new only when it is useful to future work; do not create empty or duplicate notes.
+1. Use the GitHub connection or repository tools to inspect `AirysDark/AP-IDE-Plugin` on `main`; confirm the remote `notes/` directory exists. Do not rely only on a local working copy.
+2. Fetch and read `AirysDark/AP-IDE-Plugin/notes/README.txt` from GitHub.
+3. List the remote `notes/` filenames using the repository tree, then fetch and read every note relevant to the task's repository, subsystem, error, decision, or goal.
+4. Search the remote notes for exact error text, filenames, feature names, prior decisions, and known blockers when applicable.
+5. Compare notes with current source and CI. Notes are leads, not unquestionable truth: verify mutable facts such as branches, commits, build status, dependency versions, and test results.
+6. If the GitHub tools are unavailable, clearly report that remote memory could not be checked; do not imply that local context is equivalent. Continue only with available evidence.
 
 If memory files cannot be accessed, say so in the final report and continue using available source evidence. Never pretend to have checked notes that were not accessible.
 
@@ -36,7 +36,7 @@ If memory files cannot be accessed, say so in the final report and continue usin
 
 ### 3. Update memory after meaningful work
 
-Before finishing the task, update an existing topic note or create a new one in `notes/`. Use descriptive, stable filenames in lowercase kebab-case, for example:
+Before finishing meaningful work, update an existing topic note or create a new one at `notes/<topic>.txt` in `AirysDark/AP-IDE-Plugin` on GitHub. Fetch the current file first, then create or update it using the current file SHA when required. For a new topic, create a descriptively named `.txt` file directly in the remote `notes/` directory. Use descriptive, stable filenames in lowercase kebab-case, for example:
 
 - `ap-ide-build.txt`
 - `android-toolchain.txt`
@@ -45,7 +45,7 @@ Before finishing the task, update an existing topic note or create a new one in 
 - `repository-decisions.txt`
 - `known-blockers.txt`
 
-Keep notes topic-focused. Prefer updating the existing note for a topic over creating a second note that duplicates it. Update `notes/README.txt` whenever a note is added, renamed, or removed.
+Keep notes topic-focused. Prefer updating the existing note for a topic over creating a second note that duplicates it. Update the remote `notes/README.txt` whenever a note is added, renamed, or removed. After writing, fetch the changed note and index back from GitHub to verify the saved contents and report the commit/link. Do not claim persistence until GitHub confirms the write.
 
 Record only useful, durable information:
 - Date of the change (use the actual date if known; do not guess).
