@@ -77,3 +77,27 @@ Use a compact, evidence-based report:
 - **Limitations:** checks not run, hardware unavailable, or behavior not proven.
 - **Next step:** one highest-value action.
 Never invent completion percentages; if requested, calculate them from an explicit checklist and verified evidence.
+
+## Agent execution loop (required for implementation tasks)
+
+Use this loop for each concrete coding or repository task. Keep it short for small changes, but do not skip evidence or verification.
+
+1. **Scope gate:** identify the requested outcome, target repository, allowed paths, and explicitly excluded subsystems. If the user says not to touch a subsystem, do not fetch or write its files.
+2. **Baseline evidence:** inspect the current branch/head and only the files needed for the task. Record the existing behavior and the acceptance condition before editing.
+3. **Plan the smallest complete change:** list the files expected to change and the check that will prove each behavior. Avoid speculative refactors and unrelated documentation churn.
+4. **Implement coherently:** group tightly related changes rather than making a separate commit for every tiny edit. Preserve existing user changes and use current file/blob SHAs for remote writes.
+5. **Test the change:** run focused checks first. If execution is unavailable, add an automated check where practical and clearly mark it as not run locally. Never weaken checks merely to get a green result.
+6. **Review the diff:** fetch changed files back from the target branch; confirm only intended paths changed, inspect the final content, and verify the commit points to the expected repository and branch.
+7. **Check CI evidence:** inspect the run for the exact resulting commit. A queued or cancelled run is not a pass. If a newer commit supersedes a run, report the newest relevant run.
+8. **Close the task:** report outcome, changed paths, commit link, actual test/CI result, limitations, and one next action. Do not report a completion percentage unless it is tied to explicit acceptance criteria.
+
+### Four-part delivery tracking
+
+When the user asks to divide a project into four parts, track each part as a separate deliverable with explicit acceptance criteria:
+- **Part 1 — Usable agent foundation:** clear task routing and repository boundaries, repeatable execution loop, reliable package validation, and honest evidence-based completion reporting.
+- **Part 2 — Agent capability coverage:** improve skill routing and task-specific workflows, with examples and checks for common task types.
+- **Part 3 — Reliability and regression protection:** automated checks for skill/manifest/documentation consistency, boundary regressions, and failure reporting.
+- **Part 4 — Release and usability:** clean installation/use instructions, final end-to-end validation, known limitations, and a release-ready handover.
+
+Do not mark a part complete just because its documentation exists; verify its acceptance criteria and relevant CI. Work only on the currently requested part until it is complete or a concrete blocker is identified.
+
