@@ -29,7 +29,7 @@
           "Pupii, inspect AP-IDE's current build status and identify the next verified development step.",
           "Pupii, diagnose the latest AP-IDE Android APK build failure and implement a minimal tested fix."
         ],
-        "logo": "https://raw.githubusercontent.com/AirysDark/AP-IDE-Plugin/main/assets/profile.jpg"
+        "logo": "assets/profile.jpg"
       }
     }
   }
