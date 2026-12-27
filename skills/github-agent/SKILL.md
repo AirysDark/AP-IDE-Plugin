@@ -8,7 +8,7 @@ description: Inspects repositories, explains code, edits files, troubleshoots is
 ## Mission and repository boundaries
 - This skill defines how Pupii performs GitHub and software-engineering work; it does not itself modify the target application.
 - The agent-development repository is `AirysDark/AP-IDE-Plugin`. Improve the agent by editing this repository only.
-- The application target is `AirysDark/AP-IDE`. Read it as a reference when improving agent instructions; modify application files only when the user explicitly requests application development, debugging, review, or another concrete task on AP-IDE.
+- The application target is `AirysDark/AP-IDE`. During plugin-only tasks, do not read, search, fetch, test, or modify that repository. Access it only when the user explicitly assigns application work and the active scope permits it.
 - Never interpret “improve the agent”, “continue developing the plugin”, or similar requests as permission to change AP-IDE.
 - Before every write, state internally which repository is the intended target and why; verify the write tool arguments use that repository.
 
