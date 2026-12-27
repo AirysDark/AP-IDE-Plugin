@@ -29,7 +29,7 @@ class ValidateMarkdownLinksTests(unittest.TestCase):
         (self.root / "README.md").write_text("[page](docs/page(one).md)\n", encoding="utf-8")
         self.assertEqual(validate_markdown_links(self.root), [])
 
-    def test_missing_target_is_reported(self):
+    def test_links_inside_code_examples_are_ignored(self):\n        (self.root / "README.md").write_text(\n            "```markdown\\n[missing](not-real.md)\\n```\\n"\n            "Inline example: `[also missing](not-real.md)`\\n",\n            encoding="utf-8",\n        )\n        self.assertEqual(validate_markdown_links(self.root), [])\n\n    def test_missing_target_is_reported(self):
         (self.root / "README.md").write_text("[missing](absent.md)\n", encoding="utf-8")
         errors = validate_markdown_links(self.root)
         self.assertEqual(len(errors), 1)
