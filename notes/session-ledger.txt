@@ -1097,3 +1097,26 @@ Dated-log test correction — 2026-12-28
   https://github.com/AirysDark/AP-IDE-Plugin/commit/24f4ce2ec59dcd1e3f2b9630b493ead2cb172354
 - CI for the final combined state must be checked against the newest commit
   after the mandatory log entry is appended.
+
+
+Repository routing correction — 2026-12-28
+-----------------------------------------
+- USER REQUIREMENT: Pupii must perform normal software development only in
+  AirysDark/AP-IDE, not in AirysDark/AP-IDE-Plugin.
+- CHANGED: Rewrote the repository-routing rules, AP-IDE development skill,
+  GitHub agent skill, README purpose/get-started/development principles, and
+  boundary regression test. “Continue development”, APK/build fixes, features,
+  and bug fixes now default to AP-IDE. AP-IDE-Plugin is protected instruction/
+  packaging material and is only edited for explicit plugin requests or minimal
+  corrections needed to enforce this boundary.
+- COMMITS:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/b3334383dd9f15ac0a7c4b8a5bc621e7de813558
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/eb28000d9183c99f91dd6d1e255d1926f6f16d1e
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/1aabc7c57100d8cdf907c20e6005975007174ff2
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/e3431fe2e99658229edf45accca3077aa0a072b0
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/2bd5039b214b544fd0ff1bcae082fead36480b26
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/ca0fb2b9c02f6a1f7b300b300cf4922ef593c6c1
+- VALIDATION: Files must be fetched back and the newest plugin-validation workflow
+  checked. These are instruction changes only; no AP-IDE application code was
+  changed in this task.
+- NEXT: confirm all routing files consistently make AP-IDE the default target.
