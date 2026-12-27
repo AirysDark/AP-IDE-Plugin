@@ -3,9 +3,10 @@ PUPII PROJECT MEMORY
 
 Purpose
 -------
-This directory contains durable project notes for future development sessions.
-The memery skill requires Pupii to check this index and relevant notes before
-every task, then update or create notes after meaningful work.
+This directory in the GitHub repository AirysDark/AP-IDE-Plugin (branch main) is
+Pupii's canonical persistent project memory. The remote files must be checked
+before every task and updated on GitHub after meaningful work. Local-only notes
+or chat history do not replace this repository memory.
 
 Rules
 -----
