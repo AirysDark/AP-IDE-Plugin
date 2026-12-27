@@ -139,7 +139,7 @@ jobs:
           for relative in sorted(actual_skill_paths):
               if f"`{relative}`" not in readme_text:
                   missing.append(f"README.md does not list {relative}")
-          listed_skill_paths = set(re.findall(r'`(skills/[^`]+/SKILL\\.md)`', readme_text))
+          listed_skill_paths = set(re.findall(r'`(skills/[^`]+/SKILL\.md)`', readme_text))
           for relative in sorted(listed_skill_paths - actual_skill_paths):
               missing.append(f"README.md lists a missing skill path: {relative}")
           
@@ -258,7 +258,7 @@ jobs:
                       missing.append(f"{filename}: required safeguard missing: {phrase}")
 
           if missing:
-              print("\\n".join(missing))
+              print("\n".join(missing))
               raise SystemExit(1)
           print(f"Validated core agent safeguards across {len(checks)} skills")
           PY
