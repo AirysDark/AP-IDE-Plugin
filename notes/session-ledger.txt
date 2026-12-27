@@ -369,3 +369,20 @@ Continuation update — 2026-12-27 (handover drift regression guard)
 - UNVERIFIED: Run 44, triggered by this ledger update, is queued:
   https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52108510943
 - Next action: inspect run 44 and confirm the latest validation remains green.
+
+
+Continuation update — 2026-12-27 (note index CI guard)
+------------------------------------------------------
+- CONFIRMED: Run 45 passed for commit 80724b484b138520ccbf9af3e0f4754dc960c0ce:
+  https://github.com/AirysDark/AP-IDE-Plugin/actions/runs/52108540955
+- CHANGED: Extended the handover CI check to also require notes/README.txt to
+  index notes/old-agent-notes.txt. This prevents the handover from silently
+  becoming undiscoverable in the notes index.
+- Commit:
+  https://github.com/AirysDark/AP-IDE-Plugin/commit/2344a08c7eea1537d6b95d3892dc7cebef28049a
+- VERIFIED: The current note index contains old-agent-notes.txt, the memory
+  skill contains the first-use rule, and the prior exact-copy check passed.
+- UNVERIFIED: CI for the latest guard commit is pending; inspect its run before
+  claiming this added index assertion passed.
+- Next action: confirm CI for the latest guard commit, then proceed to an
+  end-to-end AP-IDE source/build workflow rather than adding documentation only.
