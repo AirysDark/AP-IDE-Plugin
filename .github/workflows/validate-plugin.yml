@@ -181,6 +181,39 @@ jobs:
           print("Pupii direct-address rule is present")
           PY
 
+      - name: Verify AP-IDE handover copy and first-use rule
+        run: |
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 \
+            https://raw.githubusercontent.com/AirysDark/AP-IDE/main/README.md \
+            --output /tmp/ap-ide-readme.md
+          python3 - <<'PY'
+          from pathlib import Path
+
+          heading = "Pupii Agent — AP-IDE development handover"
+          source = Path("/tmp/ap-ide-readme.md").read_text(encoding="utf-8")
+          handover = Path("notes/old-agent-notes.txt").read_text(encoding="utf-8")
+          memory_skill = Path("skills/memery/SKILL.md").read_text(encoding="utf-8")
+
+          if source.count(heading) != 1:
+              raise SystemExit("AP-IDE README must contain the handover heading exactly once")
+          if handover.count(heading) != 1:
+              raise SystemExit("notes/old-agent-notes.txt must contain the copied handover exactly once")
+
+          source_section = source[source.index(heading):]
+          copied_section = handover[handover.index(heading):]
+          if source_section != copied_section:
+              raise SystemExit(
+                  "Copied AP-IDE handover is stale or differs from the source README; "
+                  "refresh the section in notes/old-agent-notes.txt"
+              )
+
+          required_rule = "First-use handover rule:"
+          if required_rule not in memory_skill or "notes/old-agent-notes.txt" not in memory_skill:
+              raise SystemExit("memery skill must require reading the old-agent handover on first use")
+
+          print("AP-IDE handover copy matches source exactly; first-use rule is present")
+          PY
+
       - name: Enforce core agent safeguards
         run: |
           python3 - <<'PY'
