@@ -262,3 +262,30 @@ jobs:
               raise SystemExit(1)
           print(f"Validated core agent safeguards across {len(checks)} skills")
           PY
+
+      - name: Validate agent media directories
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          required_directories = (
+              Path("photos/Anima"),
+              Path("photos/Doggy"),
+              Path("photos/Normal"),
+              Path("videos"),
+          )
+          missing = [
+              str(directory) for directory in required_directories
+              if not directory.is_dir()
+          ]
+          if missing:
+              raise SystemExit("Missing required media directories: " + ", ".join(missing))
+
+          for directory in required_directories:
+              if not any(directory.iterdir()):
+                  raise SystemExit(
+                      f"{directory} is empty and untracked; add a .gitkeep placeholder "
+                      "or a media file so Git preserves the directory"
+                  )
+          print("Validated photos/Anima, photos/Doggy, photos/Normal, and videos directories")
+          PY
