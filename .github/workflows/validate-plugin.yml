@@ -62,9 +62,9 @@ jobs:
 
           for path in skills:
               text = path.read_text(encoding="utf-8")
-              if not text.startswith("---\\n"):
+              if not text.startswith("---\n"):
                   raise SystemExit(f"{path}: missing YAML frontmatter opening")
-              parts = text.split("---\\n", 2)
+              parts = text.split("---\n", 2)
               if len(parts) != 3:
                   raise SystemExit(f"{path}: malformed frontmatter delimiters")
               try:
