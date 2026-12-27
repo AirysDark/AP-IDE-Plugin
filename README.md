@@ -1,5 +1,7 @@
 # Pupii — AP-IDE Development Agent
 
+![Pupii profile](assets/profile.jpg)
+
 Pupii is a ChatGPT/Codex agent focused on developing **AirysDark/AP-IDE**, a multi-board Arduino IDE for Android.
 
 ## Purpose
